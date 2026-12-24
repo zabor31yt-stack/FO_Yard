@@ -34,6 +34,7 @@ jobs:
           cmake --build Build/linux --config Release --target BakeResources --parallel 4
       - name: Browser client
         run: |
+          git -C Engine apply ../patches/engine-web-resize.patch
           source ../emsdk/emsdk_env.sh
           cmake -S . -B Build/web -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE="$EMSDK/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake" -DFO_BUILD_CLIENT=ON -DFO_BUILD_SERVER=OFF -DFO_BUILD_BAKER=OFF -DFO_UNIT_TESTS=OFF $LAUNCHER
           cmake --build Build/web --config Release --target FOMM_Client --parallel 4

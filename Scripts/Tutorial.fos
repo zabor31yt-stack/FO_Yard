@@ -32,7 +32,7 @@ namespace Tutorial
 const hstring Pit = "Quarry".hstr();
 const hstring Bug = "QuarryScorpion".hstr();
 const hstring Enemy = "YardRaider".hstr();
-const mpos nest = mpos(37,45);
+const mpos nest = mpos(57,65);
 const hstring PlayerPid = "TutorialPlayer".hstr();
 const hstring GuidePid = "TutorialGuide".hstr();
 const hstring SupplyPid = "TutorialSupply".hstr();
@@ -116,10 +116,10 @@ void OnServerStart()
         hstring[] mapPids = {MapPid,Pit};
         Location yard = Game.CreateLocation(LocationPid, mapPids);
         Map map = yard.GetMapByIndex(0);
-        map.AddCritter(GuidePid, mpos(44, 41), mdir(0));
+        map.AddCritter(GuidePid, mpos(64,61), mdir(0));
         SpawnEnemy(map);
         SpawnBugs(yard.GetMapByIndex(1));
-        map.AddItem(mpos(38, 41), SupplyPid);
+        map.AddItem(mpos(58,61), SupplyPid);
     }
 }
 
@@ -134,11 +134,11 @@ void RunContentTest()
     hstring[] mapPids = {MapPid};
     Location location = Game.CreateLocation(LocationPid, mapPids);
     Map map = location.GetMapByIndex(0);
-    verify(map.Size.width == 82 && map.Size.height == 82, "Tutorial map size changed unexpectedly");
-    verify(map.WorkHex == mpos(41, 41), "Tutorial map work hex changed unexpectedly");
+    verify(map.Size.width == 122 && map.Size.height == 122, "Tutorial map size changed unexpectedly");
+    verify(map.WorkHex == mpos(61,61), "Tutorial map work hex changed unexpectedly");
 
-    map.AddCritter(GuidePid, mpos(44, 41), mdir(0));
-    map.AddItem(mpos(38, 41), SupplyPid);
+    map.AddCritter(GuidePid, mpos(64,61), mdir(0));
+    map.AddItem(mpos(58,61), SupplyPid);
     verify(map.GetCritters(GuidePid, CritterFindType::Any).length() == 1, "Tutorial guide spawn failed");
     verify(map.GetItems(SupplyPid).length() == 1, "Tutorial supply spawn failed");
 
@@ -154,7 +154,7 @@ void EnterWorld(Player unloginedPlayer)
     Game.Sync(unloginedPlayer, location);
     Map map = location.GetMapByIndex(0);
     mpos hex;
-    if (!FreeHex(map, mpos(41,41), hex)) return;
+    if (!FreeHex(map, mpos(61,61), hex)) return;
 
     // Log in first: a broken attempt fails here, before any figure exists. A guest leaves no record behind
     unloginedPlayer.SetName("Player");
@@ -185,7 +185,7 @@ void SpawnEnemy(Map map)
 // Each place in the quarry keeps its own scorpion
 void SpawnBugs(Map map)
 {
-    mpos[] spots = {mpos(37,45),mpos(46,42),mpos(41,36)};
+    mpos[] spots = {mpos(57,65),mpos(66,62),mpos(61,56)};
     for (int i=0;i<3;i++) {
         bool alive=false;
         auto bugs=map.GetCritters(Bug,CritterFindType::Any);
@@ -211,7 +211,7 @@ void Travel(Player player)
     Map next=loc.GetMapByIndex(current.ProtoId==Pit ? 0 : 1);
     Game.Sync(array<Entity> = {player,hero,loc,current,next});
     mpos hex;
-    if (!FreeHex(next,mpos(41,41),hex)) return;
+    if (!FreeHex(next,mpos(61,61),hex)) return;
     hero.StopMoving();
     hero.TransferToMap(next,hex,mdir(0));
     Game.Log("travel=" + next.ProtoId.str);
@@ -302,7 +302,7 @@ void CollectSupply(Player player)
         return;
     }
 
-    if (Game.GetDistance(chosen, mpos(38,41)) > 4) {
+    if (Game.GetDistance(chosen, mpos(58,61)) > 4) {
         player.ClientCall.SupplyCollected(-1);
         return;
     }
@@ -352,6 +352,8 @@ bool alwaysRun=false;
 nanotime lastClick;
 ipos lastPos;
 int cursorShown=0;
+bool centre=false;
+bool mouseSeen=false;
 mpos routeFrom;
 mpos routeTo;
 int routeSteps=0;
@@ -406,6 +408,14 @@ void InitClient()
     Game.OnKeyUp.Subscribe(OnKeyUp);
     Game.OnMouseDown.Subscribe(OnMouse);
     Game.OnInputLost.Subscribe(OnInputLost);
+    Game.OnMouseMove.Subscribe(OnMouseMove);
+}
+
+// Until the first move the pointer counts as the top left corner, and the camera would run there
+[[Event]]
+void OnMouseMove(ipos offset)
+{
+    mouseSeen=true;
 }
 
 // The window lost the keyboard: nothing may stay pressed
@@ -466,6 +476,7 @@ void OnMapLoaded()
     browserAim=false;
     routeSteps=0;
     routeTo=mpos(0,0);
+    centre=true;
     TellPage();
     Game.Log("tutorial_client_map_loaded");
     MaybeRunAutomation();
@@ -522,7 +533,7 @@ bool OverPanel(ipos pt)
 
 bool OverCache(ipos pt)
 {
-    ipos a = CurMap.GetHexScreenPos(mpos(38,41));
+    ipos a = CurMap.GetHexScreenPos(mpos(58,61));
     return pt.x >= a.x-15 && pt.x <= a.x+15 && pt.y >= a.y-29 && pt.y <= a.y+2;
 }
 
@@ -630,8 +641,8 @@ void PointerFeedback()
     if (OverPanel(pt)) return;
     mpos hex;
     if (!CurMap.GetHexAtScreenPos(pt,hex)) return;
-    bool cache = CurMap.ProtoId!=Pit && (OverCache(pt) || hex == mpos(38,41));
-    if (cache) hex = mpos(38,41);
+    bool cache = CurMap.ProtoId!=Pit && (OverCache(pt) || hex == mpos(58,61));
+    if (cache) hex = mpos(58,61);
     ipos center = CurMap.GetHexScreenPos(hex);
     int n = PointerRoute(hex);
     string caption = n < 0 ? "X" : (n == 0 ? "YOU" : "" + n);
@@ -735,13 +746,13 @@ void HandleMouse(MouseButton button)
         return;
     }
     if (CurMap.ProtoId!=Pit && OverCache(Game.MousePos)) {
-        Interact(mpos(38,41),3,button==MouseButton::Middle);
+        Interact(mpos(58,61),3,button==MouseButton::Middle);
         return;
     }
     mpos destination;
     if (!CurMap.GetHexAtScreenPos(Game.MousePos, destination)) return;
-    if (CurMap.ProtoId!=Pit && destination == mpos(38,41)) {
-        Interact(mpos(38,41),3,button==MouseButton::Middle);
+    if (CurMap.ProtoId!=Pit && destination == mpos(58,61)) {
+        Interact(mpos(58,61),3,button==MouseButton::Middle);
         return;
     }
     if (RouteLength(destination) <= 0) return;
@@ -789,7 +800,18 @@ void OnKeyDown(KeyCode key, string text)
 void OnRenderIface()
 {
     if (HasCurMap) {
+        // the map does not follow the size of the window by itself; the hero goes back to the middle
+        isize window=ScreenSize;
+        isize shown=CurMap.GetScreenSize();
+        if (shown.width!=window.width || shown.height!=window.height) {
+            CurMap.SetScreenSize(window);
+            centre=true;
+        }
         if (HasChosen) {
+            if (centre) {
+                centre=false;
+                CurMap.MoveScreenToHex(Chosen.Hex,ipos16(0,0),0,false);
+            }
             ipos pt=CurMap.GetHexScreenPos(Chosen.Hex);
             float[] center={float(pt.x+Chosen.HexOffset.x),float(pt.y-29+Chosen.HexOffset.y)};
             Game.SetEffectScriptValues(EffectType::GenericSprite,0,0,center);
@@ -797,10 +819,12 @@ void OnRenderIface()
             isize view=ScreenSize;
             ipos mouse=Game.MousePos;
             int scroll=pan;
-            if (mouse.x<8) scroll|=1;
-            if (mouse.x>=view.width-8) scroll|=2;
-            if (mouse.y<8) scroll|=4;
-            if (mouse.y>=view.height-8) scroll|=8;
+            if (mouseSeen) {
+                if (mouse.x<8) scroll|=1;
+                if (mouse.x>=view.width-8) scroll|=2;
+                if (mouse.y<8) scroll|=4;
+                if (mouse.y>=view.height-8) scroll|=8;
+            }
             if (scroll!=0) {
                 lastPan=scroll;
                 panSpeed=panSpeed<270 ? panSpeed+90 : 360;
@@ -824,7 +848,7 @@ void OnRenderIface()
             Game.DrawSprite(panel, at, ucolor(255,255,255,255), false);
         }
         TextFormat text = TextFormat(FontType::Default, FontFlag::Bordered, 0);
-        Game.DrawText("FOnline  |  " + CollectedCount, ipos(at.x+30,at.y+31), isize(157,20), ucolor(90,255,112,255), text);
+        Game.DrawText("Supplies  " + CollectedCount, ipos(at.x+30,at.y+31), isize(157,20), ucolor(90,255,112,255), text);
         if (HasChosen) {
             Game.DrawText((CurMap.ProtoId==Pit ? "QUARRY" : "YARD") + "    Caps " + Chosen.Caps + "    Ammo " + Chosen.Rounds + "    Tails " + Chosen.Tails,ipos(at.x+178,at.y-23),isize(340,21),ucolor(238,214,144,255),text);
             Game.DrawText("Hex " + Chosen.Hex.x + ", " + Chosen.Hex.y, ipos(at.x+30,at.y+48), isize(140,20), ucolor(90,255,112,255), text);
