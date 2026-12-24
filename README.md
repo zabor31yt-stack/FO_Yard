@@ -12,13 +12,13 @@
 2. Скачать внизу страницы сборки `yard-demo-mac` в «Загрузки».
 3. Выполнить на Mac `mac/install.sh`. Он берёт из «Загрузок» самую новую версию, ссылка остаётся прежней.
 
-Если менялись только правила, карты или картинки, минуты GitHub не нужны. На Linux собрать `BakeResources` и `web/package-client.sh`, сложить `Baking`, `web` (без `FOMM_Client.*`) и `mac/update.sh` в папку `yard-update`, сжать в `yard-update.zip`. На Mac файл должен лежать в «Загрузках», команда одна:
+Если менялись только правила, карты или картинки, минуты GitHub не нужны. На Linux собрать `BakeResources`, `web/package-client.sh` и `web/pack.py`, затем сложить `Baking`, `web` целиком и `mac/update.sh` в папку с новым номером `yard-update-N` и сжать её. На Mac файл должен лежать в «Загрузках»:
 
 ```sh
-cd ~/Downloads && { [ -d yard-update ] || unzip -q yard-update.zip; } && bash yard-update/update.sh
+cd ~/Downloads && { [ -d yard-update-N ] || unzip -q yard-update-N.zip; } && bash yard-update-N/update.sh
 ```
 
- Программы остаются прежними; если новая версия не запустится, вернётся старая.
+Серверная программа и её ключ остаются прежними. Страница игры соединяется только с сервером, чей открытый ключ записан в `ClientNetwork.ChannelServerKeys` (`generate_config.py`): там ключ сервера на Mac Евгения и ключ текущей сборки. Убирать первый нельзя, иначе игра на Mac не соединится. `update.sh` сверяет ключ до установки, а если новая версия не запустится, вернёт прежнюю. `install.sh` ставит сервер заново и сохраняет его ключ.
 
 Выключить: `launchctl bootout gui/$(id -u)/local.yard`. Включить снова: ещё раз `mac/install.sh`.
 

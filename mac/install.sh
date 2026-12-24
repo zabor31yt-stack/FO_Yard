@@ -6,6 +6,8 @@ rm -rf "$home.new"
 if [ -d "$new" ]; then cp -R "$new" "$home.new"; else unzip -q "$new" -d "$home.new"; fi
 [ -f "$home.new/game/server" ] || { echo "PROBLEM: no yard-demo-mac in Downloads"; exit 1; }
 xattr -dr com.apple.quarantine "$home.new"
+# the installed server keeps its key: every build of the game page knows it
+if [ -f "$home/game/Workspace/TutorialChannel.key" ] && grep -aq "$(cat "$home/game/Workspace/TutorialChannel.pub")" "$home.new/game/Baking/Metadata/(Root).fomain-client"; then cp -p "$home"/game/Workspace/TutorialChannel.* "$home.new/game/Workspace/"; fi
 chmod +x "$home.new/game/server" "$home.new/game/page-server"
 cat > "$home.new/run.sh" <<'R'
 cd "$(dirname "$0")/game" || exit 1

@@ -126,7 +126,7 @@ ClientNetwork.ProxyPort = 8080
 ClientNetwork.ProxyUser =
 ClientNetwork.ProxyPass =
 ClientNetwork.DebugNet = False
-ClientNetwork.ChannelServerKeys = $FILE{Workspace/TutorialChannel.pub}
+ClientNetwork.ChannelServerKeys = f97297d5d658d2749588929e3d9f066972d1b4f6a8d137460c132af750611a06 $FILE{Workspace/TutorialChannel.pub}
 
 # Audio
 Audio.DisableAudio = False

@@ -33,7 +33,8 @@ OVERRIDES = {
     # Throwaway local secure-channel identity, created in the ignored Workspace/ before every bake and run.
     # The server reads its secret at run time; the bake embeds the public pin, so packaged clients need no file
     "ServerNetwork.ChannelSecretKey": "$TARGET_FILE{Workspace/TutorialChannel.key}",
-    "ClientNetwork.ChannelServerKeys": "$FILE{Workspace/TutorialChannel.pub}",
+    # The first pin is the public key of the server installed on the Mac, so any build can update it
+    "ClientNetwork.ChannelServerKeys": "f97297d5d658d2749588929e3d9f066972d1b4f6a8d137460c132af750611a06 $FILE{Workspace/TutorialChannel.pub}",
     "Server.DbStorage": "Memory",
     "Server.WorkerThreads": "2",
     # One figure per hex, and script code never runs in two threads at once
