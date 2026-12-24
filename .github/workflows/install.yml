@@ -1,0 +1,27 @@
+# Installs the last demo on a real Mac the way the player does and checks that the link keeps working.
+name: install
+on:
+  push:
+    branches: [claude/web-client]
+    paths: [mac/**, .github/workflows/install.yml]
+concurrency: {group: install, cancel-in-progress: true}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  install:
+    runs-on: macos-26-intel
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with: {name: yard-demo-mac, run-id: 51537709860, github-token: "${{ github.token }}", path: zip}
+      - run: |
+          mkdir -p ~/Downloads && (cd zip && zip -qr ~/Downloads/yard-demo-mac.zip .)
+          up() { curl -fs -o /dev/null http://localhost:8090/ && nc -z 127.0.0.1 4011; }
+          await() { for i in $(seq 60); do if "$@"; then return 0; fi; sleep 0.5; done; echo "failed: $*"; ps ax | grep -i yard; exit 1; }
+          bash mac/install.sh; up; echo "ok   the link opens after the install"
+          sleep 6; ps axo pcpu,command | grep "[.]/server"
+          old=$(pgrep -f "[.]/server -Apply"); kill "$old"; sleep 12; await up; [ "$(pgrep -f '[.]/server -Apply')" != "$old" ]; echo "ok   it comes back after a crash"
+          bash mac/install.sh; up; [ "$(pgrep -f '[.]/server -Apply' | wc -l)" -eq 1 ]; echo "ok   the same command updates it"
+          launchctl bootout "gui/$(id -u)/local.yard"; sleep 3; if up; then exit 1; fi; echo "ok   it can be switched off"
