@@ -1,0 +1,120 @@
+// FOnline Engine
+// SPDX-License-Identifier: MIT
+
+#pragma once
+
+#include "Common.h"
+
+#include "Critter.h"
+#include "Geometry.h"
+#include "Item.h"
+#include "Location.h"
+#include "Map.h"
+#include "PathFinding.h"
+
+FO_BEGIN_NAMESPACE
+
+FO_DECLARE_EXCEPTION(MapManagerException);
+
+class ServerEngine;
+class ProtoManager;
+class EntityManager;
+class ItemManager;
+class CritterManager;
+class Player;
+
+struct TraceResult
+{
+    bool FullyTraced {};
+    bool IsCritterFound {};
+    bool HasLastMovable {};
+    mpos PreBlock {};
+    mpos Block {};
+    mpos LastMovable {};
+    vector<ptr<const Critter>> Critters {};
+};
+
+class MapManager final
+{
+public:
+    MapManager() = delete;
+    explicit MapManager(ptr<ServerEngine> engine);
+    MapManager(const MapManager&) = delete;
+    MapManager(MapManager&&) noexcept = delete;
+    auto operator=(const MapManager&) = delete;
+    auto operator=(MapManager&&) noexcept = delete;
+    ~MapManager() = default;
+
+    [[nodiscard]] auto GetStaticMap(ptr<const ProtoMap> proto) -> ptr<StaticMap>;
+    [[nodiscard]] auto IsStaticMapLoaded(ptr<const ProtoMap> proto) const -> bool;
+    [[nodiscard]] auto GetLocationByPid(hstring loc_pid, int32_t skip_count) noexcept -> refcount_nptr<Location>;
+    [[nodiscard]] auto GetMapByPid(hstring map_pid, int32_t skip_count) noexcept -> refcount_nptr<Map>;
+
+    auto FindPath(ptr<const Map> map, nptr<const Critter> from_cr, mpos from_hex, mpos to_hex, int32_t multihex, int32_t cut, ipos16 to_hex_offset = {}, function<bool(ptr<const Item>)> gag_callback = {}, int32_t max_length = 0) const -> FindPathOutput;
+    auto FindPathToAny(ptr<const Map> map, nptr<const Critter> from_cr, mpos from_hex, const_span<mpos> target_hexes, int32_t multihex, function<bool(ptr<const Item>)> gag_callback = {}) const -> FindPathOutput;
+    auto FindReachableHexes(ptr<const Map> map, mpos from_hex, const_span<mpos> target_hexes, function<bool(ptr<const Item>)> gag_callback = {}) const -> vector<mpos>;
+    auto TracePath(ptr<const Map> map, mpos start_hex, mpos target_hex, int32_t max_dist = 0, float32_t angle = 0.0f, nptr<const Critter> find_cr = nullptr, CritterFindType find_type = CritterFindType::Any, bool check_last_movable = false, bool collect_critters = false) const -> TraceResult;
+
+    void LoadFromResources();
+    auto CreateLocation(hstring proto_id, const_span<hstring> map_pids = {}, nptr<const Properties> props = {}) -> ptr<Location>;
+    void DestroyLocation(ptr<Location> loc);
+    auto CreateMap(hstring proto_id, ptr<Location> loc) -> ptr<Map>;
+    void DestroyMap(ptr<Map> map);
+    void RegenerateMap(ptr<Map> map);
+    void AddCritterToMap(ptr<Critter> cr, nptr<Map> map, mpos hex, mdir dir, ident_t group_cr_id);
+    void AddCritterToMap(ptr<Critter> cr, nptr<Map> map, mpos hex, hdir dir, ident_t group_cr_id) { AddCritterToMap(cr, map, hex, mdir(dir), group_cr_id); }
+    void RemoveCritterFromMap(ptr<Critter> cr, nptr<Map> map);
+    void TransferToMap(ptr<Critter> cr, ptr<Map> map, mpos hex, mdir dir, optional<int32_t> safe_radius);
+    void TransferToMap(ptr<Critter> cr, ptr<Map> map, mpos hex, hdir dir, optional<int32_t> safe_radius) { TransferToMap(cr, map, hex, mdir(dir), safe_radius); }
+    void TransferOffMap(ptr<Critter> cr, ident_t group_cr_id);
+    void RegroupOffMap(ptr<Critter> cr, ident_t group_cr_id);
+    void ProcessVisibleCritters(ptr<Critter> cr);
+    void ProcessVisibleItems(ptr<Critter> cr);
+    void ViewMap(ptr<Player> view_player, ptr<Map> map);
+    void LoadStaticMap(ptr<const ProtoMap> proto, bool async_load);
+    void LoadStaticMaps(const_span<ptr<const ProtoMap>> protos, bool async_load);
+    auto UnloadStaticMap(ptr<const ProtoMap> proto) -> bool;
+    void ClearStaticMaps() noexcept;
+    auto LoadRuntimeStaticItems(ptr<Map> map, ptr<const ProtoMap> source_proto, mpos dest_hex, int64_t id_offset) -> vector<ident_t>;
+    auto LoadRuntimeStaticItems(ptr<Map> map, ptr<const ProtoMap> source_proto, mpos dest_hex, mpos source_hex, msize source_size, int64_t id_offset) -> vector<ident_t>;
+    void UnloadRuntimeStaticItems(ptr<Map> map, const_span<ident_t> runtime_static_item_ids);
+    auto GenerateContent(ptr<Map> map, ptr<const ProtoMap> source_proto, mpos dest_hex) -> vector<ident_t>;
+    void AssignStaticItemFootprint(ptr<StaticItem> item, msize map_size);
+
+private:
+    using PendingStaticMap = std::shared_future<shared_ptr<StaticMap>>;
+    using StaticMapRead = std::promise<shared_ptr<StaticMap>>;
+
+    struct StaticMapEntry
+    {
+        PendingStaticMap Data {};
+        shared_ptr<StaticMapRead> Read {};
+    };
+
+    auto IsCritterSeeCritter(ptr<const Map> map, ptr<const Critter> cr, ptr<const Critter> target) const -> CritterVisibilityMode;
+    void ProcessCritterLook(ptr<Map> map, ptr<Critter> cr, ptr<Critter> target);
+    void Transfer(ptr<Critter> cr, nptr<Map> map, mpos hex, mdir dir, optional<int32_t> safe_radius, ident_t group_cr_id);
+    auto PrepareOffMapGroup(ptr<Critter> cr, ident_t group_cr_id) -> shared_ptr<OffMapGroup>;
+    auto FindOffMapGroup(ptr<Critter> cr, ident_t group_cr_id) -> shared_ptr<OffMapGroup>;
+    auto NextOffMapGroupRevision() noexcept -> uint64_t;
+    void AttachCritterToMap(ptr<Critter> cr, nptr<Map> map, mpos hex, mdir dir, shared_ptr<OffMapGroup> off_map_group);
+    auto NotifyCritterLeavingMap(ptr<Critter> cr, nptr<Map> map) -> bool;
+    void DetachCritterFromMap(ptr<Critter> cr, nptr<Map> map);
+    void GenerateMapContent(ptr<Map> map);
+    auto GenerateContent(ptr<Map> map, ptr<const StaticMap> source, mpos dest_hex, bool fresh_map) -> vector<ident_t>;
+    auto IsStaticMapReady(const PendingStaticMap& static_map) const -> bool;
+    auto ReadStaticMap(ptr<const ProtoMap> map_proto) -> shared_ptr<StaticMap>;
+    void BindStaticItemScripts(string_view map_name, ptr<StaticItem> item);
+    auto RequestStaticMap(ptr<const ProtoMap> proto, bool in_background) -> PendingStaticMap;
+    auto AcquireStaticMap(ptr<const ProtoMap> proto) -> shared_ptr<StaticMap>;
+    void DestroyMapContent(ptr<Map> map);
+    void DestroyMapInternal(ptr<Map> map);
+
+    ptr<ServerEngine> _engine;
+    // Off-map group revisions never repeat within the engine, so a revision snapshot also identifies the group
+    std::atomic<uint64_t> _offMapGroupRevision {};
+    mutable mutex _staticMapsLock {};
+    unordered_map<ptr<const ProtoMap>, StaticMapEntry> _staticMaps FO_TSA_GUARDED_BY(_staticMapsLock) {};
+};
+
+FO_END_NAMESPACE

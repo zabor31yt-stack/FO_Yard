@@ -1,0 +1,283 @@
+// FOnline Engine
+// SPDX-License-Identifier: MIT
+
+#include "ParticleSprites.h"
+
+#include "Application.h"
+#include "Geometry.h"
+
+FO_BEGIN_NAMESPACE
+
+ParticleSprite::ParticleSprite(ptr<SpriteManager> spr_mngr, isize32 size, ipos32 offset, ptr<TextureAtlas> atlas, unique_del_ptr<TextureAtlasLayout::Allocation> atlas_allocation, frect32 atlas_rect, ptr<ParticleSpriteFactory> factory, unique_ptr<ParticleSystem>&& particle, bool draw_in_scene) :
+    AtlasSprite(spr_mngr, size, offset, atlas, std::move(atlas_allocation), atlas_rect, {}),
+    _factory {factory},
+    _drawInScene {draw_in_scene},
+    _particle {std::move(particle)}
+{
+}
+
+auto ParticleSprite::PlayWithSeed(int32_t seed) -> bool
+{
+    _prewarmPending = false;
+
+    if (!_particle->Respawn(seed)) {
+        return false;
+    }
+
+    StartUpdate();
+    return true;
+}
+
+void ParticleSprite::SetDrawInScene(bool draw_in_scene)
+{
+    if (_drawInScene == draw_in_scene) {
+        return;
+    }
+
+    _drawInScene = draw_in_scene;
+
+    if (_drawInScene) {
+        _particle->Setup(mat44 {1.0f}, mat44 {1.0f}, {}, _lookDirAngle, {}, true);
+    }
+    else {
+        ApplyAtlasSetup();
+    }
+}
+
+auto ParticleSprite::IsHitTest(ipos32 pos) const -> bool
+{
+    ignore_unused(pos);
+
+    return false;
+}
+
+void ParticleSprite::Prewarm()
+{
+    if (_drawInScene) {
+        _prewarmPending = true;
+    }
+    else {
+        _particle->Prewarm();
+    }
+}
+
+void ParticleSprite::SetPhase(float32_t normalized_phase)
+{
+    ignore_unused(normalized_phase);
+}
+
+void ParticleSprite::SetDirection(mdir dir)
+{
+    _lookDirAngle = numeric_cast<float32_t>(dir.angle());
+
+    if (!_drawInScene) {
+        ApplyAtlasSetup();
+    }
+}
+
+void ParticleSprite::ApplyAtlasSetup() const
+{
+    ParticleSpriteFrame layout {_particle->ComputeSpriteFrame(*_factory->_settings)};
+    mat44 proj {_sprMngr->GetRender().CreateOrthoMatrix(0.0f, layout.ProjWidth, 0.0f, layout.ProjHeight, -10.0f, 10.0f)};
+
+    _particle->Setup(proj, layout.World, {}, _lookDirAngle, {}, false);
+}
+
+void ParticleSprite::Play(hstring anim_name, bool looped, bool reversed)
+{
+    ignore_unused(anim_name);
+    ignore_unused(looped);
+    ignore_unused(reversed);
+
+    _prewarmPending = false;
+    _particle->Respawn();
+    StartUpdate();
+}
+
+void ParticleSprite::Stop()
+{
+}
+
+auto ParticleSprite::Update() -> bool
+{
+    FO_TRACE_ZONE(Particles);
+
+    if (!_prewarmPending) {
+        _particle->Update();
+    }
+
+    if (!_drawInScene) {
+        if (_particle->NeedForceDraw() || _particle->NeedDraw()) {
+            DrawToAtlas();
+        }
+    }
+
+    return _particle->IsActive();
+}
+
+void ParticleSprite::DrawToAtlas()
+{
+    _factory->DrawParticleToAtlas(this);
+}
+
+void ParticleSprite::DrawInScene(fpos32 scene_pos, float32_t depth) const
+{
+    FO_TRACE_ZONE(Particles);
+
+    const RenderSettings& settings {*_factory->_settings};
+    mat44 scene_ortho {_sprMngr->GetRender().GetProjMatrix()};
+    mat44 cam_view {GeometryHelper::MakeMapCameraView(settings.Geometry.MapCameraAngle, 0.0f, fpos32 {0.0f, 0.0f}, 1.0f)};
+    mat44 local_to_world {glm::scale(mat44 {1.0f}, vec3 {settings.Render.ModelProjFactor, settings.Render.ModelProjFactor, settings.Render.ModelProjFactor})};
+
+    mat44 proj_base {scene_ortho * cam_view * local_to_world};
+    mat44 proj {GeometryHelper::MakeMapAnchoredProj(proj_base, scene_ortho, scene_pos, depth)};
+
+    _particle->Setup(proj, mat44 {1.0f}, {}, _lookDirAngle, vec3 {0.0f, 0.0f, 0.0f}, true);
+
+    if (_prewarmPending) {
+        _particle->Prewarm();
+        _prewarmPending = false;
+    }
+
+    _particle->RefreshRenderTransform();
+    _particle->Draw();
+}
+
+ParticleSpriteFactory::ParticleSpriteFactory(ptr<SpriteManager> spr_mngr, ptr<ResourceManager> res_mngr, ptr<RenderSettings> settings, ptr<EffectManager> effect_mngr, ptr<GameTimer> game_time, ptr<hash_resolver> hashes) :
+    _sprMngr {spr_mngr},
+    _resMngr {res_mngr},
+    _settings {settings},
+    _particleMngr {settings, effect_mngr, &spr_mngr->GetRender(), res_mngr->GetResources(), game_time, //
+        [this, hashes](string_view path) mutable FO_DEFERRED { return LoadTexture(hashes->to_hashed_string(path)); }, //
+        [spr_mngr]() mutable FO_DEFERRED { return spr_mngr->IsDrawWireframe(); }, //
+        [spr_mngr]() mutable FO_DEFERRED {
+            nptr<const RenderTexture> texture {spr_mngr->AcquireSceneBackground()};
+            return ParticleSceneBackgroundResult {.State = texture ? ParticleSceneBackgroundState::Available : ParticleSceneBackgroundState::Unavailable, .Texture = texture};
+        }}
+{
+}
+
+auto ParticleSpriteFactory::GetExtensions() const -> vector<string>
+{
+    return _particleMngr.GetExtensions();
+}
+
+auto ParticleSpriteFactory::LoadSprite(hstring path, AtlasType atlas_type) -> shared_ptr<Sprite>
+{
+    FO_TRACE_ZONE(Particles);
+
+    optional<ParticleSystem> particle {_particleMngr.CreateParticle(path)};
+
+    if (!particle) {
+        return nullptr;
+    }
+
+    ParticleSpriteFrame layout {particle->ComputeSpriteFrame(*_settings)};
+    bool draw_in_scene {particle->GetDrawInScene()};
+
+    if (draw_in_scene) {
+        // Simulation may create particles before the first scene draw supplies its projection
+        particle->Setup(mat44 {1.0f}, mat44 {1.0f}, {}, {}, {}, true);
+    }
+    else {
+        mat44 proj {_sprMngr->GetRender().CreateOrthoMatrix(0.0f, layout.ProjWidth, 0.0f, layout.ProjHeight, -10.0f, 10.0f)};
+
+        particle->Setup(proj, layout.World, {}, {}, {});
+    }
+
+    auto&& [atlas, atlas_allocation, pos] {_sprMngr->GetAtlasMngr()->FindAtlasPlace(atlas_type, layout.DrawSize)};
+
+    frect32 atlas_rect {};
+    atlas_rect.x = numeric_cast<float32_t>(pos.x) / numeric_cast<float32_t>(atlas->GetSize().width);
+    atlas_rect.y = numeric_cast<float32_t>(pos.y) / numeric_cast<float32_t>(atlas->GetSize().height);
+    atlas_rect.width = numeric_cast<float32_t>(layout.DrawSize.width) / numeric_cast<float32_t>(atlas->GetSize().width);
+    atlas_rect.height = numeric_cast<float32_t>(layout.DrawSize.height) / numeric_cast<float32_t>(atlas->GetSize().height);
+
+    auto particle_value {safe_alloc::make_unique<ParticleSystem>(std::move(*particle))};
+    return safe_alloc::make_shared<ParticleSprite>(_sprMngr, layout.DrawSize, layout.Offset, atlas, std::move(atlas_allocation), atlas_rect, this, std::move(particle_value), draw_in_scene);
+}
+
+auto ParticleSpriteFactory::LoadTexture(hstring path) -> pair<nptr<RenderTexture>, frect32>
+{
+    auto result {pair<nptr<RenderTexture>, frect32>()};
+
+    if (auto it {_loadedParticleTextures.find(path)}; it == _loadedParticleTextures.end()) {
+        // Particle UVs address the complete source bitmap; this callback cannot carry a cropped frame's SourceOffset
+        auto atlas_spr {_resMngr->LoadSpriteAsQuad(path, AtlasType::MeshTextures)};
+
+        if (atlas_spr) {
+            _loadedParticleTextures[path] = atlas_spr;
+            result = {atlas_spr->GetAtlas()->GetTexture(), atlas_spr->GetAtlasRect()};
+        }
+        else {
+            break_into_debugger();
+            logging::write(logging::type::warning, "Texture '{}' not found", path);
+            _loadedParticleTextures[path] = nullptr;
+        }
+    }
+    else if (auto& atlas_spr {it->second}) {
+        result = {atlas_spr->GetAtlas()->GetTexture(), atlas_spr->GetAtlasRect()};
+    }
+
+    return result;
+}
+
+void ParticleSpriteFactory::RetryFailedLoads()
+{
+    for (auto it {_loadedParticleTextures.begin()}; it != _loadedParticleTextures.end();) {
+        if (!it->second) {
+            _resMngr->ForgetFailedSprite(it->first.as_str());
+            it = _loadedParticleTextures.erase(it);
+        }
+        else {
+            ++it;
+        }
+    }
+}
+
+void ParticleSpriteFactory::InvalidateResource(hstring path)
+{
+    _loadedParticleTextures.erase(path);
+    _particleMngr.InvalidateResource(path.as_str());
+}
+
+void ParticleSpriteFactory::DrawParticleToAtlas(ptr<ParticleSprite> particle_spr)
+{
+    FO_TRACE_ZONE(Particles);
+
+    // Find place for render
+    isize32 frame_size {particle_spr->GetSize()};
+
+    ptr<RenderTarget> rt_intermediate {[&]() -> ptr<RenderTarget> {
+        for (ptr<RenderTarget> rt : _rtIntermediate) {
+            if (rt->GetTexture()->Size == frame_size) {
+                return rt;
+            }
+        }
+
+        auto rt {_sprMngr->GetRtMngr().CreateRenderTarget(true, frame_size, true)};
+        _rtIntermediate.emplace_back(rt);
+        return rt;
+    }()};
+
+    _sprMngr->GetRtMngr().PushRenderTarget(rt_intermediate);
+    _sprMngr->GetRtMngr().ClearCurrentRenderTarget(ucolor::clear, true);
+
+    // Draw particles
+    particle_spr->GetParticle()->Draw();
+
+    // Restore render target
+    _sprMngr->GetRtMngr().PopRenderTarget();
+
+    // Copy render; the frame's edge texels also fill the padding of the place
+    int32_t l {iround<int32_t>(particle_spr->GetAtlasRect().x * numeric_cast<float32_t>(particle_spr->GetAtlas()->GetSize().width))};
+    int32_t t {iround<int32_t>(particle_spr->GetAtlasRect().y * numeric_cast<float32_t>(particle_spr->GetAtlas()->GetSize().height))};
+    int32_t w {iround<int32_t>(particle_spr->GetAtlasRect().width * numeric_cast<float32_t>(particle_spr->GetAtlas()->GetSize().width))};
+    int32_t h {iround<int32_t>(particle_spr->GetAtlasRect().height * numeric_cast<float32_t>(particle_spr->GetAtlas()->GetSize().height))};
+
+    _sprMngr->GetRtMngr().PushRenderTarget(particle_spr->GetAtlas()->GetRenderTarget());
+    _sprMngr->DrawRenderTargetCopies(rt_intermediate, MakeAtlasPlaceCopies({l, t}, {w, h}, frect32(0.0f, 0.0f, numeric_cast<float32_t>(w), numeric_cast<float32_t>(h))));
+    _sprMngr->GetRtMngr().PopRenderTarget();
+}
+
+FO_END_NAMESPACE

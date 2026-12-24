@@ -1,0 +1,137 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOnline Minimal Multiplayer</title>
+<style>
+body{margin:0;background:#0c0c0a;color:#d2c89e;display:grid;place-items:center;height:100dvh;font:14px monospace;overflow:hidden}
+canvas{display:block;width:min(100vw,133.3333dvh);height:auto;touch-action:none}
+nav{position:fixed;top:12px;display:flex;gap:4px;padding:4px;border:1px solid #665e49;background:#171710ed;align-items:center;max-width:96vw;flex-wrap:wrap;justify-content:center}
+button{font:inherit;color:#e7d6a1;background:#34332a;border:1px solid #70674d;padding:7px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#beff88;background:#304023;border-color:#80a85c}
+#status{font-size:11px;padding:0 6px;color:#b3d68b}
+#start{position:fixed;inset:0;background:#0808048a;display:grid;place-content:center;text-align:center}
+#start[hidden]{display:none}
+section{background:#161610f5;border:1px solid #796f4e;padding:22px;line-height:1.8}
+strong{letter-spacing:3px;font-size:20px}#launch{margin-top:12px;padding:11px 16px;color:#b7ed86}
+@media(max-width:760px){body{font-size:11px}button{padding:5px}#status{display:none}nav{top:4px}}
+</style>
+<canvas width="1024" height="768"></canvas>
+<nav><button id="aim" aria-pressed="false">Прицел · A</button><button id="run" aria-pressed="false">Бег выкл</button><button id="center">К герою · Home</button><button id="travel">Двор ⇄ Карьер · M</button><button id="full">⛶ Экран</button><span id="status">Загрузка…</span></nav>
+<div id="start"><section><strong>ДВОР / КАРЬЕР</strong><p>Клик — шаг · Shift + клик — бег<br>Стрелки или края экрана — камера<br>Клик по врагу — выстрел · ПКМ — осмотр<br>Подойди к добыче и нажми на неё</p><button id="launch">Играть на весь экран</button> <button id="windowed">В окне</button></section></div>
+<script>
+const view=document.querySelector('canvas'),ctx=view.getContext('2d'),statusLine=document.querySelector('#status')
+let socket
+function connect(){
+ socket=new WebSocket(location.origin.replace('http','ws'))
+ let next,decoding=false
+ socket.onopen=()=>input(aiming?"a":"z")
+ socket.onmessage=async e=>{
+  next=e.data
+  if(decoding)return
+  decoding=true
+  try{
+   while(next){
+    const data=next;next=null
+    const bitmap=await createImageBitmap(data)
+    ctx.drawImage(bitmap,0,0);bitmap.close()
+    statusLine.textContent="● Онлайн"
+   }
+  }finally{decoding=false}
+ }
+ socket.onclose=()=>{statusLine.textContent='Переподключение…';setTimeout(connect,1500)}
+}
+connect()
+function input(value){if(socket.readyState===1)socket.send(JSON.stringify(value))}
+// First frame of the original FRM. Decode in the browser for immediate cursor movement.
+const sprites=/*CURSORS*/null
+function bytes(s){return Uint8Array.from(atob(s),v=>v.charCodeAt(0))}
+function cursor(name){
+ const raw=bytes(sprites[name]),palette=bytes(sprites.palette),header=new DataView(raw.buffer)
+ const frame=62+header.getUint32(34),w=header.getUint16(frame),h=header.getUint16(frame+2)
+ const sheet=document.createElement('canvas')
+ sheet.width=w;sheet.height=h
+ const g=sheet.getContext('2d'),data=g.createImageData(w,h)
+ for(let i=0;i<w*h;i++){
+  const slot=4*raw[frame+12+i]
+  data.data.set(palette.subarray(slot,slot+4),i*4)
+ }
+ g.putImageData(data,0,0)
+ return 'url('+sheet.toDataURL()+') '+(name==='CROSSUSE'?'10 10':'0 0')+', crosshair'
+}
+const arrow=cursor('STDARROW'),action=cursor('ACTARROW')
+const sight=cursor('CROSSUSE'),el=id=>document.getElementById(id)
+let aiming=false,keys=0,edge=0
+function toggleAim(){
+ aiming=!aiming
+ input(aiming?"a":"z")
+ el('aim').setAttribute('aria-pressed',String(aiming))
+ view.style.cursor=aiming?sight:arrow
+}
+function fullscreen(){
+ if(document.fullscreenElement)document.exitFullscreen()
+ else document.documentElement.requestFullscreen?.().catch(()=>{el('full').textContent='Экран · F11'})
+}
+el('full').onclick=fullscreen
+el('launch').onclick=()=>{el('start').hidden=true;fullscreen()}
+el('windowed').onclick=()=>el('start').hidden=true
+el('aim').onclick=toggleAim
+el('travel').onclick=()=>{reset();if(aiming)toggleAim();input('m')}
+el('center').onclick=()=>{reset();input('Home')}
+function reset(){edge=keys=0;input(0)}
+function setEdge(n){if(n!==edge){edge=n;input(keys|edge)}}
+setInterval(()=>{if(keys|edge)input(keys|edge)},300)
+onblur=reset
+document.addEventListener('visibilitychange',reset)
+document.addEventListener('pointermove',e=>{
+ if(!el('start').hidden||e.pointerType==='touch'||e.target.closest('nav'))return setEdge(0)
+ const r=view.getBoundingClientRect()
+ const x=e.clientX,y=e.clientY
+ setEdge((x<15||Math.abs(x-r.left)<10?1:x>innerWidth-16||Math.abs(x-r.right)<10?2:0)|
+ (y<15||Math.abs(y-r.top)<10?4:y>innerHeight-16||Math.abs(y-r.bottom)<10?8:0))
+})
+document.documentElement.onpointerleave=reset
+view.style.cursor=arrow
+function coords(e){
+ const r=view.getBoundingClientRect()
+ return [Math.max(0,Math.min(1023,Math.floor(1024*(e.clientX-r.left)/r.width))),
+ Math.max(0,Math.min(767,Math.floor(768*(e.clientY-r.top)/r.height)))]
+}
+const runToggle=document.querySelector('#run')
+runToggle.onclick=()=>{
+ const active=runToggle.getAttribute('aria-pressed')!=='true'
+ runToggle.setAttribute('aria-pressed',String(active))
+ runToggle.textContent=active?'Бег вкл':'Бег выкл'
+}
+let moveTimer,latest,previous=null
+view.onpointermove=e=>{
+ if(e.pointerType==='touch')return
+ latest=coords(e)
+ const [x,y]=latest
+ view.style.cursor=aiming?sight:x>=192&&x<832&&y>=669?action:arrow
+ if(!moveTimer)moveTimer=setTimeout(()=>{moveTimer=null;input([...latest,0])},30)
+}
+function cancelHover(){clearTimeout(moveTimer);moveTimer=null}
+view.onpointerleave=cancelHover
+view.oncontextmenu=e=>e.preventDefault()
+view.onpointerdown=e=>{
+ if(!e.isPrimary||![0,2].includes(e.button))return
+ e.preventDefault()
+ cancelHover()
+ const [x,y]=coords(e),now=performance.now()
+ const fast=e.shiftKey||runToggle.getAttribute("aria-pressed")==="true"||previous&&now-previous.time<375&&Math.hypot(x-previous.x,y-previous.y)<17
+ if(e.button===2&&aiming){toggleAim();return}
+ input([x,y,e.button===2?3:aiming?4:fast?2:1])
+ previous=e.button===0&&!fast?{x,y,time:now}:null
+}
+const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8}
+onkeydown=e=>{
+ if(!el('start').hidden||e.altKey||e.ctrlKey||e.metaKey)return
+ const k=e.code
+ if(bits[k]){e.preventDefault();if(!e.repeat){keys|=bits[k];input(keys|edge)}return}
+ if(e.repeat)return
+ if(k==='KeyA'||k==='Escape'&&aiming)toggleAim()
+ if(k==='KeyM')el('travel').click()
+ if(k==='Home'){e.preventDefault();el('center').click()}
+ if(k==='Space'){e.preventDefault();input('space')}
+}
+onkeyup=e=>{if(bits[e.code]){keys&=~bits[e.code];input(keys|edge)}}
+</script></html>

@@ -1,0 +1,4 @@
+# Ignore instrumented libunwind reads of OS register padding.
+# Otherwise MSan can recurse in exception reporting before the application diagnostic
+
+src:*/libunwind/*

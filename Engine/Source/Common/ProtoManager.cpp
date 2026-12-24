@@ -1,0 +1,224 @@
+// FOnline Engine
+// SPDX-License-Identifier: MIT
+
+#include "ProtoManager.h"
+
+#include "ConfigFile.h"
+#include "EngineBase.h"
+#include "FileSystem.h"
+#include "ResourceDefaults.h"
+
+FO_BEGIN_NAMESPACE
+
+ProtoManager::ProtoManager(ptr<EngineMetadata> meta) :
+    _meta {meta},
+    _migrationRuleName {_meta->Hashes.to_hashed_string("Proto")},
+    _itemTypeName {_meta->Hashes.to_hashed_string(ProtoItem::ENTITY_TYPE_NAME)},
+    _crTypeName {_meta->Hashes.to_hashed_string(ProtoCritter::ENTITY_TYPE_NAME)},
+    _mapTypeName {_meta->Hashes.to_hashed_string(ProtoMap::ENTITY_TYPE_NAME)},
+    _locTypeName {_meta->Hashes.to_hashed_string(ProtoLocation::ENTITY_TYPE_NAME)}
+{
+}
+
+void ProtoManager::AddProto(hstring type_name, refcount_ptr<ProtoEntity> proto)
+{
+    hstring proto_id {proto->GetProtoId()};
+    auto loc {proto.dyn_cast<ProtoLocation>()};
+    auto map {proto.dyn_cast<ProtoMap>()};
+    auto cr {proto.dyn_cast<ProtoCritter>()};
+    auto item {proto.dyn_cast<ProtoItem>()};
+
+    auto it {_protos[type_name].emplace(proto_id, std::move(proto))};
+    FO_VERIFY_AND_THROW(it.second, "Duplicate prototype id", type_name, proto_id);
+
+    if (loc) {
+        _locProtos.insert_or_assign(proto_id, loc);
+    }
+    else if (map) {
+        _mapProtos.insert_or_assign(proto_id, map);
+    }
+    else if (cr) {
+        _crProtos.insert_or_assign(proto_id, cr);
+    }
+    else if (item) {
+        _itemProtos.insert_or_assign(proto_id, item);
+    }
+}
+
+auto ProtoManager::CreateProto(hstring type_name, hstring pid, nptr<const Properties> props) -> ptr<ProtoEntity>
+{
+    auto create_proto {[&]() -> refcount_ptr<ProtoEntity> {
+        auto registrar {_meta->GetPropertyRegistrar(type_name)};
+        FO_VERIFY_AND_THROW(registrar, "Missing property registrar");
+
+        if (type_name == ProtoLocation::ENTITY_TYPE_NAME) {
+            return safe_alloc::make_refcounted<ProtoLocation>(pid, registrar, props);
+        }
+        else if (type_name == ProtoMap::ENTITY_TYPE_NAME) {
+            return safe_alloc::make_refcounted<ProtoMap>(pid, registrar, props);
+        }
+        else if (type_name == ProtoCritter::ENTITY_TYPE_NAME) {
+            return safe_alloc::make_refcounted<ProtoCritter>(pid, registrar, props);
+        }
+        else if (type_name == ProtoItem::ENTITY_TYPE_NAME) {
+            return safe_alloc::make_refcounted<ProtoItem>(pid, registrar, props);
+        }
+        else {
+            return safe_alloc::make_refcounted<ProtoCustomEntity>(pid, registrar, props);
+        }
+    }};
+
+    auto proto {create_proto()};
+    AddProto(type_name, proto);
+    return proto;
+}
+
+void ProtoManager::LoadFromResources(const FileSystem& resources)
+{
+    FO_TRACE_ZONE(Entity);
+
+    string protos_ext {};
+
+    switch (_meta->GetSide()) {
+    case EngineSideKind::ServerSide:
+        protos_ext = ResourceExtensions::FoproBinServer;
+        break;
+    case EngineSideKind::ClientSide:
+        protos_ext = ResourceExtensions::FoproBinClient;
+        break;
+    case EngineSideKind::MapperSide:
+        protos_ext = ResourceExtensions::FoproBinMapper;
+        break;
+    }
+
+    auto proto_files {resources.FilterFiles(protos_ext)};
+
+    for (const auto& proto_file_header : proto_files) {
+        auto proto_file {File::Load(proto_file_header)};
+        data_reader reader {data_reader(proto_file.GetDataSpan())};
+
+        // Hashes
+        {
+            auto hashes_count {reader.read<uint32_t>()};
+            string str {};
+
+            for (uint32_t i {0}; i < hashes_count; i++) {
+                auto str_len {reader.read<uint32_t>()};
+                str.resize(str_len);
+                reader.read_string_bytes(str);
+                hstring hstr {_meta->Hashes.to_hashed_string(str)};
+                ignore_unused(hstr);
+            }
+        }
+
+        // Protos
+        {
+            auto types_count {reader.read<uint32_t>()};
+            vector<uint8_t> props_data {};
+
+            for (uint32_t i {0}; i < types_count; i++) {
+                auto protos_count {reader.read<uint32_t>()};
+
+                auto type_name_len {reader.read<uint16_t>()};
+                string type_name_str {};
+                type_name_str.resize(type_name_len);
+                reader.read_string_bytes(type_name_str);
+                hstring type_name {_meta->Hashes.to_hashed_string(type_name_str)};
+
+                FO_VERIFY_AND_THROW(_meta->IsValidEntityType(type_name) || _meta->IsFixedType(type_name), "Proto file references unknown entity or fixed type");
+
+                for (uint32_t j {0}; j < protos_count; j++) {
+                    auto proto_name_len {reader.read<uint16_t>()};
+                    string proto_name {};
+                    proto_name.resize(proto_name_len);
+                    reader.read_string_bytes(proto_name);
+                    hstring proto_id {_meta->Hashes.to_hashed_string(proto_name)};
+
+                    auto proto {CreateProto(type_name, proto_id, nullptr)};
+
+                    auto data_size {reader.read<uint32_t>()};
+                    props_data.resize(data_size);
+                    span<uint8_t> props_data_span {props_data};
+                    reader.read_bytes(props_data_span);
+                    proto->GetPropertiesForEdit()->RestoreAllData(props_data);
+                }
+            }
+        }
+
+        reader.verify_end();
+    }
+}
+
+auto ProtoManager::GetProtoItem(hstring proto_id) const noexcept -> nptr<const ProtoItem>
+{
+    proto_id = _meta->CheckMigrationRule(_migrationRuleName, _itemTypeName, proto_id).value_or(proto_id);
+
+    if (auto it {_itemProtos.find(proto_id)}; it != _itemProtos.end()) {
+        return it->second;
+    }
+
+    return nullptr;
+}
+
+auto ProtoManager::GetProtoCritter(hstring proto_id) const noexcept -> nptr<const ProtoCritter>
+{
+    proto_id = _meta->CheckMigrationRule(_migrationRuleName, _crTypeName, proto_id).value_or(proto_id);
+
+    if (auto it {_crProtos.find(proto_id)}; it != _crProtos.end()) {
+        return it->second;
+    }
+
+    return nullptr;
+}
+
+auto ProtoManager::GetProtoMap(hstring proto_id) const noexcept -> nptr<const ProtoMap>
+{
+    proto_id = _meta->CheckMigrationRule(_migrationRuleName, _mapTypeName, proto_id).value_or(proto_id);
+
+    if (auto it {_mapProtos.find(proto_id)}; it != _mapProtos.end()) {
+        return it->second;
+    }
+
+    return nullptr;
+}
+
+auto ProtoManager::GetProtoLocation(hstring proto_id) const noexcept -> nptr<const ProtoLocation>
+{
+    proto_id = _meta->CheckMigrationRule(_migrationRuleName, _locTypeName, proto_id).value_or(proto_id);
+
+    if (auto it {_locProtos.find(proto_id)}; it != _locProtos.end()) {
+        return it->second;
+    }
+
+    return nullptr;
+}
+
+auto ProtoManager::GetProtoEntity(hstring type_name, hstring proto_id) const noexcept -> nptr<const ProtoEntity>
+{
+    proto_id = _meta->CheckMigrationRule(_migrationRuleName, type_name, proto_id).value_or(proto_id);
+
+    auto it_type {_protos.find(type_name)};
+
+    if (it_type == _protos.end()) {
+        return nullptr;
+    }
+
+    if (auto it {it_type->second.find(proto_id)}; it != it_type->second.end()) {
+        return it->second;
+    }
+
+    return nullptr;
+}
+
+auto ProtoManager::GetProtoEntities(hstring type_name) const noexcept -> const unordered_map<hstring, refcount_ptr<ProtoEntity>>&
+{
+    auto it_type {_protos.find(type_name)};
+
+    if (it_type == _protos.end()) {
+        return _emptyProtos;
+    }
+
+    return it_type->second;
+}
+
+FO_END_NAMESPACE

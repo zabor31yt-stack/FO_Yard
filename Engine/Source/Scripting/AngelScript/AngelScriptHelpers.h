@@ -1,0 +1,431 @@
+// FOnline Engine
+// SPDX-License-Identifier: MIT
+
+#pragma once
+
+#include "Common.h"
+
+#if FO_ANGELSCRIPT_SCRIPTING
+
+#include "AngelScriptArray.h"
+#include "AngelScriptDict.h"
+#include "Entity.h"
+#include "Properties.h"
+#include "ScriptSystem.h"
+
+namespace AngelScript
+{
+    class asIScriptContext;
+    class asIScriptEngine;
+    class asIScriptFunction;
+    class asIScriptGeneric;
+}
+
+FO_BEGIN_NAMESPACE
+
+#define FO_AS_VERIFY(expr) \
+    as_result = expr; \
+    if (as_result < 0) { \
+        ThrowScriptCoreException(__FILE__, __LINE__, as_result); \
+    }
+
+#ifdef AS_MAX_PORTABILITY
+#define FO_SCRIPT_GENERIC(name) asFUNCTION(name)
+#define FO_SCRIPT_FUNC(name) FO_AS_WRAP_FN(name)
+#define FO_SCRIPT_FUNC_EXT(name, params, ret) FO_AS_WRAP_FN_PR(name, params, ret)
+#define FO_SCRIPT_FUNC_THIS(name) FO_AS_WRAP_OBJ_FIRST(name)
+#define FO_SCRIPT_METHOD(type, name) FO_AS_WRAP_MFN(type, name)
+#define FO_SCRIPT_METHOD_EXT(type, name, params, ret) FO_AS_WRAP_MFN_PR(type, name, params, ret)
+#define FO_SCRIPT_GENERIC_CONV AngelScript::asCALL_GENERIC
+#define FO_SCRIPT_FUNC_CONV AngelScript::asCALL_GENERIC
+#define FO_SCRIPT_FUNC_THIS_CONV AngelScript::asCALL_GENERIC
+#define FO_SCRIPT_METHOD_CONV AngelScript::asCALL_GENERIC
+#else
+#define FO_SCRIPT_GENERIC(name) asFUNCTION(name)
+#define FO_SCRIPT_FUNC(name) asFUNCTION(name)
+#define FO_SCRIPT_FUNC_EXT(name, params, ret) asFUNCTIONPR(name, params, ret)
+#define FO_SCRIPT_FUNC_THIS(name) asFUNCTION(name)
+#define FO_SCRIPT_METHOD(type, name) asMETHOD(type, name)
+#define FO_SCRIPT_METHOD_EXT(type, name, params, ret) asMETHODPR(type, name, params, ret)
+#define FO_SCRIPT_GENERIC_CONV AngelScript::asCALL_GENERIC
+#define FO_SCRIPT_FUNC_CONV AngelScript::asCALL_CDECL
+#define FO_SCRIPT_FUNC_THIS_CONV AngelScript::asCALL_CDECL_OBJFIRST
+#define FO_SCRIPT_METHOD_CONV AngelScript::asCALL_THISCALL
+#endif
+
+class BaseEngine;
+class AngelScriptBackend;
+using ScriptFastCompareFunc = int32_t (*)(ptr<const void> a, ptr<const void> b);
+
+[[noreturn]] void ThrowScriptCoreException(string_view file, int32_t line, int32_t result);
+auto GetScriptBackend(ptr<BaseEngine> engine) -> ptr<AngelScriptBackend>;
+auto GetScriptBackend(ptr<AngelScript::asIScriptEngine> as_engine) -> ptr<AngelScriptBackend>;
+auto GetEngineMetadata(ptr<AngelScript::asIScriptEngine> as_engine) -> ptr<const EngineMetadata>;
+auto GetGameEngine(ptr<AngelScript::asIScriptEngine> as_engine) -> ptr<BaseEngine>;
+void CheckScriptEntityNonNull(nptr<const Entity> entity);
+void CheckScriptEntityNonDestroyed(nptr<const Entity> entity);
+void CheckScriptEntityAccessAndNonDestroyed(nptr<const Entity> entity);
+
+auto MakeScriptTypeName(const BaseTypeDesc& type) -> string;
+auto MakeScriptTypeName(const ComplexTypeDesc& type) -> string;
+auto MakeScriptArgName(const ComplexTypeDesc& type, bool nullable = false) -> string;
+auto MakeScriptArgsName(const_span<ArgDesc> args) -> string;
+auto MakeScriptReturnName(const ComplexTypeDesc& type, bool pass_ownership = false, bool nullable = false) -> string;
+auto MakeScriptPropertyName(ptr<const Property> prop) -> string;
+auto NormalizeScriptPropertyDecl(string_view decl) -> string;
+auto CreateScriptArray(ptr<AngelScript::asIScriptEngine> as_engine, string_view type) -> refcount_ptr<ScriptArray>;
+auto CreateScriptDict(ptr<AngelScript::asIScriptEngine> as_engine, string_view type) -> refcount_ptr<ScriptDict>;
+auto CalcConstructAddrSpace(ptr<const Property> prop) -> size_t;
+void FreeConstructAddrSpace(ptr<const Property> prop, ptr<void> construct_addr);
+void ConvertPropsToScriptObject(ptr<const Property> prop, PropertyRawData& prop_data, ptr<void> construct_addr, ptr<AngelScript::asIScriptEngine> as_engine);
+auto ConvertScriptToPropsObject(ptr<const Property> prop, ptr<void> as_obj) -> PropertyRawData;
+auto GetScriptObjectInfo(ptr<const void> script_obj, int32_t type_id) -> string;
+auto ReadEnumValueAsInt32(ptr<const void> ptr, const BaseTypeDesc& enum_type) -> int32_t;
+void WriteEnumValueFromInt32(ptr<void> ptr, const BaseTypeDesc& enum_type, int32_t value);
+auto GetScriptFuncName(ptr<const AngelScript::asIScriptFunction> func, hash_resolver& hashes) -> hstring;
+auto IsScriptNamespaceAllowed(string_view ns, const vector<string>& allowed_namespaces) noexcept -> bool;
+auto CreateRefTypeScriptObjectFromRawData(const BaseTypeDesc& base_type, span<const uint8_t> raw_data) -> refcount_ptr<DynamicRefTypeInstance>;
+auto ConvertRefTypeScriptObjectToRawData(const BaseTypeDesc& base_type, nptr<void> as_obj) -> vector<uint8_t>;
+auto CreateRefTypeScriptObjectFromProperty(ptr<const Property> prop, span<const uint8_t> raw_data) -> refcount_ptr<DynamicRefTypeInstance>;
+auto ConvertRefTypeScriptObjectToProperty(ptr<const Property> prop, nptr<void> as_obj) -> PropertyRawData;
+void SetScriptTypeFastCompare(ptr<AngelScript::asITypeInfo> type, ScriptFastCompareFunc func);
+auto GetScriptTypeFastCompare(ptr<const AngelScript::asITypeInfo> type) -> ScriptFastCompareFunc;
+
+auto GetGenericObject(ptr<AngelScript::asIScriptGeneric> gen) noexcept -> ptr<void>;
+auto GetGenericAuxiliary(ptr<AngelScript::asIScriptGeneric> gen) noexcept -> ptr<void>;
+// GetArgAddress returns the argument value, which for a handle/pointer arg may legitimately be null, so it is nullable
+auto GetGenericArgAddress(ptr<AngelScript::asIScriptGeneric> gen, uint32_t arg_index) noexcept -> nptr<void>;
+// GetAddressOfArg returns the address of the argument's storage slot, which always exists, so it is non-null
+auto GetGenericAddressArg(ptr<AngelScript::asIScriptGeneric> gen, uint32_t arg_index) noexcept -> ptr<void>;
+auto GetNullableHandleSlotAddress(ptr<nptr<void>> slot) noexcept -> ptr<void>;
+auto GetContextAddressOfArg(ptr<AngelScript::asIScriptContext> ctx, uint32_t arg_index) noexcept -> ptr<void>;
+auto GetContextAddressOfReturnValue(ptr<AngelScript::asIScriptContext> ctx) noexcept -> ptr<void>;
+auto MakeAngelScriptFuncDescBorrow(ptr<ScriptFuncDesc> func_desc, refcount_ptr<AngelScript::asIScriptFunction> func_lifetime) -> unique_del_ptr<ScriptFuncDesc>;
+void ReturnGenericEntity(ptr<AngelScript::asIScriptGeneric> gen, nptr<Entity> entity) noexcept;
+void ReturnGenericScriptArray(ptr<AngelScript::asIScriptGeneric> gen, ptr<ScriptArray> arr) noexcept;
+void ReturnGenericScriptArray(ptr<AngelScript::asIScriptGeneric> gen, refcount_ptr<ScriptArray>&& arr) noexcept;
+void SetScriptObjectFromHandleSlot(ptr<AngelScript::asIScriptContext> ctx, ptr<void> slot);
+void SetScriptArgObjectFromHandleSlot(ptr<AngelScript::asIScriptContext> ctx, uint32_t arg_index, ptr<void> slot);
+
+template<typename T>
+inline auto GetGenericObjectAs(ptr<AngelScript::asIScriptGeneric> gen) noexcept -> ptr<T>
+{
+    auto object {GetGenericObject(gen)};
+
+    if constexpr (std::is_void_v<std::remove_cv_t<T>>) {
+        return object;
+    }
+    else {
+        return cast_from_void<T*>(object.get());
+    }
+}
+
+template<typename T>
+inline auto GetGenericAuxiliaryAs(ptr<AngelScript::asIScriptGeneric> gen) noexcept -> ptr<T>
+{
+    return cast_from_void<T*>(GetGenericAuxiliary(gen).get());
+}
+
+template<typename T>
+inline auto GetGenericAddressArgAs(ptr<AngelScript::asIScriptGeneric> gen, uint32_t arg_index) noexcept -> ptr<T>
+{
+    auto arg_address {GetGenericAddressArg(gen, arg_index)};
+
+    if constexpr (std::is_void_v<std::remove_cv_t<T>>) {
+        return arg_address;
+    }
+    else {
+        return cast_from_void<T*>(arg_address.get());
+    }
+}
+
+template<typename T>
+inline auto GetGenericArgAddressAs(ptr<AngelScript::asIScriptGeneric> gen, uint32_t arg_index) noexcept -> nptr<T>
+{
+    auto arg_address {GetGenericArgAddress(gen, arg_index)};
+
+    if constexpr (std::is_void_v<std::remove_cv_t<T>>) {
+        return arg_address;
+    }
+    else {
+        return cast_from_void<T*>(arg_address.get());
+    }
+}
+
+template<typename T>
+inline auto GenericValueAs(ptr<const void> value) noexcept -> ptr<const T>
+{
+    return value.reinterpret_as<T>();
+}
+
+#ifdef AS_MAX_PORTABILITY
+
+FO_END_NAMESPACE
+#include <angelscript.h>
+FO_BEGIN_NAMESPACE
+
+#define FO_AS_WRAP_FN(name) asFUNCTION((FO_NAMESPACE aswrap::FunctionWrapper<name>::f))
+#define FO_AS_WRAP_MFN(ClassType, name) asFUNCTION((FO_NAMESPACE aswrap::MethodWrapper<&ClassType::name>::f))
+#define FO_AS_WRAP_OBJ_FIRST(name) asFUNCTION((FO_NAMESPACE aswrap::ObjFirstWrapper<name>::f))
+#define FO_AS_WRAP_OBJ_LAST(name) asFUNCTION((FO_NAMESPACE aswrap::ObjLastWrapper<name>::f))
+#define FO_AS_WRAP_FN_PR(name, Parameters, ReturnType) asFUNCTION((FO_NAMESPACE aswrap::FunctionWrapper<static_cast<ReturnType(*) Parameters>(name)>::f))
+#define FO_AS_WRAP_MFN_PR(ClassType, name, Parameters, ReturnType) asFUNCTION((FO_NAMESPACE aswrap::MethodWrapper<AS_METHOD_AMBIGUITY_CAST(ReturnType(ClassType::*) Parameters)(&ClassType::name)>::f))
+#define FO_AS_WRAP_OBJ_FIRST_PR(name, Parameters, ReturnType) asFUNCTION((FO_NAMESPACE aswrap::ObjFirstWrapper<static_cast<ReturnType(*) Parameters>(name)>::f))
+#define FO_AS_WRAP_OBJ_LAST_PR(name, Parameters, ReturnType) asFUNCTION((FO_NAMESPACE aswrap::ObjLastWrapper<static_cast<ReturnType(*) Parameters>(name)>::f))
+#define FO_AS_WRAP_CON(ClassType, Parameters) asFUNCTION((FO_NAMESPACE aswrap::ConstructorWrapper<ClassType Parameters>::f))
+#define FO_AS_WRAP_DES(ClassType) asFUNCTION((FO_NAMESPACE aswrap::destroy<ClassType>))
+
+namespace aswrap
+{
+    template<typename T>
+    inline auto ReadArg(AngelScript::asIScriptGeneric* gen, int index) -> T
+    {
+        AngelScript::asUINT arg_index {static_cast<AngelScript::asUINT>(index)};
+
+        if constexpr (std::is_lvalue_reference_v<T>) {
+            using BaseType = std::remove_reference_t<T>;
+            return *GetGenericArgAddressAs<BaseType>(gen, arg_index);
+        }
+        else if constexpr (std::is_pointer_v<T>) {
+            if constexpr (std::is_function_v<std::remove_pointer_t<T>>) {
+                static_assert(sizeof(T) == sizeof(void*));
+                return std::bit_cast<T>(GetGenericArgAddress(gen, arg_index).get());
+            }
+            else if constexpr (std::is_void_v<remove_all_pointers_t<T>>) {
+                return GetGenericArgAddress(gen, arg_index).get();
+            }
+            else {
+                return GetGenericArgAddressAs<std::remove_pointer_t<T>>(gen, arg_index).get();
+            }
+        }
+        else {
+            using BaseType = std::remove_cv_t<T>;
+            return *GetGenericAddressArgAs<BaseType>(gen, arg_index);
+        }
+    }
+
+    template<typename T>
+    inline auto ReadObject(AngelScript::asIScriptGeneric* gen) -> T
+    {
+        if constexpr (std::is_lvalue_reference_v<T>) {
+            using BaseType = std::remove_reference_t<T>;
+            return *GetGenericObjectAs<BaseType>(gen);
+        }
+        else if constexpr (std::is_pointer_v<T>) {
+            auto object {GetGenericObject(gen)};
+
+            if constexpr (std::is_function_v<std::remove_pointer_t<T>>) {
+                static_assert(sizeof(T) == sizeof(void*));
+                return std::bit_cast<T>(object.get());
+            }
+            else if constexpr (std::is_void_v<remove_all_pointers_t<T>>) {
+                return object.get();
+            }
+            else {
+                return cast_from_void<T>(object.get()).get();
+            }
+        }
+        else {
+            using BaseType = std::remove_cv_t<T>;
+            return *GetGenericObjectAs<BaseType>(gen);
+        }
+    }
+
+    template<typename T>
+    inline auto PointerReturnValueAsAddress(T value) noexcept -> void*
+    {
+        if constexpr (std::is_function_v<std::remove_pointer_t<T>>) {
+            static_assert(sizeof(T) == sizeof(void*));
+            return std::bit_cast<void*>(value);
+        }
+        else if constexpr (std::is_void_v<remove_all_pointers_t<T>>) {
+            return const_cast<void*>(static_cast<const void*>(value));
+        }
+        else {
+            return make_nptr(value).void_cast();
+        }
+    }
+
+    template<typename T>
+    inline auto ReferenceReturnValueAsAddress(T& value) noexcept -> void*
+    {
+        if constexpr (std::is_function_v<T>) {
+            static_assert(sizeof(T*) == sizeof(void*));
+            return std::bit_cast<void*>(std::addressof(value));
+        }
+        else {
+            return make_nptr(std::addressof(value)).void_cast();
+        }
+    }
+
+    template<typename T>
+    inline void StoreReturnValue(AngelScript::asIScriptGeneric* gen, T value)
+    {
+        if constexpr (std::is_lvalue_reference_v<T>) {
+            const auto as_result {gen->SetReturnAddress(ReferenceReturnValueAsAddress(value))};
+            if (as_result < 0) {
+                ThrowScriptCoreException(__FILE__, __LINE__, as_result);
+            }
+        }
+        else if constexpr (std::is_pointer_v<T>) {
+            const auto as_result {gen->SetReturnAddress(PointerReturnValueAsAddress(value))};
+            if (as_result < 0) {
+                ThrowScriptCoreException(__FILE__, __LINE__, as_result);
+            }
+        }
+        else {
+            using BaseType = std::remove_cv_t<T>;
+            new (gen->GetAddressOfReturnLocation()) BaseType(value);
+        }
+    }
+
+    template<auto Func>
+    class FunctionWrapper;
+
+    template<typename R, typename... Args, R (*Func)(Args...)>
+    class FunctionWrapper<Func>
+    {
+    public:
+        static void f(AngelScript::asIScriptGeneric* gen) { invoke(gen, std::index_sequence_for<Args...> {}); }
+
+    private:
+        template<std::size_t... Index>
+        static void invoke(AngelScript::asIScriptGeneric* gen, std::index_sequence<Index...>)
+        {
+            if constexpr (std::is_void_v<R>) {
+                Func(ReadArg<Args>(gen, static_cast<int>(Index))...);
+            }
+            else {
+                StoreReturnValue<R>(gen, Func(ReadArg<Args>(gen, static_cast<int>(Index))...));
+            }
+        }
+    };
+
+    template<typename MethodType, MethodType Method>
+    class MethodWrapperImpl;
+
+    template<auto Method>
+    class MethodWrapper : public MethodWrapperImpl<decltype(Method), Method>
+    {
+    };
+
+    template<typename C, typename R, typename... Args, R (C::*Method)(Args...)>
+    class MethodWrapperImpl<R (C::*)(Args...), Method>
+    {
+    public:
+        static void f(AngelScript::asIScriptGeneric* gen) { invoke(gen, std::index_sequence_for<Args...> {}); }
+
+    private:
+        template<std::size_t... Index>
+        static void invoke(AngelScript::asIScriptGeneric* gen, std::index_sequence<Index...>)
+        {
+            auto object {GetGenericObjectAs<C>(gen)};
+
+            if constexpr (std::is_void_v<R>) {
+                (object->*Method)(ReadArg<Args>(gen, static_cast<int>(Index))...);
+            }
+            else {
+                StoreReturnValue<R>(gen, (object->*Method)(ReadArg<Args>(gen, static_cast<int>(Index))...));
+            }
+        }
+    };
+
+    template<typename C, typename R, typename... Args, R (C::*Method)(Args...) const>
+    class MethodWrapperImpl<R (C::*)(Args...) const, Method>
+    {
+    public:
+        static void f(AngelScript::asIScriptGeneric* gen) { invoke(gen, std::index_sequence_for<Args...> {}); }
+
+    private:
+        template<std::size_t... Index>
+        static void invoke(AngelScript::asIScriptGeneric* gen, std::index_sequence<Index...>)
+        {
+            auto object {GetGenericObjectAs<const C>(gen)};
+
+            if constexpr (std::is_void_v<R>) {
+                (object->*Method)(ReadArg<Args>(gen, static_cast<int>(Index))...);
+            }
+            else {
+                StoreReturnValue<R>(gen, (object->*Method)(ReadArg<Args>(gen, static_cast<int>(Index))...));
+            }
+        }
+    };
+
+    template<auto Func>
+    class ObjFirstWrapper;
+
+    template<typename R, typename T, typename... Args, R (*Func)(T, Args...)>
+    class ObjFirstWrapper<Func>
+    {
+    public:
+        static void f(AngelScript::asIScriptGeneric* gen) { invoke(gen, std::index_sequence_for<Args...> {}); }
+
+    private:
+        template<std::size_t... Index>
+        static void invoke(AngelScript::asIScriptGeneric* gen, std::index_sequence<Index...>)
+        {
+            if constexpr (std::is_void_v<R>) {
+                Func(ReadObject<T>(gen), ReadArg<Args>(gen, static_cast<int>(Index))...);
+            }
+            else {
+                StoreReturnValue<R>(gen, Func(ReadObject<T>(gen), ReadArg<Args>(gen, static_cast<int>(Index))...));
+            }
+        }
+    };
+
+    template<auto Func>
+    class ObjLastWrapper;
+
+    template<typename R, typename... Args, R (*Func)(Args...)>
+    class ObjLastWrapper<Func>
+    {
+        static_assert(sizeof...(Args) != 0);
+
+        using ArgsTuple = std::tuple<Args...>;
+        using ObjectArg = std::tuple_element_t<sizeof...(Args) - 1, ArgsTuple>;
+
+    public:
+        static void f(AngelScript::asIScriptGeneric* gen) { invoke(gen, std::make_index_sequence<sizeof...(Args) - 1> {}); }
+
+    private:
+        template<std::size_t... Index>
+        static void invoke(AngelScript::asIScriptGeneric* gen, std::index_sequence<Index...>)
+        {
+            if constexpr (std::is_void_v<R>) {
+                Func(ReadArg<std::tuple_element_t<Index, ArgsTuple>>(gen, static_cast<int>(Index))..., ReadObject<ObjectArg>(gen));
+            }
+            else {
+                StoreReturnValue<R>(gen, Func(ReadArg<std::tuple_element_t<Index, ArgsTuple>>(gen, static_cast<int>(Index))..., ReadObject<ObjectArg>(gen)));
+            }
+        }
+    };
+
+    template<typename Signature>
+    class ConstructorWrapper;
+
+    template<typename T, typename... Args>
+    class ConstructorWrapper<T(Args...)>
+    {
+    public:
+        static void f(AngelScript::asIScriptGeneric* gen) { invoke(gen, std::index_sequence_for<Args...> {}); }
+
+    private:
+        template<std::size_t... Index>
+        static void invoke(AngelScript::asIScriptGeneric* gen, std::index_sequence<Index...>)
+        {
+            new (GetGenericObjectAs<T>(gen).get()) T(ReadArg<Args>(gen, static_cast<int>(Index))...);
+        }
+    };
+
+    template<typename T>
+    void destroy(AngelScript::asIScriptGeneric* gen)
+    {
+        GetGenericObjectAs<T>(gen)->~T();
+    }
+}
+
+#endif
+
+FO_END_NAMESPACE
+
+#endif

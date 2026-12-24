@@ -1,0 +1,8446 @@
+[ProtoMap]
+$Name = Quarry
+$Text engl = "Dry quarry"
+$Text russ = "Карьер"
+Size = 76 76
+WorkHex = 41 41
+
+[Quarry/Item]
+$Id = 1
+$Proto = Yardfoot003
+Hex = 0 0
+
+[Quarry/Item]
+$Id = 2
+$Proto = Yardfoot003
+Hex = 0 2
+
+[Quarry/Item]
+$Id = 3
+$Proto = Yardfoot000
+Hex = 0 4
+
+[Quarry/Item]
+$Id = 4
+$Proto = Yardfoot006
+Hex = 0 6
+
+[Quarry/Item]
+$Id = 5
+$Proto = Yardfoot005
+Hex = 0 8
+
+[Quarry/Item]
+$Id = 6
+$Proto = Yardfoot003
+Hex = 0 10
+
+[Quarry/Item]
+$Id = 7
+$Proto = Yardfoot007
+Hex = 0 12
+
+[Quarry/Item]
+$Id = 8
+$Proto = Yardfoot000
+Hex = 0 14
+
+[Quarry/Item]
+$Id = 9
+$Proto = Yardfoot007
+Hex = 0 16
+
+[Quarry/Item]
+$Id = 10
+$Proto = Yardfoot007
+Hex = 0 18
+
+[Quarry/Item]
+$Id = 11
+$Proto = Yardfoot004
+Hex = 0 20
+
+[Quarry/Item]
+$Id = 12
+$Proto = Yardfoot000
+Hex = 0 22
+
+[Quarry/Item]
+$Id = 13
+$Proto = Yardfoot003
+Hex = 0 24
+
+[Quarry/Item]
+$Id = 14
+$Proto = Yardfoot004
+Hex = 0 26
+
+[Quarry/Item]
+$Id = 15
+$Proto = Yardfoot000
+Hex = 0 28
+
+[Quarry/Item]
+$Id = 16
+$Proto = Yardfoot004
+Hex = 0 30
+
+[Quarry/Item]
+$Id = 17
+$Proto = Yardfoot006
+Hex = 0 32
+
+[Quarry/Item]
+$Id = 18
+$Proto = Yardfoot003
+Hex = 0 34
+
+[Quarry/Item]
+$Id = 19
+$Proto = Yardfoot006
+Hex = 0 36
+
+[Quarry/Item]
+$Id = 20
+$Proto = Yardfoot007
+Hex = 0 38
+
+[Quarry/Item]
+$Id = 21
+$Proto = Yardfoot007
+Hex = 0 40
+
+[Quarry/Item]
+$Id = 22
+$Proto = Yardfoot005
+Hex = 0 42
+
+[Quarry/Item]
+$Id = 23
+$Proto = Yardfoot007
+Hex = 0 44
+
+[Quarry/Item]
+$Id = 24
+$Proto = Yardfoot000
+Hex = 0 46
+
+[Quarry/Item]
+$Id = 25
+$Proto = Yardfoot006
+Hex = 0 48
+
+[Quarry/Item]
+$Id = 26
+$Proto = Yardfoot000
+Hex = 0 50
+
+[Quarry/Item]
+$Id = 27
+$Proto = Yardfoot006
+Hex = 0 52
+
+[Quarry/Item]
+$Id = 28
+$Proto = Yardfoot004
+Hex = 0 54
+
+[Quarry/Item]
+$Id = 29
+$Proto = Yardfoot004
+Hex = 0 56
+
+[Quarry/Item]
+$Id = 30
+$Proto = Yardfoot005
+Hex = 0 58
+
+[Quarry/Item]
+$Id = 31
+$Proto = Yardfoot003
+Hex = 0 60
+
+[Quarry/Item]
+$Id = 32
+$Proto = Yardfoot003
+Hex = 0 62
+
+[Quarry/Item]
+$Id = 33
+$Proto = Yardfoot000
+Hex = 0 64
+
+[Quarry/Item]
+$Id = 34
+$Proto = Yardfoot006
+Hex = 0 66
+
+[Quarry/Item]
+$Id = 35
+$Proto = Yardfoot006
+Hex = 0 68
+
+[Quarry/Item]
+$Id = 36
+$Proto = Yardfoot007
+Hex = 0 70
+
+[Quarry/Item]
+$Id = 37
+$Proto = Yardfoot006
+Hex = 0 72
+
+[Quarry/Item]
+$Id = 38
+$Proto = Yardfoot000
+Hex = 0 74
+
+[Quarry/Item]
+$Id = 39
+$Proto = Yardfoot007
+Hex = 2 0
+
+[Quarry/Item]
+$Id = 40
+$Proto = Yardfoot004
+Hex = 2 2
+
+[Quarry/Item]
+$Id = 41
+$Proto = Yardfoot006
+Hex = 2 4
+
+[Quarry/Item]
+$Id = 42
+$Proto = Yardfoot004
+Hex = 2 6
+
+[Quarry/Item]
+$Id = 43
+$Proto = Yardfoot004
+Hex = 2 8
+
+[Quarry/Item]
+$Id = 44
+$Proto = Yardfoot003
+Hex = 2 10
+
+[Quarry/Item]
+$Id = 45
+$Proto = Yardfoot005
+Hex = 2 12
+
+[Quarry/Item]
+$Id = 46
+$Proto = Yardfoot004
+Hex = 2 14
+
+[Quarry/Item]
+$Id = 47
+$Proto = Yardfoot007
+Hex = 2 16
+
+[Quarry/Item]
+$Id = 48
+$Proto = Yardfoot006
+Hex = 2 18
+
+[Quarry/Item]
+$Id = 49
+$Proto = Yardfoot003
+Hex = 2 20
+
+[Quarry/Item]
+$Id = 50
+$Proto = Yardfoot004
+Hex = 2 22
+
+[Quarry/Item]
+$Id = 51
+$Proto = Yardfoot004
+Hex = 2 24
+
+[Quarry/Item]
+$Id = 52
+$Proto = Yardfoot007
+Hex = 2 26
+
+[Quarry/Item]
+$Id = 53
+$Proto = Yardfoot007
+Hex = 2 28
+
+[Quarry/Item]
+$Id = 54
+$Proto = Yardfoot003
+Hex = 2 30
+
+[Quarry/Item]
+$Id = 55
+$Proto = Yardfoot005
+Hex = 2 32
+
+[Quarry/Item]
+$Id = 56
+$Proto = Yardfoot000
+Hex = 2 34
+
+[Quarry/Item]
+$Id = 57
+$Proto = Yardfoot004
+Hex = 2 36
+
+[Quarry/Item]
+$Id = 58
+$Proto = Yardfoot006
+Hex = 2 38
+
+[Quarry/Item]
+$Id = 59
+$Proto = Yardfoot000
+Hex = 2 40
+
+[Quarry/Item]
+$Id = 60
+$Proto = Yardfoot005
+Hex = 2 42
+
+[Quarry/Item]
+$Id = 61
+$Proto = Yardfoot004
+Hex = 2 44
+
+[Quarry/Item]
+$Id = 62
+$Proto = Yardfoot006
+Hex = 2 46
+
+[Quarry/Item]
+$Id = 63
+$Proto = Yardfoot004
+Hex = 2 48
+
+[Quarry/Item]
+$Id = 64
+$Proto = Yardfoot006
+Hex = 2 50
+
+[Quarry/Item]
+$Id = 65
+$Proto = Yardfoot005
+Hex = 2 52
+
+[Quarry/Item]
+$Id = 66
+$Proto = Yardfoot005
+Hex = 2 54
+
+[Quarry/Item]
+$Id = 67
+$Proto = Yardfoot007
+Hex = 2 56
+
+[Quarry/Item]
+$Id = 68
+$Proto = Yardfoot003
+Hex = 2 58
+
+[Quarry/Item]
+$Id = 69
+$Proto = Yardfoot004
+Hex = 2 60
+
+[Quarry/Item]
+$Id = 70
+$Proto = Yardfoot006
+Hex = 2 62
+
+[Quarry/Item]
+$Id = 71
+$Proto = Yardfoot004
+Hex = 2 64
+
+[Quarry/Item]
+$Id = 72
+$Proto = Yardfoot005
+Hex = 2 66
+
+[Quarry/Item]
+$Id = 73
+$Proto = Yardfoot006
+Hex = 2 68
+
+[Quarry/Item]
+$Id = 74
+$Proto = Yardfoot000
+Hex = 2 70
+
+[Quarry/Item]
+$Id = 75
+$Proto = Yardfoot004
+Hex = 2 72
+
+[Quarry/Item]
+$Id = 76
+$Proto = Yardfoot006
+Hex = 2 74
+
+[Quarry/Item]
+$Id = 77
+$Proto = Yardfoot006
+Hex = 4 0
+
+[Quarry/Item]
+$Id = 78
+$Proto = Yardfoot006
+Hex = 4 2
+
+[Quarry/Item]
+$Id = 79
+$Proto = Yardfoot006
+Hex = 4 4
+
+[Quarry/Item]
+$Id = 80
+$Proto = Yardfoot006
+Hex = 4 6
+
+[Quarry/Item]
+$Id = 81
+$Proto = Yardfoot005
+Hex = 4 8
+
+[Quarry/Item]
+$Id = 82
+$Proto = Yardfoot007
+Hex = 4 10
+
+[Quarry/Item]
+$Id = 83
+$Proto = Yardfoot006
+Hex = 4 12
+
+[Quarry/Item]
+$Id = 84
+$Proto = Yardfoot005
+Hex = 4 14
+
+[Quarry/Item]
+$Id = 85
+$Proto = Yardfoot000
+Hex = 4 16
+
+[Quarry/Item]
+$Id = 86
+$Proto = Yardfoot000
+Hex = 4 18
+
+[Quarry/Item]
+$Id = 87
+$Proto = Yardfoot005
+Hex = 4 20
+
+[Quarry/Item]
+$Id = 88
+$Proto = Yardfoot004
+Hex = 4 22
+
+[Quarry/Item]
+$Id = 89
+$Proto = Yardfoot000
+Hex = 4 24
+
+[Quarry/Item]
+$Id = 90
+$Proto = Yardfoot005
+Hex = 4 26
+
+[Quarry/Item]
+$Id = 91
+$Proto = Yardfoot005
+Hex = 4 28
+
+[Quarry/Item]
+$Id = 92
+$Proto = Yardfoot000
+Hex = 4 30
+
+[Quarry/Item]
+$Id = 93
+$Proto = Yardfoot003
+Hex = 4 32
+
+[Quarry/Item]
+$Id = 94
+$Proto = Yardfoot006
+Hex = 4 34
+
+[Quarry/Item]
+$Id = 95
+$Proto = Yardfoot003
+Hex = 4 36
+
+[Quarry/Item]
+$Id = 96
+$Proto = Yardfoot005
+Hex = 4 38
+
+[Quarry/Item]
+$Id = 97
+$Proto = Yardfoot000
+Hex = 4 40
+
+[Quarry/Item]
+$Id = 98
+$Proto = Yardfoot000
+Hex = 4 42
+
+[Quarry/Item]
+$Id = 99
+$Proto = Yardfoot005
+Hex = 4 44
+
+[Quarry/Item]
+$Id = 100
+$Proto = Yardfoot003
+Hex = 4 46
+
+[Quarry/Item]
+$Id = 101
+$Proto = Yardfoot003
+Hex = 4 48
+
+[Quarry/Item]
+$Id = 102
+$Proto = Yardfoot000
+Hex = 4 50
+
+[Quarry/Item]
+$Id = 103
+$Proto = Yardfoot006
+Hex = 4 52
+
+[Quarry/Item]
+$Id = 104
+$Proto = Yardfoot005
+Hex = 4 54
+
+[Quarry/Item]
+$Id = 105
+$Proto = Yardfoot004
+Hex = 4 56
+
+[Quarry/Item]
+$Id = 106
+$Proto = Yardfoot003
+Hex = 4 58
+
+[Quarry/Item]
+$Id = 107
+$Proto = Yardfoot004
+Hex = 4 60
+
+[Quarry/Item]
+$Id = 108
+$Proto = Yardfoot004
+Hex = 4 62
+
+[Quarry/Item]
+$Id = 109
+$Proto = Yardfoot007
+Hex = 4 64
+
+[Quarry/Item]
+$Id = 110
+$Proto = Yardfoot003
+Hex = 4 66
+
+[Quarry/Item]
+$Id = 111
+$Proto = Yardfoot005
+Hex = 4 68
+
+[Quarry/Item]
+$Id = 112
+$Proto = Yardfoot000
+Hex = 4 70
+
+[Quarry/Item]
+$Id = 113
+$Proto = Yardfoot000
+Hex = 4 72
+
+[Quarry/Item]
+$Id = 114
+$Proto = Yardfoot006
+Hex = 4 74
+
+[Quarry/Item]
+$Id = 115
+$Proto = Yardfoot003
+Hex = 6 0
+
+[Quarry/Item]
+$Id = 116
+$Proto = Yardfoot007
+Hex = 6 2
+
+[Quarry/Item]
+$Id = 117
+$Proto = Yardfoot007
+Hex = 6 4
+
+[Quarry/Item]
+$Id = 118
+$Proto = Yardfoot003
+Hex = 6 6
+
+[Quarry/Item]
+$Id = 119
+$Proto = Yardfoot007
+Hex = 6 8
+
+[Quarry/Item]
+$Id = 120
+$Proto = Yardfoot007
+Hex = 6 10
+
+[Quarry/Item]
+$Id = 121
+$Proto = Yardfoot000
+Hex = 6 12
+
+[Quarry/Item]
+$Id = 122
+$Proto = Yardfoot000
+Hex = 6 14
+
+[Quarry/Item]
+$Id = 123
+$Proto = Yardfoot003
+Hex = 6 16
+
+[Quarry/Item]
+$Id = 124
+$Proto = Yardfoot005
+Hex = 6 18
+
+[Quarry/Item]
+$Id = 125
+$Proto = Yardfoot000
+Hex = 6 20
+
+[Quarry/Item]
+$Id = 126
+$Proto = Yardfoot003
+Hex = 6 22
+
+[Quarry/Item]
+$Id = 127
+$Proto = Yardfoot006
+Hex = 6 24
+
+[Quarry/Item]
+$Id = 128
+$Proto = Yardfoot005
+Hex = 6 26
+
+[Quarry/Item]
+$Id = 129
+$Proto = Yardfoot000
+Hex = 6 28
+
+[Quarry/Item]
+$Id = 130
+$Proto = Yardfoot000
+Hex = 6 30
+
+[Quarry/Item]
+$Id = 131
+$Proto = Yardfoot005
+Hex = 6 32
+
+[Quarry/Item]
+$Id = 132
+$Proto = Yardfoot007
+Hex = 6 34
+
+[Quarry/Item]
+$Id = 133
+$Proto = Yardfoot006
+Hex = 6 36
+
+[Quarry/Item]
+$Id = 134
+$Proto = Yardfoot003
+Hex = 6 38
+
+[Quarry/Item]
+$Id = 135
+$Proto = Yardfoot006
+Hex = 6 40
+
+[Quarry/Item]
+$Id = 136
+$Proto = Yardfoot004
+Hex = 6 42
+
+[Quarry/Item]
+$Id = 137
+$Proto = Yardfoot007
+Hex = 6 44
+
+[Quarry/Item]
+$Id = 138
+$Proto = Yardfoot007
+Hex = 6 46
+
+[Quarry/Item]
+$Id = 139
+$Proto = Yardfoot005
+Hex = 6 48
+
+[Quarry/Item]
+$Id = 140
+$Proto = Yardfoot005
+Hex = 6 50
+
+[Quarry/Item]
+$Id = 141
+$Proto = Yardfoot007
+Hex = 6 52
+
+[Quarry/Item]
+$Id = 142
+$Proto = Yardfoot000
+Hex = 6 54
+
+[Quarry/Item]
+$Id = 143
+$Proto = Yardfoot007
+Hex = 6 56
+
+[Quarry/Item]
+$Id = 144
+$Proto = Yardfoot007
+Hex = 6 58
+
+[Quarry/Item]
+$Id = 145
+$Proto = Yardfoot004
+Hex = 6 60
+
+[Quarry/Item]
+$Id = 146
+$Proto = Yardfoot000
+Hex = 6 62
+
+[Quarry/Item]
+$Id = 147
+$Proto = Yardfoot006
+Hex = 6 64
+
+[Quarry/Item]
+$Id = 148
+$Proto = Yardfoot004
+Hex = 6 66
+
+[Quarry/Item]
+$Id = 149
+$Proto = Yardfoot000
+Hex = 6 68
+
+[Quarry/Item]
+$Id = 150
+$Proto = Yardfoot000
+Hex = 6 70
+
+[Quarry/Item]
+$Id = 151
+$Proto = Yardfoot003
+Hex = 6 72
+
+[Quarry/Item]
+$Id = 152
+$Proto = Yardfoot006
+Hex = 6 74
+
+[Quarry/Item]
+$Id = 153
+$Proto = Yardfoot004
+Hex = 8 0
+
+[Quarry/Item]
+$Id = 154
+$Proto = Yardfoot007
+Hex = 8 2
+
+[Quarry/Item]
+$Id = 155
+$Proto = Yardfoot000
+Hex = 8 4
+
+[Quarry/Item]
+$Id = 156
+$Proto = Yardfoot004
+Hex = 8 6
+
+[Quarry/Item]
+$Id = 157
+$Proto = Yardfoot000
+Hex = 8 8
+
+[Quarry/Item]
+$Id = 158
+$Proto = Yardfoot003
+Hex = 8 10
+
+[Quarry/Item]
+$Id = 159
+$Proto = Yardfoot007
+Hex = 8 12
+
+[Quarry/Item]
+$Id = 160
+$Proto = Yardfoot007
+Hex = 8 14
+
+[Quarry/Item]
+$Id = 161
+$Proto = Yardfoot006
+Hex = 8 16
+
+[Quarry/Item]
+$Id = 162
+$Proto = Yardfoot005
+Hex = 8 18
+
+[Quarry/Item]
+$Id = 163
+$Proto = Yardfoot007
+Hex = 8 20
+
+[Quarry/Item]
+$Id = 164
+$Proto = Yardfoot004
+Hex = 8 22
+
+[Quarry/Item]
+$Id = 165
+$Proto = Yardfoot003
+Hex = 8 24
+
+[Quarry/Item]
+$Id = 166
+$Proto = Yardfoot000
+Hex = 8 26
+
+[Quarry/Item]
+$Id = 167
+$Proto = Yardfoot000
+Hex = 8 28
+
+[Quarry/Item]
+$Id = 168
+$Proto = Yardfoot003
+Hex = 8 30
+
+[Quarry/Item]
+$Id = 169
+$Proto = Yardfoot004
+Hex = 8 32
+
+[Quarry/Item]
+$Id = 170
+$Proto = Yardfoot007
+Hex = 8 34
+
+[Quarry/Item]
+$Id = 171
+$Proto = Yardfoot000
+Hex = 8 36
+
+[Quarry/Item]
+$Id = 172
+$Proto = Yardfoot003
+Hex = 8 38
+
+[Quarry/Item]
+$Id = 173
+$Proto = Yardfoot006
+Hex = 8 40
+
+[Quarry/Item]
+$Id = 174
+$Proto = Yardfoot004
+Hex = 8 42
+
+[Quarry/Item]
+$Id = 175
+$Proto = Yardfoot005
+Hex = 8 44
+
+[Quarry/Item]
+$Id = 176
+$Proto = Yardfoot000
+Hex = 8 46
+
+[Quarry/Item]
+$Id = 177
+$Proto = Yardfoot003
+Hex = 8 48
+
+[Quarry/Item]
+$Id = 178
+$Proto = Yardfoot000
+Hex = 8 50
+
+[Quarry/Item]
+$Id = 179
+$Proto = Yardfoot004
+Hex = 8 52
+
+[Quarry/Item]
+$Id = 180
+$Proto = Yardfoot000
+Hex = 8 54
+
+[Quarry/Item]
+$Id = 181
+$Proto = Yardfoot006
+Hex = 8 56
+
+[Quarry/Item]
+$Id = 182
+$Proto = Yardfoot005
+Hex = 8 58
+
+[Quarry/Item]
+$Id = 183
+$Proto = Yardfoot006
+Hex = 8 60
+
+[Quarry/Item]
+$Id = 184
+$Proto = Yardfoot003
+Hex = 8 62
+
+[Quarry/Item]
+$Id = 185
+$Proto = Yardfoot005
+Hex = 8 64
+
+[Quarry/Item]
+$Id = 186
+$Proto = Yardfoot004
+Hex = 8 66
+
+[Quarry/Item]
+$Id = 187
+$Proto = Yardfoot000
+Hex = 8 68
+
+[Quarry/Item]
+$Id = 188
+$Proto = Yardfoot007
+Hex = 8 70
+
+[Quarry/Item]
+$Id = 189
+$Proto = Yardfoot006
+Hex = 8 72
+
+[Quarry/Item]
+$Id = 190
+$Proto = Yardfoot003
+Hex = 8 74
+
+[Quarry/Item]
+$Id = 191
+$Proto = Yardfoot000
+Hex = 10 0
+
+[Quarry/Item]
+$Id = 192
+$Proto = Yardfoot003
+Hex = 10 2
+
+[Quarry/Item]
+$Id = 193
+$Proto = Yardfoot005
+Hex = 10 4
+
+[Quarry/Item]
+$Id = 194
+$Proto = Yardfoot006
+Hex = 10 6
+
+[Quarry/Item]
+$Id = 195
+$Proto = Yardfoot000
+Hex = 10 8
+
+[Quarry/Item]
+$Id = 196
+$Proto = Yardfoot003
+Hex = 10 10
+
+[Quarry/Item]
+$Id = 197
+$Proto = Yardfoot003
+Hex = 10 12
+
+[Quarry/Item]
+$Id = 198
+$Proto = Yardfoot005
+Hex = 10 14
+
+[Quarry/Item]
+$Id = 199
+$Proto = Yardfoot007
+Hex = 10 16
+
+[Quarry/Item]
+$Id = 200
+$Proto = Yardfoot005
+Hex = 10 18
+
+[Quarry/Item]
+$Id = 201
+$Proto = Yardfoot000
+Hex = 10 20
+
+[Quarry/Item]
+$Id = 202
+$Proto = Yardfoot007
+Hex = 10 22
+
+[Quarry/Item]
+$Id = 203
+$Proto = Yardfoot007
+Hex = 10 24
+
+[Quarry/Item]
+$Id = 204
+$Proto = Yardfoot005
+Hex = 10 26
+
+[Quarry/Item]
+$Id = 205
+$Proto = Yardfoot005
+Hex = 10 28
+
+[Quarry/Item]
+$Id = 206
+$Proto = Yardfoot004
+Hex = 10 30
+
+[Quarry/Item]
+$Id = 207
+$Proto = Yardfoot003
+Hex = 10 32
+
+[Quarry/Item]
+$Id = 208
+$Proto = Yardfoot003
+Hex = 10 34
+
+[Quarry/Item]
+$Id = 209
+$Proto = Yardfoot000
+Hex = 10 36
+
+[Quarry/Item]
+$Id = 210
+$Proto = Yardfoot004
+Hex = 10 38
+
+[Quarry/Item]
+$Id = 211
+$Proto = Yardfoot000
+Hex = 10 40
+
+[Quarry/Item]
+$Id = 212
+$Proto = Yardfoot007
+Hex = 10 42
+
+[Quarry/Item]
+$Id = 213
+$Proto = Yardfoot006
+Hex = 10 44
+
+[Quarry/Item]
+$Id = 214
+$Proto = Yardfoot003
+Hex = 10 46
+
+[Quarry/Item]
+$Id = 215
+$Proto = Yardfoot003
+Hex = 10 48
+
+[Quarry/Item]
+$Id = 216
+$Proto = Yardfoot007
+Hex = 10 50
+
+[Quarry/Item]
+$Id = 217
+$Proto = Yardfoot004
+Hex = 10 52
+
+[Quarry/Item]
+$Id = 218
+$Proto = Yardfoot000
+Hex = 10 54
+
+[Quarry/Item]
+$Id = 219
+$Proto = Yardfoot000
+Hex = 10 56
+
+[Quarry/Item]
+$Id = 220
+$Proto = Yardfoot005
+Hex = 10 58
+
+[Quarry/Item]
+$Id = 221
+$Proto = Yardfoot003
+Hex = 10 60
+
+[Quarry/Item]
+$Id = 222
+$Proto = Yardfoot006
+Hex = 10 62
+
+[Quarry/Item]
+$Id = 223
+$Proto = Yardfoot004
+Hex = 10 64
+
+[Quarry/Item]
+$Id = 224
+$Proto = Yardfoot000
+Hex = 10 66
+
+[Quarry/Item]
+$Id = 225
+$Proto = Yardfoot005
+Hex = 10 68
+
+[Quarry/Item]
+$Id = 226
+$Proto = Yardfoot007
+Hex = 10 70
+
+[Quarry/Item]
+$Id = 227
+$Proto = Yardfoot000
+Hex = 10 72
+
+[Quarry/Item]
+$Id = 228
+$Proto = Yardfoot004
+Hex = 10 74
+
+[Quarry/Item]
+$Id = 229
+$Proto = Yardfoot000
+Hex = 12 0
+
+[Quarry/Item]
+$Id = 230
+$Proto = Yardfoot003
+Hex = 12 2
+
+[Quarry/Item]
+$Id = 231
+$Proto = Yardfoot007
+Hex = 12 4
+
+[Quarry/Item]
+$Id = 232
+$Proto = Yardfoot005
+Hex = 12 6
+
+[Quarry/Item]
+$Id = 233
+$Proto = Yardfoot007
+Hex = 12 8
+
+[Quarry/Item]
+$Id = 234
+$Proto = Yardfoot003
+Hex = 12 10
+
+[Quarry/Item]
+$Id = 235
+$Proto = Yardfoot005
+Hex = 12 12
+
+[Quarry/Item]
+$Id = 236
+$Proto = Yardfoot006
+Hex = 12 14
+
+[Quarry/Item]
+$Id = 237
+$Proto = Yardfoot005
+Hex = 12 16
+
+[Quarry/Item]
+$Id = 238
+$Proto = Yardfoot003
+Hex = 12 18
+
+[Quarry/Item]
+$Id = 239
+$Proto = Yardfoot004
+Hex = 12 20
+
+[Quarry/Item]
+$Id = 240
+$Proto = Yardfoot004
+Hex = 12 22
+
+[Quarry/Item]
+$Id = 241
+$Proto = Yardfoot004
+Hex = 12 24
+
+[Quarry/Item]
+$Id = 242
+$Proto = Yardfoot007
+Hex = 12 26
+
+[Quarry/Item]
+$Id = 243
+$Proto = Yardfoot000
+Hex = 12 28
+
+[Quarry/Item]
+$Id = 244
+$Proto = Yardfoot007
+Hex = 12 30
+
+[Quarry/Item]
+$Id = 245
+$Proto = Yardfoot005
+Hex = 12 32
+
+[Quarry/Item]
+$Id = 246
+$Proto = Yardfoot006
+Hex = 12 34
+
+[Quarry/Item]
+$Id = 247
+$Proto = Yardfoot007
+Hex = 12 36
+
+[Quarry/Item]
+$Id = 248
+$Proto = Yardfoot000
+Hex = 12 38
+
+[Quarry/Item]
+$Id = 249
+$Proto = Yardfoot003
+Hex = 12 40
+
+[Quarry/Item]
+$Id = 250
+$Proto = Yardfoot006
+Hex = 12 42
+
+[Quarry/Item]
+$Id = 251
+$Proto = Yardfoot006
+Hex = 12 44
+
+[Quarry/Item]
+$Id = 252
+$Proto = Yardfoot007
+Hex = 12 46
+
+[Quarry/Item]
+$Id = 253
+$Proto = Yardfoot004
+Hex = 12 48
+
+[Quarry/Item]
+$Id = 254
+$Proto = Yardfoot004
+Hex = 12 50
+
+[Quarry/Item]
+$Id = 255
+$Proto = Yardfoot006
+Hex = 12 52
+
+[Quarry/Item]
+$Id = 256
+$Proto = Yardfoot004
+Hex = 12 54
+
+[Quarry/Item]
+$Id = 257
+$Proto = Yardfoot003
+Hex = 12 56
+
+[Quarry/Item]
+$Id = 258
+$Proto = Yardfoot004
+Hex = 12 58
+
+[Quarry/Item]
+$Id = 259
+$Proto = Yardfoot004
+Hex = 12 60
+
+[Quarry/Item]
+$Id = 260
+$Proto = Yardfoot006
+Hex = 12 62
+
+[Quarry/Item]
+$Id = 261
+$Proto = Yardfoot003
+Hex = 12 64
+
+[Quarry/Item]
+$Id = 262
+$Proto = Yardfoot004
+Hex = 12 66
+
+[Quarry/Item]
+$Id = 263
+$Proto = Yardfoot006
+Hex = 12 68
+
+[Quarry/Item]
+$Id = 264
+$Proto = Yardfoot005
+Hex = 12 70
+
+[Quarry/Item]
+$Id = 265
+$Proto = Yardfoot007
+Hex = 12 72
+
+[Quarry/Item]
+$Id = 266
+$Proto = Yardfoot005
+Hex = 12 74
+
+[Quarry/Item]
+$Id = 267
+$Proto = Yardfoot003
+Hex = 14 0
+
+[Quarry/Item]
+$Id = 268
+$Proto = Yardfoot006
+Hex = 14 2
+
+[Quarry/Item]
+$Id = 269
+$Proto = Yardfoot003
+Hex = 14 4
+
+[Quarry/Item]
+$Id = 270
+$Proto = Yardfoot005
+Hex = 14 6
+
+[Quarry/Item]
+$Id = 271
+$Proto = Yardfoot005
+Hex = 14 8
+
+[Quarry/Item]
+$Id = 272
+$Proto = Yardfoot004
+Hex = 14 10
+
+[Quarry/Item]
+$Id = 273
+$Proto = Yardfoot000
+Hex = 14 12
+
+[Quarry/Item]
+$Id = 274
+$Proto = Yardfoot005
+Hex = 14 14
+
+[Quarry/Item]
+$Id = 275
+$Proto = Yardfoot007
+Hex = 14 16
+
+[Quarry/Item]
+$Id = 276
+$Proto = Yardfoot007
+Hex = 14 18
+
+[Quarry/Item]
+$Id = 277
+$Proto = Yardfoot006
+Hex = 14 20
+
+[Quarry/Item]
+$Id = 278
+$Proto = Yardfoot003
+Hex = 14 22
+
+[Quarry/Item]
+$Id = 279
+$Proto = Yardfoot007
+Hex = 14 24
+
+[Quarry/Item]
+$Id = 280
+$Proto = Yardfoot003
+Hex = 14 26
+
+[Quarry/Item]
+$Id = 281
+$Proto = Yardfoot000
+Hex = 14 28
+
+[Quarry/Item]
+$Id = 282
+$Proto = Yardfoot000
+Hex = 14 30
+
+[Quarry/Item]
+$Id = 283
+$Proto = Yardfoot005
+Hex = 14 32
+
+[Quarry/Item]
+$Id = 284
+$Proto = Yardfoot004
+Hex = 14 34
+
+[Quarry/Item]
+$Id = 285
+$Proto = Yardfoot003
+Hex = 14 36
+
+[Quarry/Item]
+$Id = 286
+$Proto = Yardfoot000
+Hex = 14 38
+
+[Quarry/Item]
+$Id = 287
+$Proto = Yardfoot006
+Hex = 14 40
+
+[Quarry/Item]
+$Id = 288
+$Proto = Yardfoot006
+Hex = 14 42
+
+[Quarry/Item]
+$Id = 289
+$Proto = Yardfoot003
+Hex = 14 44
+
+[Quarry/Item]
+$Id = 290
+$Proto = Yardfoot003
+Hex = 14 46
+
+[Quarry/Item]
+$Id = 291
+$Proto = Yardfoot006
+Hex = 14 48
+
+[Quarry/Item]
+$Id = 292
+$Proto = Yardfoot004
+Hex = 14 50
+
+[Quarry/Item]
+$Id = 293
+$Proto = Yardfoot006
+Hex = 14 52
+
+[Quarry/Item]
+$Id = 294
+$Proto = Yardfoot000
+Hex = 14 54
+
+[Quarry/Item]
+$Id = 295
+$Proto = Yardfoot006
+Hex = 14 56
+
+[Quarry/Item]
+$Id = 296
+$Proto = Yardfoot004
+Hex = 14 58
+
+[Quarry/Item]
+$Id = 297
+$Proto = Yardfoot000
+Hex = 14 60
+
+[Quarry/Item]
+$Id = 298
+$Proto = Yardfoot000
+Hex = 14 62
+
+[Quarry/Item]
+$Id = 299
+$Proto = Yardfoot006
+Hex = 14 64
+
+[Quarry/Item]
+$Id = 300
+$Proto = Yardfoot007
+Hex = 14 66
+
+[Quarry/Item]
+$Id = 301
+$Proto = Yardfoot000
+Hex = 14 68
+
+[Quarry/Item]
+$Id = 302
+$Proto = Yardfoot007
+Hex = 14 70
+
+[Quarry/Item]
+$Id = 303
+$Proto = Yardfoot000
+Hex = 14 72
+
+[Quarry/Item]
+$Id = 304
+$Proto = Yardfoot000
+Hex = 14 74
+
+[Quarry/Item]
+$Id = 305
+$Proto = Yardfoot006
+Hex = 16 0
+
+[Quarry/Item]
+$Id = 306
+$Proto = Yardfoot000
+Hex = 16 2
+
+[Quarry/Item]
+$Id = 307
+$Proto = Yardfoot003
+Hex = 16 4
+
+[Quarry/Item]
+$Id = 308
+$Proto = Yardfoot004
+Hex = 16 6
+
+[Quarry/Item]
+$Id = 309
+$Proto = Yardfoot006
+Hex = 16 8
+
+[Quarry/Item]
+$Id = 310
+$Proto = Yardfoot004
+Hex = 16 10
+
+[Quarry/Item]
+$Id = 311
+$Proto = Yardfoot004
+Hex = 16 12
+
+[Quarry/Item]
+$Id = 312
+$Proto = Yardfoot005
+Hex = 16 14
+
+[Quarry/Item]
+$Id = 313
+$Proto = Yardfoot006
+Hex = 16 16
+
+[Quarry/Item]
+$Id = 314
+$Proto = Yardfoot006
+Hex = 16 18
+
+[Quarry/Item]
+$Id = 315
+$Proto = Yardfoot006
+Hex = 16 20
+
+[Quarry/Item]
+$Id = 316
+$Proto = Yardfoot007
+Hex = 16 22
+
+[Quarry/Item]
+$Id = 317
+$Proto = Yardfoot006
+Hex = 16 24
+
+[Quarry/Item]
+$Id = 318
+$Proto = Yardfoot004
+Hex = 16 26
+
+[Quarry/Item]
+$Id = 319
+$Proto = Yardfoot004
+Hex = 16 28
+
+[Quarry/Item]
+$Id = 320
+$Proto = Yardfoot007
+Hex = 16 30
+
+[Quarry/Item]
+$Id = 321
+$Proto = Yardfoot007
+Hex = 16 32
+
+[Quarry/Item]
+$Id = 322
+$Proto = Yardfoot000
+Hex = 16 34
+
+[Quarry/Item]
+$Id = 323
+$Proto = Yardfoot003
+Hex = 16 36
+
+[Quarry/Item]
+$Id = 324
+$Proto = Yardfoot006
+Hex = 16 38
+
+[Quarry/Item]
+$Id = 325
+$Proto = Yardfoot007
+Hex = 16 40
+
+[Quarry/Item]
+$Id = 326
+$Proto = Yardfoot004
+Hex = 16 42
+
+[Quarry/Item]
+$Id = 327
+$Proto = Yardfoot007
+Hex = 16 44
+
+[Quarry/Item]
+$Id = 328
+$Proto = Yardfoot004
+Hex = 16 46
+
+[Quarry/Item]
+$Id = 329
+$Proto = Yardfoot000
+Hex = 16 48
+
+[Quarry/Item]
+$Id = 330
+$Proto = Yardfoot003
+Hex = 16 50
+
+[Quarry/Item]
+$Id = 331
+$Proto = Yardfoot003
+Hex = 16 52
+
+[Quarry/Item]
+$Id = 332
+$Proto = Yardfoot000
+Hex = 16 54
+
+[Quarry/Item]
+$Id = 333
+$Proto = Yardfoot000
+Hex = 16 56
+
+[Quarry/Item]
+$Id = 334
+$Proto = Yardfoot004
+Hex = 16 58
+
+[Quarry/Item]
+$Id = 335
+$Proto = Yardfoot004
+Hex = 16 60
+
+[Quarry/Item]
+$Id = 336
+$Proto = Yardfoot000
+Hex = 16 62
+
+[Quarry/Item]
+$Id = 337
+$Proto = Yardfoot004
+Hex = 16 64
+
+[Quarry/Item]
+$Id = 338
+$Proto = Yardfoot000
+Hex = 16 66
+
+[Quarry/Item]
+$Id = 339
+$Proto = Yardfoot000
+Hex = 16 68
+
+[Quarry/Item]
+$Id = 340
+$Proto = Yardfoot005
+Hex = 16 70
+
+[Quarry/Item]
+$Id = 341
+$Proto = Yardfoot004
+Hex = 16 72
+
+[Quarry/Item]
+$Id = 342
+$Proto = Yardfoot003
+Hex = 16 74
+
+[Quarry/Item]
+$Id = 343
+$Proto = Yardfoot003
+Hex = 18 0
+
+[Quarry/Item]
+$Id = 344
+$Proto = Yardfoot005
+Hex = 18 2
+
+[Quarry/Item]
+$Id = 345
+$Proto = Yardfoot004
+Hex = 18 4
+
+[Quarry/Item]
+$Id = 346
+$Proto = Yardfoot005
+Hex = 18 6
+
+[Quarry/Item]
+$Id = 347
+$Proto = Yardfoot005
+Hex = 18 8
+
+[Quarry/Item]
+$Id = 348
+$Proto = Yardfoot004
+Hex = 18 10
+
+[Quarry/Item]
+$Id = 349
+$Proto = Yardfoot003
+Hex = 18 12
+
+[Quarry/Item]
+$Id = 350
+$Proto = Yardfoot005
+Hex = 18 14
+
+[Quarry/Item]
+$Id = 351
+$Proto = Yardfoot004
+Hex = 18 16
+
+[Quarry/Item]
+$Id = 352
+$Proto = Yardfoot003
+Hex = 18 18
+
+[Quarry/Item]
+$Id = 353
+$Proto = Yardfoot006
+Hex = 18 20
+
+[Quarry/Item]
+$Id = 354
+$Proto = Yardfoot003
+Hex = 18 22
+
+[Quarry/Item]
+$Id = 355
+$Proto = Yardfoot006
+Hex = 18 24
+
+[Quarry/Item]
+$Id = 356
+$Proto = Yardfoot004
+Hex = 18 26
+
+[Quarry/Item]
+$Id = 357
+$Proto = Yardfoot000
+Hex = 18 28
+
+[Quarry/Item]
+$Id = 358
+$Proto = Yardfoot005
+Hex = 18 30
+
+[Quarry/Item]
+$Id = 359
+$Proto = Yardfoot004
+Hex = 18 32
+
+[Quarry/Item]
+$Id = 360
+$Proto = Yardfoot006
+Hex = 18 34
+
+[Quarry/Item]
+$Id = 361
+$Proto = Yardfoot006
+Hex = 18 36
+
+[Quarry/Item]
+$Id = 362
+$Proto = Yardfoot003
+Hex = 18 38
+
+[Quarry/Item]
+$Id = 363
+$Proto = Yardfoot000
+Hex = 18 40
+
+[Quarry/Item]
+$Id = 364
+$Proto = Yardfoot003
+Hex = 18 42
+
+[Quarry/Item]
+$Id = 365
+$Proto = Yardfoot003
+Hex = 18 44
+
+[Quarry/Item]
+$Id = 366
+$Proto = Yardfoot004
+Hex = 18 46
+
+[Quarry/Item]
+$Id = 367
+$Proto = Yardfoot006
+Hex = 18 48
+
+[Quarry/Item]
+$Id = 368
+$Proto = Yardfoot003
+Hex = 18 50
+
+[Quarry/Item]
+$Id = 369
+$Proto = Yardfoot005
+Hex = 18 52
+
+[Quarry/Item]
+$Id = 370
+$Proto = Yardfoot000
+Hex = 18 54
+
+[Quarry/Item]
+$Id = 371
+$Proto = Yardfoot004
+Hex = 18 56
+
+[Quarry/Item]
+$Id = 372
+$Proto = Yardfoot003
+Hex = 18 58
+
+[Quarry/Item]
+$Id = 373
+$Proto = Yardfoot003
+Hex = 18 60
+
+[Quarry/Item]
+$Id = 374
+$Proto = Yardfoot000
+Hex = 18 62
+
+[Quarry/Item]
+$Id = 375
+$Proto = Yardfoot006
+Hex = 18 64
+
+[Quarry/Item]
+$Id = 376
+$Proto = Yardfoot005
+Hex = 18 66
+
+[Quarry/Item]
+$Id = 377
+$Proto = Yardfoot004
+Hex = 18 68
+
+[Quarry/Item]
+$Id = 378
+$Proto = Yardfoot003
+Hex = 18 70
+
+[Quarry/Item]
+$Id = 379
+$Proto = Yardfoot006
+Hex = 18 72
+
+[Quarry/Item]
+$Id = 380
+$Proto = Yardfoot005
+Hex = 18 74
+
+[Quarry/Item]
+$Id = 381
+$Proto = Yardfoot000
+Hex = 20 0
+
+[Quarry/Item]
+$Id = 382
+$Proto = Yardfoot007
+Hex = 20 2
+
+[Quarry/Item]
+$Id = 383
+$Proto = Yardfoot004
+Hex = 20 4
+
+[Quarry/Item]
+$Id = 384
+$Proto = Yardfoot003
+Hex = 20 6
+
+[Quarry/Item]
+$Id = 385
+$Proto = Yardfoot005
+Hex = 20 8
+
+[Quarry/Item]
+$Id = 386
+$Proto = Yardfoot003
+Hex = 20 10
+
+[Quarry/Item]
+$Id = 387
+$Proto = Yardfoot007
+Hex = 20 12
+
+[Quarry/Item]
+$Id = 388
+$Proto = Yardfoot006
+Hex = 20 14
+
+[Quarry/Item]
+$Id = 389
+$Proto = Yardfoot005
+Hex = 20 16
+
+[Quarry/Item]
+$Id = 390
+$Proto = Yardfoot005
+Hex = 20 18
+
+[Quarry/Item]
+$Id = 391
+$Proto = Yardfoot007
+Hex = 20 20
+
+[Quarry/Item]
+$Id = 392
+$Proto = Yardfoot006
+Hex = 20 22
+
+[Quarry/Item]
+$Id = 393
+$Proto = Yardfoot000
+Hex = 20 24
+
+[Quarry/Item]
+$Id = 394
+$Proto = Yardfoot005
+Hex = 20 26
+
+[Quarry/Item]
+$Id = 395
+$Proto = Yardfoot007
+Hex = 20 28
+
+[Quarry/Item]
+$Id = 396
+$Proto = Yardfoot005
+Hex = 20 30
+
+[Quarry/Item]
+$Id = 397
+$Proto = Yardfoot007
+Hex = 20 32
+
+[Quarry/Item]
+$Id = 398
+$Proto = Yardfoot005
+Hex = 20 34
+
+[Quarry/Item]
+$Id = 399
+$Proto = Yardfoot004
+Hex = 20 36
+
+[Quarry/Item]
+$Id = 400
+$Proto = Yardfoot003
+Hex = 20 38
+
+[Quarry/Item]
+$Id = 401
+$Proto = Yardfoot004
+Hex = 20 40
+
+[Quarry/Item]
+$Id = 402
+$Proto = Yardfoot007
+Hex = 20 42
+
+[Quarry/Item]
+$Id = 403
+$Proto = Yardfoot000
+Hex = 20 44
+
+[Quarry/Item]
+$Id = 404
+$Proto = Yardfoot000
+Hex = 20 46
+
+[Quarry/Item]
+$Id = 405
+$Proto = Yardfoot000
+Hex = 20 48
+
+[Quarry/Item]
+$Id = 406
+$Proto = Yardfoot003
+Hex = 20 50
+
+[Quarry/Item]
+$Id = 407
+$Proto = Yardfoot005
+Hex = 20 52
+
+[Quarry/Item]
+$Id = 408
+$Proto = Yardfoot000
+Hex = 20 54
+
+[Quarry/Item]
+$Id = 409
+$Proto = Yardfoot003
+Hex = 20 56
+
+[Quarry/Item]
+$Id = 410
+$Proto = Yardfoot006
+Hex = 20 58
+
+[Quarry/Item]
+$Id = 411
+$Proto = Yardfoot005
+Hex = 20 60
+
+[Quarry/Item]
+$Id = 412
+$Proto = Yardfoot007
+Hex = 20 62
+
+[Quarry/Item]
+$Id = 413
+$Proto = Yardfoot004
+Hex = 20 64
+
+[Quarry/Item]
+$Id = 414
+$Proto = Yardfoot007
+Hex = 20 66
+
+[Quarry/Item]
+$Id = 415
+$Proto = Yardfoot003
+Hex = 20 68
+
+[Quarry/Item]
+$Id = 416
+$Proto = Yardfoot000
+Hex = 20 70
+
+[Quarry/Item]
+$Id = 417
+$Proto = Yardfoot003
+Hex = 20 72
+
+[Quarry/Item]
+$Id = 418
+$Proto = Yardfoot006
+Hex = 20 74
+
+[Quarry/Item]
+$Id = 419
+$Proto = Yardfoot004
+Hex = 22 0
+
+[Quarry/Item]
+$Id = 420
+$Proto = Yardfoot006
+Hex = 22 2
+
+[Quarry/Item]
+$Id = 421
+$Proto = Yardfoot003
+Hex = 22 4
+
+[Quarry/Item]
+$Id = 422
+$Proto = Yardfoot006
+Hex = 22 6
+
+[Quarry/Item]
+$Id = 423
+$Proto = Yardfoot007
+Hex = 22 8
+
+[Quarry/Item]
+$Id = 424
+$Proto = Yardfoot003
+Hex = 22 10
+
+[Quarry/Item]
+$Id = 425
+$Proto = Yardfoot004
+Hex = 22 12
+
+[Quarry/Item]
+$Id = 426
+$Proto = Yardfoot007
+Hex = 22 14
+
+[Quarry/Item]
+$Id = 427
+$Proto = Yardfoot005
+Hex = 22 16
+
+[Quarry/Item]
+$Id = 428
+$Proto = Yardfoot005
+Hex = 22 18
+
+[Quarry/Item]
+$Id = 429
+$Proto = Yardfoot006
+Hex = 22 20
+
+[Quarry/Item]
+$Id = 430
+$Proto = Yardfoot007
+Hex = 22 22
+
+[Quarry/Item]
+$Id = 431
+$Proto = Yardfoot003
+Hex = 22 24
+
+[Quarry/Item]
+$Id = 432
+$Proto = Yardfoot005
+Hex = 22 26
+
+[Quarry/Item]
+$Id = 433
+$Proto = Yardfoot007
+Hex = 22 28
+
+[Quarry/Item]
+$Id = 434
+$Proto = Yardfoot005
+Hex = 22 30
+
+[Quarry/Item]
+$Id = 435
+$Proto = Yardfoot006
+Hex = 22 32
+
+[Quarry/Item]
+$Id = 436
+$Proto = Yardfoot005
+Hex = 22 34
+
+[Quarry/Item]
+$Id = 437
+$Proto = Yardfoot004
+Hex = 22 36
+
+[Quarry/Item]
+$Id = 438
+$Proto = Yardfoot003
+Hex = 22 38
+
+[Quarry/Item]
+$Id = 439
+$Proto = Yardfoot003
+Hex = 22 40
+
+[Quarry/Item]
+$Id = 440
+$Proto = Yardfoot003
+Hex = 22 42
+
+[Quarry/Item]
+$Id = 441
+$Proto = Yardfoot007
+Hex = 22 44
+
+[Quarry/Item]
+$Id = 442
+$Proto = Yardfoot006
+Hex = 22 46
+
+[Quarry/Item]
+$Id = 443
+$Proto = Yardfoot004
+Hex = 22 48
+
+[Quarry/Item]
+$Id = 444
+$Proto = Yardfoot007
+Hex = 22 50
+
+[Quarry/Item]
+$Id = 445
+$Proto = Yardfoot004
+Hex = 22 52
+
+[Quarry/Item]
+$Id = 446
+$Proto = Yardfoot006
+Hex = 22 54
+
+[Quarry/Item]
+$Id = 447
+$Proto = Yardfoot000
+Hex = 22 56
+
+[Quarry/Item]
+$Id = 448
+$Proto = Yardfoot006
+Hex = 22 58
+
+[Quarry/Item]
+$Id = 449
+$Proto = Yardfoot003
+Hex = 22 60
+
+[Quarry/Item]
+$Id = 450
+$Proto = Yardfoot006
+Hex = 22 62
+
+[Quarry/Item]
+$Id = 451
+$Proto = Yardfoot006
+Hex = 22 64
+
+[Quarry/Item]
+$Id = 452
+$Proto = Yardfoot003
+Hex = 22 66
+
+[Quarry/Item]
+$Id = 453
+$Proto = Yardfoot004
+Hex = 22 68
+
+[Quarry/Item]
+$Id = 454
+$Proto = Yardfoot005
+Hex = 22 70
+
+[Quarry/Item]
+$Id = 455
+$Proto = Yardfoot004
+Hex = 22 72
+
+[Quarry/Item]
+$Id = 456
+$Proto = Yardfoot000
+Hex = 22 74
+
+[Quarry/Item]
+$Id = 457
+$Proto = Yardfoot006
+Hex = 24 0
+
+[Quarry/Item]
+$Id = 458
+$Proto = Yardfoot007
+Hex = 24 2
+
+[Quarry/Item]
+$Id = 459
+$Proto = Yardfoot003
+Hex = 24 4
+
+[Quarry/Item]
+$Id = 460
+$Proto = Yardfoot004
+Hex = 24 6
+
+[Quarry/Item]
+$Id = 461
+$Proto = Yardfoot005
+Hex = 24 8
+
+[Quarry/Item]
+$Id = 462
+$Proto = Yardfoot004
+Hex = 24 10
+
+[Quarry/Item]
+$Id = 463
+$Proto = Yardfoot003
+Hex = 24 12
+
+[Quarry/Item]
+$Id = 464
+$Proto = Yardfoot007
+Hex = 24 14
+
+[Quarry/Item]
+$Id = 465
+$Proto = Yardfoot003
+Hex = 24 16
+
+[Quarry/Item]
+$Id = 466
+$Proto = Yardfoot000
+Hex = 24 18
+
+[Quarry/Item]
+$Id = 467
+$Proto = Yardfoot006
+Hex = 24 20
+
+[Quarry/Item]
+$Id = 468
+$Proto = Yardfoot006
+Hex = 24 22
+
+[Quarry/Item]
+$Id = 469
+$Proto = Yardfoot006
+Hex = 24 24
+
+[Quarry/Item]
+$Id = 470
+$Proto = Yardfoot004
+Hex = 24 26
+
+[Quarry/Item]
+$Id = 471
+$Proto = Yardfoot007
+Hex = 24 28
+
+[Quarry/Item]
+$Id = 472
+$Proto = Yardfoot000
+Hex = 24 30
+
+[Quarry/Item]
+$Id = 473
+$Proto = Yardfoot003
+Hex = 24 32
+
+[Quarry/Item]
+$Id = 474
+$Proto = Yardfoot007
+Hex = 24 34
+
+[Quarry/Item]
+$Id = 475
+$Proto = Yardfoot006
+Hex = 24 36
+
+[Quarry/Item]
+$Id = 476
+$Proto = Yardfoot007
+Hex = 24 38
+
+[Quarry/Item]
+$Id = 477
+$Proto = Yardfoot003
+Hex = 24 40
+
+[Quarry/Item]
+$Id = 478
+$Proto = Yardfoot005
+Hex = 24 42
+
+[Quarry/Item]
+$Id = 479
+$Proto = Yardfoot003
+Hex = 24 44
+
+[Quarry/Item]
+$Id = 480
+$Proto = Yardfoot000
+Hex = 24 46
+
+[Quarry/Item]
+$Id = 481
+$Proto = Yardfoot004
+Hex = 24 48
+
+[Quarry/Item]
+$Id = 482
+$Proto = Yardfoot006
+Hex = 24 50
+
+[Quarry/Item]
+$Id = 483
+$Proto = Yardfoot007
+Hex = 24 52
+
+[Quarry/Item]
+$Id = 484
+$Proto = Yardfoot007
+Hex = 24 54
+
+[Quarry/Item]
+$Id = 485
+$Proto = Yardfoot004
+Hex = 24 56
+
+[Quarry/Item]
+$Id = 486
+$Proto = Yardfoot000
+Hex = 24 58
+
+[Quarry/Item]
+$Id = 487
+$Proto = Yardfoot000
+Hex = 24 60
+
+[Quarry/Item]
+$Id = 488
+$Proto = Yardfoot003
+Hex = 24 62
+
+[Quarry/Item]
+$Id = 489
+$Proto = Yardfoot005
+Hex = 24 64
+
+[Quarry/Item]
+$Id = 490
+$Proto = Yardfoot004
+Hex = 24 66
+
+[Quarry/Item]
+$Id = 491
+$Proto = Yardfoot003
+Hex = 24 68
+
+[Quarry/Item]
+$Id = 492
+$Proto = Yardfoot005
+Hex = 24 70
+
+[Quarry/Item]
+$Id = 493
+$Proto = Yardfoot003
+Hex = 24 72
+
+[Quarry/Item]
+$Id = 494
+$Proto = Yardfoot006
+Hex = 24 74
+
+[Quarry/Item]
+$Id = 495
+$Proto = Yardfoot006
+Hex = 26 0
+
+[Quarry/Item]
+$Id = 496
+$Proto = Yardfoot003
+Hex = 26 2
+
+[Quarry/Item]
+$Id = 497
+$Proto = Yardfoot007
+Hex = 26 4
+
+[Quarry/Item]
+$Id = 498
+$Proto = Yardfoot000
+Hex = 26 6
+
+[Quarry/Item]
+$Id = 499
+$Proto = Yardfoot004
+Hex = 26 8
+
+[Quarry/Item]
+$Id = 500
+$Proto = Yardfoot004
+Hex = 26 10
+
+[Quarry/Item]
+$Id = 501
+$Proto = Yardfoot000
+Hex = 26 12
+
+[Quarry/Item]
+$Id = 502
+$Proto = Yardfoot005
+Hex = 26 14
+
+[Quarry/Item]
+$Id = 503
+$Proto = Yardfoot003
+Hex = 26 16
+
+[Quarry/Item]
+$Id = 504
+$Proto = Yardfoot003
+Hex = 26 18
+
+[Quarry/Item]
+$Id = 505
+$Proto = Yardfoot007
+Hex = 26 20
+
+[Quarry/Item]
+$Id = 506
+$Proto = Yardfoot000
+Hex = 26 22
+
+[Quarry/Item]
+$Id = 507
+$Proto = Yardfoot007
+Hex = 26 24
+
+[Quarry/Item]
+$Id = 508
+$Proto = Yardfoot006
+Hex = 26 26
+
+[Quarry/Item]
+$Id = 509
+$Proto = Yardfoot007
+Hex = 26 28
+
+[Quarry/Item]
+$Id = 510
+$Proto = Yardfoot004
+Hex = 26 30
+
+[Quarry/Item]
+$Id = 511
+$Proto = Yardfoot007
+Hex = 26 32
+
+[Quarry/Item]
+$Id = 512
+$Proto = Yardfoot005
+Hex = 26 34
+
+[Quarry/Item]
+$Id = 513
+$Proto = Yardfoot006
+Hex = 26 36
+
+[Quarry/Item]
+$Id = 514
+$Proto = Yardfoot005
+Hex = 26 38
+
+[Quarry/Item]
+$Id = 515
+$Proto = Yardfoot004
+Hex = 26 40
+
+[Quarry/Item]
+$Id = 516
+$Proto = Yardfoot007
+Hex = 26 42
+
+[Quarry/Item]
+$Id = 517
+$Proto = Yardfoot006
+Hex = 26 44
+
+[Quarry/Item]
+$Id = 518
+$Proto = Yardfoot004
+Hex = 26 46
+
+[Quarry/Item]
+$Id = 519
+$Proto = Yardfoot003
+Hex = 26 48
+
+[Quarry/Item]
+$Id = 520
+$Proto = Yardfoot003
+Hex = 26 50
+
+[Quarry/Item]
+$Id = 521
+$Proto = Yardfoot007
+Hex = 26 52
+
+[Quarry/Item]
+$Id = 522
+$Proto = Yardfoot007
+Hex = 26 54
+
+[Quarry/Item]
+$Id = 523
+$Proto = Yardfoot000
+Hex = 26 56
+
+[Quarry/Item]
+$Id = 524
+$Proto = Yardfoot006
+Hex = 26 58
+
+[Quarry/Item]
+$Id = 525
+$Proto = Yardfoot000
+Hex = 26 60
+
+[Quarry/Item]
+$Id = 526
+$Proto = Yardfoot004
+Hex = 26 62
+
+[Quarry/Item]
+$Id = 527
+$Proto = Yardfoot000
+Hex = 26 64
+
+[Quarry/Item]
+$Id = 528
+$Proto = Yardfoot000
+Hex = 26 66
+
+[Quarry/Item]
+$Id = 529
+$Proto = Yardfoot006
+Hex = 26 68
+
+[Quarry/Item]
+$Id = 530
+$Proto = Yardfoot006
+Hex = 26 70
+
+[Quarry/Item]
+$Id = 531
+$Proto = Yardfoot005
+Hex = 26 72
+
+[Quarry/Item]
+$Id = 532
+$Proto = Yardfoot007
+Hex = 26 74
+
+[Quarry/Item]
+$Id = 533
+$Proto = Yardfoot004
+Hex = 28 0
+
+[Quarry/Item]
+$Id = 534
+$Proto = Yardfoot005
+Hex = 28 2
+
+[Quarry/Item]
+$Id = 535
+$Proto = Yardfoot007
+Hex = 28 4
+
+[Quarry/Item]
+$Id = 536
+$Proto = Yardfoot000
+Hex = 28 6
+
+[Quarry/Item]
+$Id = 537
+$Proto = Yardfoot003
+Hex = 28 8
+
+[Quarry/Item]
+$Id = 538
+$Proto = Yardfoot005
+Hex = 28 10
+
+[Quarry/Item]
+$Id = 539
+$Proto = Yardfoot004
+Hex = 28 12
+
+[Quarry/Item]
+$Id = 540
+$Proto = Yardfoot000
+Hex = 28 14
+
+[Quarry/Item]
+$Id = 541
+$Proto = Yardfoot006
+Hex = 28 16
+
+[Quarry/Item]
+$Id = 542
+$Proto = Yardfoot004
+Hex = 28 18
+
+[Quarry/Item]
+$Id = 543
+$Proto = Yardfoot006
+Hex = 28 20
+
+[Quarry/Item]
+$Id = 544
+$Proto = Yardfoot006
+Hex = 28 22
+
+[Quarry/Item]
+$Id = 545
+$Proto = Yardfoot004
+Hex = 28 24
+
+[Quarry/Item]
+$Id = 546
+$Proto = Yardfoot003
+Hex = 28 26
+
+[Quarry/Item]
+$Id = 547
+$Proto = Yardfoot007
+Hex = 28 28
+
+[Quarry/Item]
+$Id = 548
+$Proto = Yardfoot004
+Hex = 28 30
+
+[Quarry/Item]
+$Id = 549
+$Proto = Yardfoot005
+Hex = 28 32
+
+[Quarry/Item]
+$Id = 550
+$Proto = Yardfoot006
+Hex = 28 34
+
+[Quarry/Item]
+$Id = 551
+$Proto = Yardfoot000
+Hex = 28 36
+
+[Quarry/Item]
+$Id = 552
+$Proto = Yardfoot000
+Hex = 28 38
+
+[Quarry/Item]
+$Id = 553
+$Proto = Yardfoot007
+Hex = 28 40
+
+[Quarry/Item]
+$Id = 554
+$Proto = Yardfoot004
+Hex = 28 42
+
+[Quarry/Item]
+$Id = 555
+$Proto = Yardfoot006
+Hex = 28 44
+
+[Quarry/Item]
+$Id = 556
+$Proto = Yardfoot000
+Hex = 28 46
+
+[Quarry/Item]
+$Id = 557
+$Proto = Yardfoot003
+Hex = 28 48
+
+[Quarry/Item]
+$Id = 558
+$Proto = Yardfoot005
+Hex = 28 50
+
+[Quarry/Item]
+$Id = 559
+$Proto = Yardfoot000
+Hex = 28 52
+
+[Quarry/Item]
+$Id = 560
+$Proto = Yardfoot005
+Hex = 28 54
+
+[Quarry/Item]
+$Id = 561
+$Proto = Yardfoot007
+Hex = 28 56
+
+[Quarry/Item]
+$Id = 562
+$Proto = Yardfoot005
+Hex = 28 58
+
+[Quarry/Item]
+$Id = 563
+$Proto = Yardfoot005
+Hex = 28 60
+
+[Quarry/Item]
+$Id = 564
+$Proto = Yardfoot000
+Hex = 28 62
+
+[Quarry/Item]
+$Id = 565
+$Proto = Yardfoot004
+Hex = 28 64
+
+[Quarry/Item]
+$Id = 566
+$Proto = Yardfoot006
+Hex = 28 66
+
+[Quarry/Item]
+$Id = 567
+$Proto = Yardfoot000
+Hex = 28 68
+
+[Quarry/Item]
+$Id = 568
+$Proto = Yardfoot005
+Hex = 28 70
+
+[Quarry/Item]
+$Id = 569
+$Proto = Yardfoot005
+Hex = 28 72
+
+[Quarry/Item]
+$Id = 570
+$Proto = Yardfoot003
+Hex = 28 74
+
+[Quarry/Item]
+$Id = 571
+$Proto = Yardfoot004
+Hex = 30 0
+
+[Quarry/Item]
+$Id = 572
+$Proto = Yardfoot000
+Hex = 30 2
+
+[Quarry/Item]
+$Id = 573
+$Proto = Yardfoot006
+Hex = 30 4
+
+[Quarry/Item]
+$Id = 574
+$Proto = Yardfoot006
+Hex = 30 6
+
+[Quarry/Item]
+$Id = 575
+$Proto = Yardfoot003
+Hex = 30 8
+
+[Quarry/Item]
+$Id = 576
+$Proto = Yardfoot004
+Hex = 30 10
+
+[Quarry/Item]
+$Id = 577
+$Proto = Yardfoot007
+Hex = 30 12
+
+[Quarry/Item]
+$Id = 578
+$Proto = Yardfoot000
+Hex = 30 14
+
+[Quarry/Item]
+$Id = 579
+$Proto = Yardfoot000
+Hex = 30 16
+
+[Quarry/Item]
+$Id = 580
+$Proto = Yardfoot005
+Hex = 30 18
+
+[Quarry/Item]
+$Id = 581
+$Proto = Yardfoot003
+Hex = 30 20
+
+[Quarry/Item]
+$Id = 582
+$Proto = Yardfoot004
+Hex = 30 22
+
+[Quarry/Item]
+$Id = 583
+$Proto = Yardfoot005
+Hex = 30 24
+
+[Quarry/Item]
+$Id = 584
+$Proto = Yardfoot003
+Hex = 30 26
+
+[Quarry/Item]
+$Id = 585
+$Proto = Yardfoot005
+Hex = 30 28
+
+[Quarry/Item]
+$Id = 586
+$Proto = Yardfoot003
+Hex = 30 30
+
+[Quarry/Item]
+$Id = 587
+$Proto = Yardfoot003
+Hex = 30 32
+
+[Quarry/Item]
+$Id = 588
+$Proto = Yardfoot000
+Hex = 30 34
+
+[Quarry/Item]
+$Id = 589
+$Proto = Yardfoot000
+Hex = 30 36
+
+[Quarry/Item]
+$Id = 590
+$Proto = Yardfoot000
+Hex = 30 38
+
+[Quarry/Item]
+$Id = 591
+$Proto = Yardfoot003
+Hex = 30 40
+
+[Quarry/Item]
+$Id = 592
+$Proto = Yardfoot004
+Hex = 30 42
+
+[Quarry/Item]
+$Id = 593
+$Proto = Yardfoot005
+Hex = 30 44
+
+[Quarry/Item]
+$Id = 594
+$Proto = Yardfoot007
+Hex = 30 46
+
+[Quarry/Item]
+$Id = 595
+$Proto = Yardfoot005
+Hex = 30 48
+
+[Quarry/Item]
+$Id = 596
+$Proto = Yardfoot007
+Hex = 30 50
+
+[Quarry/Item]
+$Id = 597
+$Proto = Yardfoot004
+Hex = 30 52
+
+[Quarry/Item]
+$Id = 598
+$Proto = Yardfoot004
+Hex = 30 54
+
+[Quarry/Item]
+$Id = 599
+$Proto = Yardfoot006
+Hex = 30 56
+
+[Quarry/Item]
+$Id = 600
+$Proto = Yardfoot007
+Hex = 30 58
+
+[Quarry/Item]
+$Id = 601
+$Proto = Yardfoot004
+Hex = 30 60
+
+[Quarry/Item]
+$Id = 602
+$Proto = Yardfoot007
+Hex = 30 62
+
+[Quarry/Item]
+$Id = 603
+$Proto = Yardfoot004
+Hex = 30 64
+
+[Quarry/Item]
+$Id = 604
+$Proto = Yardfoot004
+Hex = 30 66
+
+[Quarry/Item]
+$Id = 605
+$Proto = Yardfoot004
+Hex = 30 68
+
+[Quarry/Item]
+$Id = 606
+$Proto = Yardfoot000
+Hex = 30 70
+
+[Quarry/Item]
+$Id = 607
+$Proto = Yardfoot006
+Hex = 30 72
+
+[Quarry/Item]
+$Id = 608
+$Proto = Yardfoot005
+Hex = 30 74
+
+[Quarry/Item]
+$Id = 609
+$Proto = Yardfoot003
+Hex = 32 0
+
+[Quarry/Item]
+$Id = 610
+$Proto = Yardfoot003
+Hex = 32 2
+
+[Quarry/Item]
+$Id = 611
+$Proto = Yardfoot003
+Hex = 32 4
+
+[Quarry/Item]
+$Id = 612
+$Proto = Yardfoot005
+Hex = 32 6
+
+[Quarry/Item]
+$Id = 613
+$Proto = Yardfoot005
+Hex = 32 8
+
+[Quarry/Item]
+$Id = 614
+$Proto = Yardfoot003
+Hex = 32 10
+
+[Quarry/Item]
+$Id = 615
+$Proto = Yardfoot000
+Hex = 32 12
+
+[Quarry/Item]
+$Id = 616
+$Proto = Yardfoot004
+Hex = 32 14
+
+[Quarry/Item]
+$Id = 617
+$Proto = Yardfoot004
+Hex = 32 16
+
+[Quarry/Item]
+$Id = 618
+$Proto = Yardfoot007
+Hex = 32 18
+
+[Quarry/Item]
+$Id = 619
+$Proto = Yardfoot000
+Hex = 32 20
+
+[Quarry/Item]
+$Id = 620
+$Proto = Yardfoot005
+Hex = 32 22
+
+[Quarry/Item]
+$Id = 621
+$Proto = Yardfoot006
+Hex = 32 24
+
+[Quarry/Item]
+$Id = 622
+$Proto = Yardfoot006
+Hex = 32 26
+
+[Quarry/Item]
+$Id = 623
+$Proto = Yardfoot006
+Hex = 32 28
+
+[Quarry/Item]
+$Id = 624
+$Proto = Yardfoot005
+Hex = 32 30
+
+[Quarry/Item]
+$Id = 625
+$Proto = Yardfoot003
+Hex = 32 32
+
+[Quarry/Item]
+$Id = 626
+$Proto = Yardfoot000
+Hex = 32 34
+
+[Quarry/Item]
+$Id = 627
+$Proto = Yardfoot003
+Hex = 32 36
+
+[Quarry/Item]
+$Id = 628
+$Proto = Yardfoot003
+Hex = 32 38
+
+[Quarry/Item]
+$Id = 629
+$Proto = Yardfoot007
+Hex = 32 40
+
+[Quarry/Item]
+$Id = 630
+$Proto = Yardfoot004
+Hex = 32 42
+
+[Quarry/Item]
+$Id = 631
+$Proto = Yardfoot000
+Hex = 32 44
+
+[Quarry/Item]
+$Id = 632
+$Proto = Yardfoot000
+Hex = 32 46
+
+[Quarry/Item]
+$Id = 633
+$Proto = Yardfoot005
+Hex = 32 48
+
+[Quarry/Item]
+$Id = 634
+$Proto = Yardfoot000
+Hex = 32 50
+
+[Quarry/Item]
+$Id = 635
+$Proto = Yardfoot006
+Hex = 32 52
+
+[Quarry/Item]
+$Id = 636
+$Proto = Yardfoot004
+Hex = 32 54
+
+[Quarry/Item]
+$Id = 637
+$Proto = Yardfoot003
+Hex = 32 56
+
+[Quarry/Item]
+$Id = 638
+$Proto = Yardfoot000
+Hex = 32 58
+
+[Quarry/Item]
+$Id = 639
+$Proto = Yardfoot007
+Hex = 32 60
+
+[Quarry/Item]
+$Id = 640
+$Proto = Yardfoot003
+Hex = 32 62
+
+[Quarry/Item]
+$Id = 641
+$Proto = Yardfoot004
+Hex = 32 64
+
+[Quarry/Item]
+$Id = 642
+$Proto = Yardfoot005
+Hex = 32 66
+
+[Quarry/Item]
+$Id = 643
+$Proto = Yardfoot003
+Hex = 32 68
+
+[Quarry/Item]
+$Id = 644
+$Proto = Yardfoot003
+Hex = 32 70
+
+[Quarry/Item]
+$Id = 645
+$Proto = Yardfoot004
+Hex = 32 72
+
+[Quarry/Item]
+$Id = 646
+$Proto = Yardfoot007
+Hex = 32 74
+
+[Quarry/Item]
+$Id = 647
+$Proto = Yardfoot003
+Hex = 34 0
+
+[Quarry/Item]
+$Id = 648
+$Proto = Yardfoot006
+Hex = 34 2
+
+[Quarry/Item]
+$Id = 649
+$Proto = Yardfoot005
+Hex = 34 4
+
+[Quarry/Item]
+$Id = 650
+$Proto = Yardfoot007
+Hex = 34 6
+
+[Quarry/Item]
+$Id = 651
+$Proto = Yardfoot005
+Hex = 34 8
+
+[Quarry/Item]
+$Id = 652
+$Proto = Yardfoot000
+Hex = 34 10
+
+[Quarry/Item]
+$Id = 653
+$Proto = Yardfoot004
+Hex = 34 12
+
+[Quarry/Item]
+$Id = 654
+$Proto = Yardfoot003
+Hex = 34 14
+
+[Quarry/Item]
+$Id = 655
+$Proto = Yardfoot004
+Hex = 34 16
+
+[Quarry/Item]
+$Id = 656
+$Proto = Yardfoot003
+Hex = 34 18
+
+[Quarry/Item]
+$Id = 657
+$Proto = Yardfoot000
+Hex = 34 20
+
+[Quarry/Item]
+$Id = 658
+$Proto = Yardfoot004
+Hex = 34 22
+
+[Quarry/Item]
+$Id = 659
+$Proto = Yardfoot003
+Hex = 34 24
+
+[Quarry/Item]
+$Id = 660
+$Proto = Yardfoot007
+Hex = 34 26
+
+[Quarry/Item]
+$Id = 661
+$Proto = Yardfoot007
+Hex = 34 28
+
+[Quarry/Item]
+$Id = 662
+$Proto = Yardfoot004
+Hex = 34 30
+
+[Quarry/Item]
+$Id = 663
+$Proto = Yardfoot004
+Hex = 34 32
+
+[Quarry/Item]
+$Id = 664
+$Proto = Yardfoot007
+Hex = 34 34
+
+[Quarry/Item]
+$Id = 665
+$Proto = Yardfoot004
+Hex = 34 36
+
+[Quarry/Item]
+$Id = 666
+$Proto = Yardfoot006
+Hex = 34 38
+
+[Quarry/Item]
+$Id = 667
+$Proto = Yardfoot000
+Hex = 34 40
+
+[Quarry/Item]
+$Id = 668
+$Proto = Yardfoot007
+Hex = 34 42
+
+[Quarry/Item]
+$Id = 669
+$Proto = Yardfoot004
+Hex = 34 44
+
+[Quarry/Item]
+$Id = 670
+$Proto = Yardfoot007
+Hex = 34 46
+
+[Quarry/Item]
+$Id = 671
+$Proto = Yardfoot005
+Hex = 34 48
+
+[Quarry/Item]
+$Id = 672
+$Proto = Yardfoot006
+Hex = 34 50
+
+[Quarry/Item]
+$Id = 673
+$Proto = Yardfoot003
+Hex = 34 52
+
+[Quarry/Item]
+$Id = 674
+$Proto = Yardfoot003
+Hex = 34 54
+
+[Quarry/Item]
+$Id = 675
+$Proto = Yardfoot007
+Hex = 34 56
+
+[Quarry/Item]
+$Id = 676
+$Proto = Yardfoot003
+Hex = 34 58
+
+[Quarry/Item]
+$Id = 677
+$Proto = Yardfoot003
+Hex = 34 60
+
+[Quarry/Item]
+$Id = 678
+$Proto = Yardfoot003
+Hex = 34 62
+
+[Quarry/Item]
+$Id = 679
+$Proto = Yardfoot004
+Hex = 34 64
+
+[Quarry/Item]
+$Id = 680
+$Proto = Yardfoot004
+Hex = 34 66
+
+[Quarry/Item]
+$Id = 681
+$Proto = Yardfoot003
+Hex = 34 68
+
+[Quarry/Item]
+$Id = 682
+$Proto = Yardfoot000
+Hex = 34 70
+
+[Quarry/Item]
+$Id = 683
+$Proto = Yardfoot007
+Hex = 34 72
+
+[Quarry/Item]
+$Id = 684
+$Proto = Yardfoot003
+Hex = 34 74
+
+[Quarry/Item]
+$Id = 685
+$Proto = Yardfoot000
+Hex = 36 0
+
+[Quarry/Item]
+$Id = 686
+$Proto = Yardfoot006
+Hex = 36 2
+
+[Quarry/Item]
+$Id = 687
+$Proto = Yardfoot005
+Hex = 36 4
+
+[Quarry/Item]
+$Id = 688
+$Proto = Yardfoot006
+Hex = 36 6
+
+[Quarry/Item]
+$Id = 689
+$Proto = Yardfoot004
+Hex = 36 8
+
+[Quarry/Item]
+$Id = 690
+$Proto = Yardfoot000
+Hex = 36 10
+
+[Quarry/Item]
+$Id = 691
+$Proto = Yardfoot000
+Hex = 36 12
+
+[Quarry/Item]
+$Id = 692
+$Proto = Yardfoot005
+Hex = 36 14
+
+[Quarry/Item]
+$Id = 693
+$Proto = Yardfoot000
+Hex = 36 16
+
+[Quarry/Item]
+$Id = 694
+$Proto = Yardfoot000
+Hex = 36 18
+
+[Quarry/Item]
+$Id = 695
+$Proto = Yardfoot007
+Hex = 36 20
+
+[Quarry/Item]
+$Id = 696
+$Proto = Yardfoot007
+Hex = 36 22
+
+[Quarry/Item]
+$Id = 697
+$Proto = Yardfoot000
+Hex = 36 24
+
+[Quarry/Item]
+$Id = 698
+$Proto = Yardfoot007
+Hex = 36 26
+
+[Quarry/Item]
+$Id = 699
+$Proto = Yardfoot007
+Hex = 36 28
+
+[Quarry/Item]
+$Id = 700
+$Proto = Yardfoot006
+Hex = 36 30
+
+[Quarry/Item]
+$Id = 701
+$Proto = Yardfoot005
+Hex = 36 32
+
+[Quarry/Item]
+$Id = 702
+$Proto = Yardfoot005
+Hex = 36 34
+
+[Quarry/Item]
+$Id = 703
+$Proto = Yardfoot005
+Hex = 36 36
+
+[Quarry/Item]
+$Id = 704
+$Proto = Yardfoot006
+Hex = 36 38
+
+[Quarry/Item]
+$Id = 705
+$Proto = Yardfoot007
+Hex = 36 40
+
+[Quarry/Item]
+$Id = 706
+$Proto = Yardfoot003
+Hex = 36 42
+
+[Quarry/Item]
+$Id = 707
+$Proto = Yardfoot006
+Hex = 36 44
+
+[Quarry/Item]
+$Id = 708
+$Proto = Yardfoot003
+Hex = 36 46
+
+[Quarry/Item]
+$Id = 709
+$Proto = Yardfoot003
+Hex = 36 48
+
+[Quarry/Item]
+$Id = 710
+$Proto = Yardfoot004
+Hex = 36 50
+
+[Quarry/Item]
+$Id = 711
+$Proto = Yardfoot004
+Hex = 36 52
+
+[Quarry/Item]
+$Id = 712
+$Proto = Yardfoot000
+Hex = 36 54
+
+[Quarry/Item]
+$Id = 713
+$Proto = Yardfoot004
+Hex = 36 56
+
+[Quarry/Item]
+$Id = 714
+$Proto = Yardfoot003
+Hex = 36 58
+
+[Quarry/Item]
+$Id = 715
+$Proto = Yardfoot000
+Hex = 36 60
+
+[Quarry/Item]
+$Id = 716
+$Proto = Yardfoot000
+Hex = 36 62
+
+[Quarry/Item]
+$Id = 717
+$Proto = Yardfoot006
+Hex = 36 64
+
+[Quarry/Item]
+$Id = 718
+$Proto = Yardfoot005
+Hex = 36 66
+
+[Quarry/Item]
+$Id = 719
+$Proto = Yardfoot003
+Hex = 36 68
+
+[Quarry/Item]
+$Id = 720
+$Proto = Yardfoot006
+Hex = 36 70
+
+[Quarry/Item]
+$Id = 721
+$Proto = Yardfoot006
+Hex = 36 72
+
+[Quarry/Item]
+$Id = 722
+$Proto = Yardfoot006
+Hex = 36 74
+
+[Quarry/Item]
+$Id = 723
+$Proto = Yardfoot004
+Hex = 38 0
+
+[Quarry/Item]
+$Id = 724
+$Proto = Yardfoot003
+Hex = 38 2
+
+[Quarry/Item]
+$Id = 725
+$Proto = Yardfoot003
+Hex = 38 4
+
+[Quarry/Item]
+$Id = 726
+$Proto = Yardfoot004
+Hex = 38 6
+
+[Quarry/Item]
+$Id = 727
+$Proto = Yardfoot006
+Hex = 38 8
+
+[Quarry/Item]
+$Id = 728
+$Proto = Yardfoot004
+Hex = 38 10
+
+[Quarry/Item]
+$Id = 729
+$Proto = Yardfoot007
+Hex = 38 12
+
+[Quarry/Item]
+$Id = 730
+$Proto = Yardfoot007
+Hex = 38 14
+
+[Quarry/Item]
+$Id = 731
+$Proto = Yardfoot000
+Hex = 38 16
+
+[Quarry/Item]
+$Id = 732
+$Proto = Yardfoot006
+Hex = 38 18
+
+[Quarry/Item]
+$Id = 733
+$Proto = Yardfoot000
+Hex = 38 20
+
+[Quarry/Item]
+$Id = 734
+$Proto = Yardfoot006
+Hex = 38 22
+
+[Quarry/Item]
+$Id = 735
+$Proto = Yardfoot007
+Hex = 38 24
+
+[Quarry/Item]
+$Id = 736
+$Proto = Yardfoot000
+Hex = 38 26
+
+[Quarry/Item]
+$Id = 737
+$Proto = Yardfoot000
+Hex = 38 28
+
+[Quarry/Item]
+$Id = 738
+$Proto = Yardfoot004
+Hex = 38 30
+
+[Quarry/Item]
+$Id = 739
+$Proto = Yardfoot006
+Hex = 38 32
+
+[Quarry/Item]
+$Id = 740
+$Proto = Yardfoot005
+Hex = 38 34
+
+[Quarry/Item]
+$Id = 741
+$Proto = Yardfoot005
+Hex = 38 36
+
+[Quarry/Item]
+$Id = 742
+$Proto = Yardfoot000
+Hex = 38 38
+
+[Quarry/Item]
+$Id = 743
+$Proto = Yardfoot004
+Hex = 38 40
+
+[Quarry/Item]
+$Id = 744
+$Proto = Yardfoot005
+Hex = 38 42
+
+[Quarry/Item]
+$Id = 745
+$Proto = Yardfoot006
+Hex = 38 44
+
+[Quarry/Item]
+$Id = 746
+$Proto = Yardfoot006
+Hex = 38 46
+
+[Quarry/Item]
+$Id = 747
+$Proto = Yardfoot000
+Hex = 38 48
+
+[Quarry/Item]
+$Id = 748
+$Proto = Yardfoot004
+Hex = 38 50
+
+[Quarry/Item]
+$Id = 749
+$Proto = Yardfoot000
+Hex = 38 52
+
+[Quarry/Item]
+$Id = 750
+$Proto = Yardfoot005
+Hex = 38 54
+
+[Quarry/Item]
+$Id = 751
+$Proto = Yardfoot006
+Hex = 38 56
+
+[Quarry/Item]
+$Id = 752
+$Proto = Yardfoot004
+Hex = 38 58
+
+[Quarry/Item]
+$Id = 753
+$Proto = Yardfoot005
+Hex = 38 60
+
+[Quarry/Item]
+$Id = 754
+$Proto = Yardfoot003
+Hex = 38 62
+
+[Quarry/Item]
+$Id = 755
+$Proto = Yardfoot003
+Hex = 38 64
+
+[Quarry/Item]
+$Id = 756
+$Proto = Yardfoot006
+Hex = 38 66
+
+[Quarry/Item]
+$Id = 757
+$Proto = Yardfoot003
+Hex = 38 68
+
+[Quarry/Item]
+$Id = 758
+$Proto = Yardfoot000
+Hex = 38 70
+
+[Quarry/Item]
+$Id = 759
+$Proto = Yardfoot004
+Hex = 38 72
+
+[Quarry/Item]
+$Id = 760
+$Proto = Yardfoot000
+Hex = 38 74
+
+[Quarry/Item]
+$Id = 761
+$Proto = Yardfoot006
+Hex = 40 0
+
+[Quarry/Item]
+$Id = 762
+$Proto = Yardfoot007
+Hex = 40 2
+
+[Quarry/Item]
+$Id = 763
+$Proto = Yardfoot005
+Hex = 40 4
+
+[Quarry/Item]
+$Id = 764
+$Proto = Yardfoot004
+Hex = 40 6
+
+[Quarry/Item]
+$Id = 765
+$Proto = Yardfoot004
+Hex = 40 8
+
+[Quarry/Item]
+$Id = 766
+$Proto = Yardfoot004
+Hex = 40 10
+
+[Quarry/Item]
+$Id = 767
+$Proto = Yardfoot007
+Hex = 40 12
+
+[Quarry/Item]
+$Id = 768
+$Proto = Yardfoot000
+Hex = 40 14
+
+[Quarry/Item]
+$Id = 769
+$Proto = Yardfoot004
+Hex = 40 16
+
+[Quarry/Item]
+$Id = 770
+$Proto = Yardfoot004
+Hex = 40 18
+
+[Quarry/Item]
+$Id = 771
+$Proto = Yardfoot004
+Hex = 40 20
+
+[Quarry/Item]
+$Id = 772
+$Proto = Yardfoot004
+Hex = 40 22
+
+[Quarry/Item]
+$Id = 773
+$Proto = Yardfoot000
+Hex = 40 24
+
+[Quarry/Item]
+$Id = 774
+$Proto = Yardfoot004
+Hex = 40 26
+
+[Quarry/Item]
+$Id = 775
+$Proto = Yardfoot007
+Hex = 40 28
+
+[Quarry/Item]
+$Id = 776
+$Proto = Yardfoot004
+Hex = 40 30
+
+[Quarry/Item]
+$Id = 777
+$Proto = Yardfoot004
+Hex = 40 32
+
+[Quarry/Item]
+$Id = 778
+$Proto = Yardfoot004
+Hex = 40 34
+
+[Quarry/Item]
+$Id = 779
+$Proto = Yardfoot005
+Hex = 40 36
+
+[Quarry/Item]
+$Id = 780
+$Proto = Yardfoot006
+Hex = 40 38
+
+[Quarry/Item]
+$Id = 781
+$Proto = Yardfoot007
+Hex = 40 40
+
+[Quarry/Item]
+$Id = 782
+$Proto = Yardfoot003
+Hex = 40 42
+
+[Quarry/Item]
+$Id = 783
+$Proto = Yardfoot007
+Hex = 40 44
+
+[Quarry/Item]
+$Id = 784
+$Proto = Yardfoot000
+Hex = 40 46
+
+[Quarry/Item]
+$Id = 785
+$Proto = Yardfoot005
+Hex = 40 48
+
+[Quarry/Item]
+$Id = 786
+$Proto = Yardfoot003
+Hex = 40 50
+
+[Quarry/Item]
+$Id = 787
+$Proto = Yardfoot003
+Hex = 40 52
+
+[Quarry/Item]
+$Id = 788
+$Proto = Yardfoot003
+Hex = 40 54
+
+[Quarry/Item]
+$Id = 789
+$Proto = Yardfoot003
+Hex = 40 56
+
+[Quarry/Item]
+$Id = 790
+$Proto = Yardfoot007
+Hex = 40 58
+
+[Quarry/Item]
+$Id = 791
+$Proto = Yardfoot005
+Hex = 40 60
+
+[Quarry/Item]
+$Id = 792
+$Proto = Yardfoot007
+Hex = 40 62
+
+[Quarry/Item]
+$Id = 793
+$Proto = Yardfoot000
+Hex = 40 64
+
+[Quarry/Item]
+$Id = 794
+$Proto = Yardfoot004
+Hex = 40 66
+
+[Quarry/Item]
+$Id = 795
+$Proto = Yardfoot005
+Hex = 40 68
+
+[Quarry/Item]
+$Id = 796
+$Proto = Yardfoot007
+Hex = 40 70
+
+[Quarry/Item]
+$Id = 797
+$Proto = Yardfoot005
+Hex = 40 72
+
+[Quarry/Item]
+$Id = 798
+$Proto = Yardfoot005
+Hex = 40 74
+
+[Quarry/Item]
+$Id = 799
+$Proto = Yardfoot006
+Hex = 42 0
+
+[Quarry/Item]
+$Id = 800
+$Proto = Yardfoot005
+Hex = 42 2
+
+[Quarry/Item]
+$Id = 801
+$Proto = Yardfoot000
+Hex = 42 4
+
+[Quarry/Item]
+$Id = 802
+$Proto = Yardfoot004
+Hex = 42 6
+
+[Quarry/Item]
+$Id = 803
+$Proto = Yardfoot005
+Hex = 42 8
+
+[Quarry/Item]
+$Id = 804
+$Proto = Yardfoot000
+Hex = 42 10
+
+[Quarry/Item]
+$Id = 805
+$Proto = Yardfoot005
+Hex = 42 12
+
+[Quarry/Item]
+$Id = 806
+$Proto = Yardfoot004
+Hex = 42 14
+
+[Quarry/Item]
+$Id = 807
+$Proto = Yardfoot007
+Hex = 42 16
+
+[Quarry/Item]
+$Id = 808
+$Proto = Yardfoot004
+Hex = 42 18
+
+[Quarry/Item]
+$Id = 809
+$Proto = Yardfoot003
+Hex = 42 20
+
+[Quarry/Item]
+$Id = 810
+$Proto = Yardfoot006
+Hex = 42 22
+
+[Quarry/Item]
+$Id = 811
+$Proto = Yardfoot006
+Hex = 42 24
+
+[Quarry/Item]
+$Id = 812
+$Proto = Yardfoot007
+Hex = 42 26
+
+[Quarry/Item]
+$Id = 813
+$Proto = Yardfoot005
+Hex = 42 28
+
+[Quarry/Item]
+$Id = 814
+$Proto = Yardfoot006
+Hex = 42 30
+
+[Quarry/Item]
+$Id = 815
+$Proto = Yardfoot004
+Hex = 42 32
+
+[Quarry/Item]
+$Id = 816
+$Proto = Yardfoot005
+Hex = 42 34
+
+[Quarry/Item]
+$Id = 817
+$Proto = Yardfoot006
+Hex = 42 36
+
+[Quarry/Item]
+$Id = 818
+$Proto = Yardfoot006
+Hex = 42 38
+
+[Quarry/Item]
+$Id = 819
+$Proto = Yardfoot005
+Hex = 42 40
+
+[Quarry/Item]
+$Id = 820
+$Proto = Yardfoot005
+Hex = 42 42
+
+[Quarry/Item]
+$Id = 821
+$Proto = Yardfoot005
+Hex = 42 44
+
+[Quarry/Item]
+$Id = 822
+$Proto = Yardfoot003
+Hex = 42 46
+
+[Quarry/Item]
+$Id = 823
+$Proto = Yardfoot005
+Hex = 42 48
+
+[Quarry/Item]
+$Id = 824
+$Proto = Yardfoot004
+Hex = 42 50
+
+[Quarry/Item]
+$Id = 825
+$Proto = Yardfoot005
+Hex = 42 52
+
+[Quarry/Item]
+$Id = 826
+$Proto = Yardfoot000
+Hex = 42 54
+
+[Quarry/Item]
+$Id = 827
+$Proto = Yardfoot007
+Hex = 42 56
+
+[Quarry/Item]
+$Id = 828
+$Proto = Yardfoot005
+Hex = 42 58
+
+[Quarry/Item]
+$Id = 829
+$Proto = Yardfoot004
+Hex = 42 60
+
+[Quarry/Item]
+$Id = 830
+$Proto = Yardfoot007
+Hex = 42 62
+
+[Quarry/Item]
+$Id = 831
+$Proto = Yardfoot006
+Hex = 42 64
+
+[Quarry/Item]
+$Id = 832
+$Proto = Yardfoot000
+Hex = 42 66
+
+[Quarry/Item]
+$Id = 833
+$Proto = Yardfoot004
+Hex = 42 68
+
+[Quarry/Item]
+$Id = 834
+$Proto = Yardfoot000
+Hex = 42 70
+
+[Quarry/Item]
+$Id = 835
+$Proto = Yardfoot007
+Hex = 42 72
+
+[Quarry/Item]
+$Id = 836
+$Proto = Yardfoot007
+Hex = 42 74
+
+[Quarry/Item]
+$Id = 837
+$Proto = Yardfoot004
+Hex = 44 0
+
+[Quarry/Item]
+$Id = 838
+$Proto = Yardfoot007
+Hex = 44 2
+
+[Quarry/Item]
+$Id = 839
+$Proto = Yardfoot000
+Hex = 44 4
+
+[Quarry/Item]
+$Id = 840
+$Proto = Yardfoot005
+Hex = 44 6
+
+[Quarry/Item]
+$Id = 841
+$Proto = Yardfoot007
+Hex = 44 8
+
+[Quarry/Item]
+$Id = 842
+$Proto = Yardfoot004
+Hex = 44 10
+
+[Quarry/Item]
+$Id = 843
+$Proto = Yardfoot005
+Hex = 44 12
+
+[Quarry/Item]
+$Id = 844
+$Proto = Yardfoot000
+Hex = 44 14
+
+[Quarry/Item]
+$Id = 845
+$Proto = Yardfoot003
+Hex = 44 16
+
+[Quarry/Item]
+$Id = 846
+$Proto = Yardfoot005
+Hex = 44 18
+
+[Quarry/Item]
+$Id = 847
+$Proto = Yardfoot004
+Hex = 44 20
+
+[Quarry/Item]
+$Id = 848
+$Proto = Yardfoot005
+Hex = 44 22
+
+[Quarry/Item]
+$Id = 849
+$Proto = Yardfoot003
+Hex = 44 24
+
+[Quarry/Item]
+$Id = 850
+$Proto = Yardfoot000
+Hex = 44 26
+
+[Quarry/Item]
+$Id = 851
+$Proto = Yardfoot005
+Hex = 44 28
+
+[Quarry/Item]
+$Id = 852
+$Proto = Yardfoot003
+Hex = 44 30
+
+[Quarry/Item]
+$Id = 853
+$Proto = Yardfoot003
+Hex = 44 32
+
+[Quarry/Item]
+$Id = 854
+$Proto = Yardfoot004
+Hex = 44 34
+
+[Quarry/Item]
+$Id = 855
+$Proto = Yardfoot003
+Hex = 44 36
+
+[Quarry/Item]
+$Id = 856
+$Proto = Yardfoot000
+Hex = 44 38
+
+[Quarry/Item]
+$Id = 857
+$Proto = Yardfoot006
+Hex = 44 40
+
+[Quarry/Item]
+$Id = 858
+$Proto = Yardfoot004
+Hex = 44 42
+
+[Quarry/Item]
+$Id = 859
+$Proto = Yardfoot000
+Hex = 44 44
+
+[Quarry/Item]
+$Id = 860
+$Proto = Yardfoot004
+Hex = 44 46
+
+[Quarry/Item]
+$Id = 861
+$Proto = Yardfoot000
+Hex = 44 48
+
+[Quarry/Item]
+$Id = 862
+$Proto = Yardfoot000
+Hex = 44 50
+
+[Quarry/Item]
+$Id = 863
+$Proto = Yardfoot000
+Hex = 44 52
+
+[Quarry/Item]
+$Id = 864
+$Proto = Yardfoot007
+Hex = 44 54
+
+[Quarry/Item]
+$Id = 865
+$Proto = Yardfoot005
+Hex = 44 56
+
+[Quarry/Item]
+$Id = 866
+$Proto = Yardfoot006
+Hex = 44 58
+
+[Quarry/Item]
+$Id = 867
+$Proto = Yardfoot007
+Hex = 44 60
+
+[Quarry/Item]
+$Id = 868
+$Proto = Yardfoot006
+Hex = 44 62
+
+[Quarry/Item]
+$Id = 869
+$Proto = Yardfoot007
+Hex = 44 64
+
+[Quarry/Item]
+$Id = 870
+$Proto = Yardfoot003
+Hex = 44 66
+
+[Quarry/Item]
+$Id = 871
+$Proto = Yardfoot006
+Hex = 44 68
+
+[Quarry/Item]
+$Id = 872
+$Proto = Yardfoot003
+Hex = 44 70
+
+[Quarry/Item]
+$Id = 873
+$Proto = Yardfoot006
+Hex = 44 72
+
+[Quarry/Item]
+$Id = 874
+$Proto = Yardfoot000
+Hex = 44 74
+
+[Quarry/Item]
+$Id = 875
+$Proto = Yardfoot006
+Hex = 46 0
+
+[Quarry/Item]
+$Id = 876
+$Proto = Yardfoot006
+Hex = 46 2
+
+[Quarry/Item]
+$Id = 877
+$Proto = Yardfoot000
+Hex = 46 4
+
+[Quarry/Item]
+$Id = 878
+$Proto = Yardfoot006
+Hex = 46 6
+
+[Quarry/Item]
+$Id = 879
+$Proto = Yardfoot004
+Hex = 46 8
+
+[Quarry/Item]
+$Id = 880
+$Proto = Yardfoot000
+Hex = 46 10
+
+[Quarry/Item]
+$Id = 881
+$Proto = Yardfoot005
+Hex = 46 12
+
+[Quarry/Item]
+$Id = 882
+$Proto = Yardfoot004
+Hex = 46 14
+
+[Quarry/Item]
+$Id = 883
+$Proto = Yardfoot003
+Hex = 46 16
+
+[Quarry/Item]
+$Id = 884
+$Proto = Yardfoot000
+Hex = 46 18
+
+[Quarry/Item]
+$Id = 885
+$Proto = Yardfoot007
+Hex = 46 20
+
+[Quarry/Item]
+$Id = 886
+$Proto = Yardfoot000
+Hex = 46 22
+
+[Quarry/Item]
+$Id = 887
+$Proto = Yardfoot000
+Hex = 46 24
+
+[Quarry/Item]
+$Id = 888
+$Proto = Yardfoot007
+Hex = 46 26
+
+[Quarry/Item]
+$Id = 889
+$Proto = Yardfoot003
+Hex = 46 28
+
+[Quarry/Item]
+$Id = 890
+$Proto = Yardfoot006
+Hex = 46 30
+
+[Quarry/Item]
+$Id = 891
+$Proto = Yardfoot006
+Hex = 46 32
+
+[Quarry/Item]
+$Id = 892
+$Proto = Yardfoot003
+Hex = 46 34
+
+[Quarry/Item]
+$Id = 893
+$Proto = Yardfoot006
+Hex = 46 36
+
+[Quarry/Item]
+$Id = 894
+$Proto = Yardfoot006
+Hex = 46 38
+
+[Quarry/Item]
+$Id = 895
+$Proto = Yardfoot007
+Hex = 46 40
+
+[Quarry/Item]
+$Id = 896
+$Proto = Yardfoot007
+Hex = 46 42
+
+[Quarry/Item]
+$Id = 897
+$Proto = Yardfoot003
+Hex = 46 44
+
+[Quarry/Item]
+$Id = 898
+$Proto = Yardfoot000
+Hex = 46 46
+
+[Quarry/Item]
+$Id = 899
+$Proto = Yardfoot006
+Hex = 46 48
+
+[Quarry/Item]
+$Id = 900
+$Proto = Yardfoot003
+Hex = 46 50
+
+[Quarry/Item]
+$Id = 901
+$Proto = Yardfoot004
+Hex = 46 52
+
+[Quarry/Item]
+$Id = 902
+$Proto = Yardfoot004
+Hex = 46 54
+
+[Quarry/Item]
+$Id = 903
+$Proto = Yardfoot003
+Hex = 46 56
+
+[Quarry/Item]
+$Id = 904
+$Proto = Yardfoot004
+Hex = 46 58
+
+[Quarry/Item]
+$Id = 905
+$Proto = Yardfoot005
+Hex = 46 60
+
+[Quarry/Item]
+$Id = 906
+$Proto = Yardfoot004
+Hex = 46 62
+
+[Quarry/Item]
+$Id = 907
+$Proto = Yardfoot000
+Hex = 46 64
+
+[Quarry/Item]
+$Id = 908
+$Proto = Yardfoot006
+Hex = 46 66
+
+[Quarry/Item]
+$Id = 909
+$Proto = Yardfoot005
+Hex = 46 68
+
+[Quarry/Item]
+$Id = 910
+$Proto = Yardfoot004
+Hex = 46 70
+
+[Quarry/Item]
+$Id = 911
+$Proto = Yardfoot005
+Hex = 46 72
+
+[Quarry/Item]
+$Id = 912
+$Proto = Yardfoot003
+Hex = 46 74
+
+[Quarry/Item]
+$Id = 913
+$Proto = Yardfoot004
+Hex = 48 0
+
+[Quarry/Item]
+$Id = 914
+$Proto = Yardfoot004
+Hex = 48 2
+
+[Quarry/Item]
+$Id = 915
+$Proto = Yardfoot006
+Hex = 48 4
+
+[Quarry/Item]
+$Id = 916
+$Proto = Yardfoot005
+Hex = 48 6
+
+[Quarry/Item]
+$Id = 917
+$Proto = Yardfoot007
+Hex = 48 8
+
+[Quarry/Item]
+$Id = 918
+$Proto = Yardfoot004
+Hex = 48 10
+
+[Quarry/Item]
+$Id = 919
+$Proto = Yardfoot003
+Hex = 48 12
+
+[Quarry/Item]
+$Id = 920
+$Proto = Yardfoot004
+Hex = 48 14
+
+[Quarry/Item]
+$Id = 921
+$Proto = Yardfoot003
+Hex = 48 16
+
+[Quarry/Item]
+$Id = 922
+$Proto = Yardfoot000
+Hex = 48 18
+
+[Quarry/Item]
+$Id = 923
+$Proto = Yardfoot004
+Hex = 48 20
+
+[Quarry/Item]
+$Id = 924
+$Proto = Yardfoot004
+Hex = 48 22
+
+[Quarry/Item]
+$Id = 925
+$Proto = Yardfoot007
+Hex = 48 24
+
+[Quarry/Item]
+$Id = 926
+$Proto = Yardfoot000
+Hex = 48 26
+
+[Quarry/Item]
+$Id = 927
+$Proto = Yardfoot007
+Hex = 48 28
+
+[Quarry/Item]
+$Id = 928
+$Proto = Yardfoot003
+Hex = 48 30
+
+[Quarry/Item]
+$Id = 929
+$Proto = Yardfoot007
+Hex = 48 32
+
+[Quarry/Item]
+$Id = 930
+$Proto = Yardfoot006
+Hex = 48 34
+
+[Quarry/Item]
+$Id = 931
+$Proto = Yardfoot007
+Hex = 48 36
+
+[Quarry/Item]
+$Id = 932
+$Proto = Yardfoot003
+Hex = 48 38
+
+[Quarry/Item]
+$Id = 933
+$Proto = Yardfoot005
+Hex = 48 40
+
+[Quarry/Item]
+$Id = 934
+$Proto = Yardfoot004
+Hex = 48 42
+
+[Quarry/Item]
+$Id = 935
+$Proto = Yardfoot006
+Hex = 48 44
+
+[Quarry/Item]
+$Id = 936
+$Proto = Yardfoot007
+Hex = 48 46
+
+[Quarry/Item]
+$Id = 937
+$Proto = Yardfoot007
+Hex = 48 48
+
+[Quarry/Item]
+$Id = 938
+$Proto = Yardfoot004
+Hex = 48 50
+
+[Quarry/Item]
+$Id = 939
+$Proto = Yardfoot006
+Hex = 48 52
+
+[Quarry/Item]
+$Id = 940
+$Proto = Yardfoot006
+Hex = 48 54
+
+[Quarry/Item]
+$Id = 941
+$Proto = Yardfoot000
+Hex = 48 56
+
+[Quarry/Item]
+$Id = 942
+$Proto = Yardfoot006
+Hex = 48 58
+
+[Quarry/Item]
+$Id = 943
+$Proto = Yardfoot005
+Hex = 48 60
+
+[Quarry/Item]
+$Id = 944
+$Proto = Yardfoot003
+Hex = 48 62
+
+[Quarry/Item]
+$Id = 945
+$Proto = Yardfoot007
+Hex = 48 64
+
+[Quarry/Item]
+$Id = 946
+$Proto = Yardfoot006
+Hex = 48 66
+
+[Quarry/Item]
+$Id = 947
+$Proto = Yardfoot005
+Hex = 48 68
+
+[Quarry/Item]
+$Id = 948
+$Proto = Yardfoot003
+Hex = 48 70
+
+[Quarry/Item]
+$Id = 949
+$Proto = Yardfoot004
+Hex = 48 72
+
+[Quarry/Item]
+$Id = 950
+$Proto = Yardfoot000
+Hex = 48 74
+
+[Quarry/Item]
+$Id = 951
+$Proto = Yardfoot003
+Hex = 50 0
+
+[Quarry/Item]
+$Id = 952
+$Proto = Yardfoot006
+Hex = 50 2
+
+[Quarry/Item]
+$Id = 953
+$Proto = Yardfoot007
+Hex = 50 4
+
+[Quarry/Item]
+$Id = 954
+$Proto = Yardfoot000
+Hex = 50 6
+
+[Quarry/Item]
+$Id = 955
+$Proto = Yardfoot000
+Hex = 50 8
+
+[Quarry/Item]
+$Id = 956
+$Proto = Yardfoot006
+Hex = 50 10
+
+[Quarry/Item]
+$Id = 957
+$Proto = Yardfoot006
+Hex = 50 12
+
+[Quarry/Item]
+$Id = 958
+$Proto = Yardfoot006
+Hex = 50 14
+
+[Quarry/Item]
+$Id = 959
+$Proto = Yardfoot007
+Hex = 50 16
+
+[Quarry/Item]
+$Id = 960
+$Proto = Yardfoot006
+Hex = 50 18
+
+[Quarry/Item]
+$Id = 961
+$Proto = Yardfoot006
+Hex = 50 20
+
+[Quarry/Item]
+$Id = 962
+$Proto = Yardfoot003
+Hex = 50 22
+
+[Quarry/Item]
+$Id = 963
+$Proto = Yardfoot004
+Hex = 50 24
+
+[Quarry/Item]
+$Id = 964
+$Proto = Yardfoot000
+Hex = 50 26
+
+[Quarry/Item]
+$Id = 965
+$Proto = Yardfoot000
+Hex = 50 28
+
+[Quarry/Item]
+$Id = 966
+$Proto = Yardfoot005
+Hex = 50 30
+
+[Quarry/Item]
+$Id = 967
+$Proto = Yardfoot004
+Hex = 50 32
+
+[Quarry/Item]
+$Id = 968
+$Proto = Yardfoot004
+Hex = 50 34
+
+[Quarry/Item]
+$Id = 969
+$Proto = Yardfoot005
+Hex = 50 36
+
+[Quarry/Item]
+$Id = 970
+$Proto = Yardfoot000
+Hex = 50 38
+
+[Quarry/Item]
+$Id = 971
+$Proto = Yardfoot003
+Hex = 50 40
+
+[Quarry/Item]
+$Id = 972
+$Proto = Yardfoot006
+Hex = 50 42
+
+[Quarry/Item]
+$Id = 973
+$Proto = Yardfoot004
+Hex = 50 44
+
+[Quarry/Item]
+$Id = 974
+$Proto = Yardfoot005
+Hex = 50 46
+
+[Quarry/Item]
+$Id = 975
+$Proto = Yardfoot004
+Hex = 50 48
+
+[Quarry/Item]
+$Id = 976
+$Proto = Yardfoot006
+Hex = 50 50
+
+[Quarry/Item]
+$Id = 977
+$Proto = Yardfoot006
+Hex = 50 52
+
+[Quarry/Item]
+$Id = 978
+$Proto = Yardfoot000
+Hex = 50 54
+
+[Quarry/Item]
+$Id = 979
+$Proto = Yardfoot004
+Hex = 50 56
+
+[Quarry/Item]
+$Id = 980
+$Proto = Yardfoot007
+Hex = 50 58
+
+[Quarry/Item]
+$Id = 981
+$Proto = Yardfoot003
+Hex = 50 60
+
+[Quarry/Item]
+$Id = 982
+$Proto = Yardfoot004
+Hex = 50 62
+
+[Quarry/Item]
+$Id = 983
+$Proto = Yardfoot007
+Hex = 50 64
+
+[Quarry/Item]
+$Id = 984
+$Proto = Yardfoot000
+Hex = 50 66
+
+[Quarry/Item]
+$Id = 985
+$Proto = Yardfoot005
+Hex = 50 68
+
+[Quarry/Item]
+$Id = 986
+$Proto = Yardfoot004
+Hex = 50 70
+
+[Quarry/Item]
+$Id = 987
+$Proto = Yardfoot005
+Hex = 50 72
+
+[Quarry/Item]
+$Id = 988
+$Proto = Yardfoot000
+Hex = 50 74
+
+[Quarry/Item]
+$Id = 989
+$Proto = Yardfoot000
+Hex = 52 0
+
+[Quarry/Item]
+$Id = 990
+$Proto = Yardfoot006
+Hex = 52 2
+
+[Quarry/Item]
+$Id = 991
+$Proto = Yardfoot006
+Hex = 52 4
+
+[Quarry/Item]
+$Id = 992
+$Proto = Yardfoot005
+Hex = 52 6
+
+[Quarry/Item]
+$Id = 993
+$Proto = Yardfoot007
+Hex = 52 8
+
+[Quarry/Item]
+$Id = 994
+$Proto = Yardfoot007
+Hex = 52 10
+
+[Quarry/Item]
+$Id = 995
+$Proto = Yardfoot000
+Hex = 52 12
+
+[Quarry/Item]
+$Id = 996
+$Proto = Yardfoot007
+Hex = 52 14
+
+[Quarry/Item]
+$Id = 997
+$Proto = Yardfoot004
+Hex = 52 16
+
+[Quarry/Item]
+$Id = 998
+$Proto = Yardfoot007
+Hex = 52 18
+
+[Quarry/Item]
+$Id = 999
+$Proto = Yardfoot007
+Hex = 52 20
+
+[Quarry/Item]
+$Id = 1000
+$Proto = Yardfoot004
+Hex = 52 22
+
+[Quarry/Item]
+$Id = 1001
+$Proto = Yardfoot007
+Hex = 52 24
+
+[Quarry/Item]
+$Id = 1002
+$Proto = Yardfoot006
+Hex = 52 26
+
+[Quarry/Item]
+$Id = 1003
+$Proto = Yardfoot003
+Hex = 52 28
+
+[Quarry/Item]
+$Id = 1004
+$Proto = Yardfoot007
+Hex = 52 30
+
+[Quarry/Item]
+$Id = 1005
+$Proto = Yardfoot007
+Hex = 52 32
+
+[Quarry/Item]
+$Id = 1006
+$Proto = Yardfoot003
+Hex = 52 34
+
+[Quarry/Item]
+$Id = 1007
+$Proto = Yardfoot007
+Hex = 52 36
+
+[Quarry/Item]
+$Id = 1008
+$Proto = Yardfoot003
+Hex = 52 38
+
+[Quarry/Item]
+$Id = 1009
+$Proto = Yardfoot006
+Hex = 52 40
+
+[Quarry/Item]
+$Id = 1010
+$Proto = Yardfoot007
+Hex = 52 42
+
+[Quarry/Item]
+$Id = 1011
+$Proto = Yardfoot007
+Hex = 52 44
+
+[Quarry/Item]
+$Id = 1012
+$Proto = Yardfoot006
+Hex = 52 46
+
+[Quarry/Item]
+$Id = 1013
+$Proto = Yardfoot003
+Hex = 52 48
+
+[Quarry/Item]
+$Id = 1014
+$Proto = Yardfoot005
+Hex = 52 50
+
+[Quarry/Item]
+$Id = 1015
+$Proto = Yardfoot000
+Hex = 52 52
+
+[Quarry/Item]
+$Id = 1016
+$Proto = Yardfoot005
+Hex = 52 54
+
+[Quarry/Item]
+$Id = 1017
+$Proto = Yardfoot005
+Hex = 52 56
+
+[Quarry/Item]
+$Id = 1018
+$Proto = Yardfoot000
+Hex = 52 58
+
+[Quarry/Item]
+$Id = 1019
+$Proto = Yardfoot006
+Hex = 52 60
+
+[Quarry/Item]
+$Id = 1020
+$Proto = Yardfoot005
+Hex = 52 62
+
+[Quarry/Item]
+$Id = 1021
+$Proto = Yardfoot006
+Hex = 52 64
+
+[Quarry/Item]
+$Id = 1022
+$Proto = Yardfoot007
+Hex = 52 66
+
+[Quarry/Item]
+$Id = 1023
+$Proto = Yardfoot005
+Hex = 52 68
+
+[Quarry/Item]
+$Id = 1024
+$Proto = Yardfoot003
+Hex = 52 70
+
+[Quarry/Item]
+$Id = 1025
+$Proto = Yardfoot004
+Hex = 52 72
+
+[Quarry/Item]
+$Id = 1026
+$Proto = Yardfoot006
+Hex = 52 74
+
+[Quarry/Item]
+$Id = 1027
+$Proto = Yardfoot000
+Hex = 54 0
+
+[Quarry/Item]
+$Id = 1028
+$Proto = Yardfoot003
+Hex = 54 2
+
+[Quarry/Item]
+$Id = 1029
+$Proto = Yardfoot005
+Hex = 54 4
+
+[Quarry/Item]
+$Id = 1030
+$Proto = Yardfoot007
+Hex = 54 6
+
+[Quarry/Item]
+$Id = 1031
+$Proto = Yardfoot005
+Hex = 54 8
+
+[Quarry/Item]
+$Id = 1032
+$Proto = Yardfoot004
+Hex = 54 10
+
+[Quarry/Item]
+$Id = 1033
+$Proto = Yardfoot006
+Hex = 54 12
+
+[Quarry/Item]
+$Id = 1034
+$Proto = Yardfoot005
+Hex = 54 14
+
+[Quarry/Item]
+$Id = 1035
+$Proto = Yardfoot003
+Hex = 54 16
+
+[Quarry/Item]
+$Id = 1036
+$Proto = Yardfoot007
+Hex = 54 18
+
+[Quarry/Item]
+$Id = 1037
+$Proto = Yardfoot004
+Hex = 54 20
+
+[Quarry/Item]
+$Id = 1038
+$Proto = Yardfoot006
+Hex = 54 22
+
+[Quarry/Item]
+$Id = 1039
+$Proto = Yardfoot006
+Hex = 54 24
+
+[Quarry/Item]
+$Id = 1040
+$Proto = Yardfoot007
+Hex = 54 26
+
+[Quarry/Item]
+$Id = 1041
+$Proto = Yardfoot003
+Hex = 54 28
+
+[Quarry/Item]
+$Id = 1042
+$Proto = Yardfoot005
+Hex = 54 30
+
+[Quarry/Item]
+$Id = 1043
+$Proto = Yardfoot003
+Hex = 54 32
+
+[Quarry/Item]
+$Id = 1044
+$Proto = Yardfoot007
+Hex = 54 34
+
+[Quarry/Item]
+$Id = 1045
+$Proto = Yardfoot005
+Hex = 54 36
+
+[Quarry/Item]
+$Id = 1046
+$Proto = Yardfoot000
+Hex = 54 38
+
+[Quarry/Item]
+$Id = 1047
+$Proto = Yardfoot007
+Hex = 54 40
+
+[Quarry/Item]
+$Id = 1048
+$Proto = Yardfoot007
+Hex = 54 42
+
+[Quarry/Item]
+$Id = 1049
+$Proto = Yardfoot005
+Hex = 54 44
+
+[Quarry/Item]
+$Id = 1050
+$Proto = Yardfoot005
+Hex = 54 46
+
+[Quarry/Item]
+$Id = 1051
+$Proto = Yardfoot003
+Hex = 54 48
+
+[Quarry/Item]
+$Id = 1052
+$Proto = Yardfoot005
+Hex = 54 50
+
+[Quarry/Item]
+$Id = 1053
+$Proto = Yardfoot005
+Hex = 54 52
+
+[Quarry/Item]
+$Id = 1054
+$Proto = Yardfoot006
+Hex = 54 54
+
+[Quarry/Item]
+$Id = 1055
+$Proto = Yardfoot000
+Hex = 54 56
+
+[Quarry/Item]
+$Id = 1056
+$Proto = Yardfoot006
+Hex = 54 58
+
+[Quarry/Item]
+$Id = 1057
+$Proto = Yardfoot004
+Hex = 54 60
+
+[Quarry/Item]
+$Id = 1058
+$Proto = Yardfoot005
+Hex = 54 62
+
+[Quarry/Item]
+$Id = 1059
+$Proto = Yardfoot006
+Hex = 54 64
+
+[Quarry/Item]
+$Id = 1060
+$Proto = Yardfoot006
+Hex = 54 66
+
+[Quarry/Item]
+$Id = 1061
+$Proto = Yardfoot000
+Hex = 54 68
+
+[Quarry/Item]
+$Id = 1062
+$Proto = Yardfoot003
+Hex = 54 70
+
+[Quarry/Item]
+$Id = 1063
+$Proto = Yardfoot000
+Hex = 54 72
+
+[Quarry/Item]
+$Id = 1064
+$Proto = Yardfoot007
+Hex = 54 74
+
+[Quarry/Item]
+$Id = 1065
+$Proto = Yardfoot007
+Hex = 56 0
+
+[Quarry/Item]
+$Id = 1066
+$Proto = Yardfoot003
+Hex = 56 2
+
+[Quarry/Item]
+$Id = 1067
+$Proto = Yardfoot004
+Hex = 56 4
+
+[Quarry/Item]
+$Id = 1068
+$Proto = Yardfoot006
+Hex = 56 6
+
+[Quarry/Item]
+$Id = 1069
+$Proto = Yardfoot005
+Hex = 56 8
+
+[Quarry/Item]
+$Id = 1070
+$Proto = Yardfoot005
+Hex = 56 10
+
+[Quarry/Item]
+$Id = 1071
+$Proto = Yardfoot003
+Hex = 56 12
+
+[Quarry/Item]
+$Id = 1072
+$Proto = Yardfoot006
+Hex = 56 14
+
+[Quarry/Item]
+$Id = 1073
+$Proto = Yardfoot005
+Hex = 56 16
+
+[Quarry/Item]
+$Id = 1074
+$Proto = Yardfoot006
+Hex = 56 18
+
+[Quarry/Item]
+$Id = 1075
+$Proto = Yardfoot003
+Hex = 56 20
+
+[Quarry/Item]
+$Id = 1076
+$Proto = Yardfoot004
+Hex = 56 22
+
+[Quarry/Item]
+$Id = 1077
+$Proto = Yardfoot005
+Hex = 56 24
+
+[Quarry/Item]
+$Id = 1078
+$Proto = Yardfoot000
+Hex = 56 26
+
+[Quarry/Item]
+$Id = 1079
+$Proto = Yardfoot004
+Hex = 56 28
+
+[Quarry/Item]
+$Id = 1080
+$Proto = Yardfoot007
+Hex = 56 30
+
+[Quarry/Item]
+$Id = 1081
+$Proto = Yardfoot006
+Hex = 56 32
+
+[Quarry/Item]
+$Id = 1082
+$Proto = Yardfoot007
+Hex = 56 34
+
+[Quarry/Item]
+$Id = 1083
+$Proto = Yardfoot003
+Hex = 56 36
+
+[Quarry/Item]
+$Id = 1084
+$Proto = Yardfoot005
+Hex = 56 38
+
+[Quarry/Item]
+$Id = 1085
+$Proto = Yardfoot003
+Hex = 56 40
+
+[Quarry/Item]
+$Id = 1086
+$Proto = Yardfoot004
+Hex = 56 42
+
+[Quarry/Item]
+$Id = 1087
+$Proto = Yardfoot000
+Hex = 56 44
+
+[Quarry/Item]
+$Id = 1088
+$Proto = Yardfoot003
+Hex = 56 46
+
+[Quarry/Item]
+$Id = 1089
+$Proto = Yardfoot007
+Hex = 56 48
+
+[Quarry/Item]
+$Id = 1090
+$Proto = Yardfoot007
+Hex = 56 50
+
+[Quarry/Item]
+$Id = 1091
+$Proto = Yardfoot003
+Hex = 56 52
+
+[Quarry/Item]
+$Id = 1092
+$Proto = Yardfoot000
+Hex = 56 54
+
+[Quarry/Item]
+$Id = 1093
+$Proto = Yardfoot003
+Hex = 56 56
+
+[Quarry/Item]
+$Id = 1094
+$Proto = Yardfoot005
+Hex = 56 58
+
+[Quarry/Item]
+$Id = 1095
+$Proto = Yardfoot006
+Hex = 56 60
+
+[Quarry/Item]
+$Id = 1096
+$Proto = Yardfoot007
+Hex = 56 62
+
+[Quarry/Item]
+$Id = 1097
+$Proto = Yardfoot006
+Hex = 56 64
+
+[Quarry/Item]
+$Id = 1098
+$Proto = Yardfoot006
+Hex = 56 66
+
+[Quarry/Item]
+$Id = 1099
+$Proto = Yardfoot000
+Hex = 56 68
+
+[Quarry/Item]
+$Id = 1100
+$Proto = Yardfoot006
+Hex = 56 70
+
+[Quarry/Item]
+$Id = 1101
+$Proto = Yardfoot000
+Hex = 56 72
+
+[Quarry/Item]
+$Id = 1102
+$Proto = Yardfoot005
+Hex = 56 74
+
+[Quarry/Item]
+$Id = 1103
+$Proto = Yardfoot004
+Hex = 58 0
+
+[Quarry/Item]
+$Id = 1104
+$Proto = Yardfoot000
+Hex = 58 2
+
+[Quarry/Item]
+$Id = 1105
+$Proto = Yardfoot005
+Hex = 58 4
+
+[Quarry/Item]
+$Id = 1106
+$Proto = Yardfoot004
+Hex = 58 6
+
+[Quarry/Item]
+$Id = 1107
+$Proto = Yardfoot007
+Hex = 58 8
+
+[Quarry/Item]
+$Id = 1108
+$Proto = Yardfoot005
+Hex = 58 10
+
+[Quarry/Item]
+$Id = 1109
+$Proto = Yardfoot004
+Hex = 58 12
+
+[Quarry/Item]
+$Id = 1110
+$Proto = Yardfoot006
+Hex = 58 14
+
+[Quarry/Item]
+$Id = 1111
+$Proto = Yardfoot005
+Hex = 58 16
+
+[Quarry/Item]
+$Id = 1112
+$Proto = Yardfoot004
+Hex = 58 18
+
+[Quarry/Item]
+$Id = 1113
+$Proto = Yardfoot000
+Hex = 58 20
+
+[Quarry/Item]
+$Id = 1114
+$Proto = Yardfoot005
+Hex = 58 22
+
+[Quarry/Item]
+$Id = 1115
+$Proto = Yardfoot006
+Hex = 58 24
+
+[Quarry/Item]
+$Id = 1116
+$Proto = Yardfoot007
+Hex = 58 26
+
+[Quarry/Item]
+$Id = 1117
+$Proto = Yardfoot003
+Hex = 58 28
+
+[Quarry/Item]
+$Id = 1118
+$Proto = Yardfoot007
+Hex = 58 30
+
+[Quarry/Item]
+$Id = 1119
+$Proto = Yardfoot003
+Hex = 58 32
+
+[Quarry/Item]
+$Id = 1120
+$Proto = Yardfoot006
+Hex = 58 34
+
+[Quarry/Item]
+$Id = 1121
+$Proto = Yardfoot004
+Hex = 58 36
+
+[Quarry/Item]
+$Id = 1122
+$Proto = Yardfoot006
+Hex = 58 38
+
+[Quarry/Item]
+$Id = 1123
+$Proto = Yardfoot006
+Hex = 58 40
+
+[Quarry/Item]
+$Id = 1124
+$Proto = Yardfoot004
+Hex = 58 42
+
+[Quarry/Item]
+$Id = 1125
+$Proto = Yardfoot007
+Hex = 58 44
+
+[Quarry/Item]
+$Id = 1126
+$Proto = Yardfoot004
+Hex = 58 46
+
+[Quarry/Item]
+$Id = 1127
+$Proto = Yardfoot007
+Hex = 58 48
+
+[Quarry/Item]
+$Id = 1128
+$Proto = Yardfoot003
+Hex = 58 50
+
+[Quarry/Item]
+$Id = 1129
+$Proto = Yardfoot007
+Hex = 58 52
+
+[Quarry/Item]
+$Id = 1130
+$Proto = Yardfoot007
+Hex = 58 54
+
+[Quarry/Item]
+$Id = 1131
+$Proto = Yardfoot005
+Hex = 58 56
+
+[Quarry/Item]
+$Id = 1132
+$Proto = Yardfoot000
+Hex = 58 58
+
+[Quarry/Item]
+$Id = 1133
+$Proto = Yardfoot000
+Hex = 58 60
+
+[Quarry/Item]
+$Id = 1134
+$Proto = Yardfoot005
+Hex = 58 62
+
+[Quarry/Item]
+$Id = 1135
+$Proto = Yardfoot007
+Hex = 58 64
+
+[Quarry/Item]
+$Id = 1136
+$Proto = Yardfoot007
+Hex = 58 66
+
+[Quarry/Item]
+$Id = 1137
+$Proto = Yardfoot005
+Hex = 58 68
+
+[Quarry/Item]
+$Id = 1138
+$Proto = Yardfoot004
+Hex = 58 70
+
+[Quarry/Item]
+$Id = 1139
+$Proto = Yardfoot005
+Hex = 58 72
+
+[Quarry/Item]
+$Id = 1140
+$Proto = Yardfoot000
+Hex = 58 74
+
+[Quarry/Item]
+$Id = 1141
+$Proto = Yardfoot003
+Hex = 60 0
+
+[Quarry/Item]
+$Id = 1142
+$Proto = Yardfoot006
+Hex = 60 2
+
+[Quarry/Item]
+$Id = 1143
+$Proto = Yardfoot005
+Hex = 60 4
+
+[Quarry/Item]
+$Id = 1144
+$Proto = Yardfoot006
+Hex = 60 6
+
+[Quarry/Item]
+$Id = 1145
+$Proto = Yardfoot003
+Hex = 60 8
+
+[Quarry/Item]
+$Id = 1146
+$Proto = Yardfoot000
+Hex = 60 10
+
+[Quarry/Item]
+$Id = 1147
+$Proto = Yardfoot003
+Hex = 60 12
+
+[Quarry/Item]
+$Id = 1148
+$Proto = Yardfoot003
+Hex = 60 14
+
+[Quarry/Item]
+$Id = 1149
+$Proto = Yardfoot006
+Hex = 60 16
+
+[Quarry/Item]
+$Id = 1150
+$Proto = Yardfoot006
+Hex = 60 18
+
+[Quarry/Item]
+$Id = 1151
+$Proto = Yardfoot003
+Hex = 60 20
+
+[Quarry/Item]
+$Id = 1152
+$Proto = Yardfoot000
+Hex = 60 22
+
+[Quarry/Item]
+$Id = 1153
+$Proto = Yardfoot004
+Hex = 60 24
+
+[Quarry/Item]
+$Id = 1154
+$Proto = Yardfoot004
+Hex = 60 26
+
+[Quarry/Item]
+$Id = 1155
+$Proto = Yardfoot000
+Hex = 60 28
+
+[Quarry/Item]
+$Id = 1156
+$Proto = Yardfoot004
+Hex = 60 30
+
+[Quarry/Item]
+$Id = 1157
+$Proto = Yardfoot000
+Hex = 60 32
+
+[Quarry/Item]
+$Id = 1158
+$Proto = Yardfoot004
+Hex = 60 34
+
+[Quarry/Item]
+$Id = 1159
+$Proto = Yardfoot007
+Hex = 60 36
+
+[Quarry/Item]
+$Id = 1160
+$Proto = Yardfoot000
+Hex = 60 38
+
+[Quarry/Item]
+$Id = 1161
+$Proto = Yardfoot007
+Hex = 60 40
+
+[Quarry/Item]
+$Id = 1162
+$Proto = Yardfoot007
+Hex = 60 42
+
+[Quarry/Item]
+$Id = 1163
+$Proto = Yardfoot000
+Hex = 60 44
+
+[Quarry/Item]
+$Id = 1164
+$Proto = Yardfoot003
+Hex = 60 46
+
+[Quarry/Item]
+$Id = 1165
+$Proto = Yardfoot007
+Hex = 60 48
+
+[Quarry/Item]
+$Id = 1166
+$Proto = Yardfoot007
+Hex = 60 50
+
+[Quarry/Item]
+$Id = 1167
+$Proto = Yardfoot005
+Hex = 60 52
+
+[Quarry/Item]
+$Id = 1168
+$Proto = Yardfoot003
+Hex = 60 54
+
+[Quarry/Item]
+$Id = 1169
+$Proto = Yardfoot006
+Hex = 60 56
+
+[Quarry/Item]
+$Id = 1170
+$Proto = Yardfoot007
+Hex = 60 58
+
+[Quarry/Item]
+$Id = 1171
+$Proto = Yardfoot005
+Hex = 60 60
+
+[Quarry/Item]
+$Id = 1172
+$Proto = Yardfoot000
+Hex = 60 62
+
+[Quarry/Item]
+$Id = 1173
+$Proto = Yardfoot003
+Hex = 60 64
+
+[Quarry/Item]
+$Id = 1174
+$Proto = Yardfoot004
+Hex = 60 66
+
+[Quarry/Item]
+$Id = 1175
+$Proto = Yardfoot000
+Hex = 60 68
+
+[Quarry/Item]
+$Id = 1176
+$Proto = Yardfoot004
+Hex = 60 70
+
+[Quarry/Item]
+$Id = 1177
+$Proto = Yardfoot006
+Hex = 60 72
+
+[Quarry/Item]
+$Id = 1178
+$Proto = Yardfoot000
+Hex = 60 74
+
+[Quarry/Item]
+$Id = 1179
+$Proto = Yardfoot007
+Hex = 62 0
+
+[Quarry/Item]
+$Id = 1180
+$Proto = Yardfoot000
+Hex = 62 2
+
+[Quarry/Item]
+$Id = 1181
+$Proto = Yardfoot006
+Hex = 62 4
+
+[Quarry/Item]
+$Id = 1182
+$Proto = Yardfoot000
+Hex = 62 6
+
+[Quarry/Item]
+$Id = 1183
+$Proto = Yardfoot003
+Hex = 62 8
+
+[Quarry/Item]
+$Id = 1184
+$Proto = Yardfoot003
+Hex = 62 10
+
+[Quarry/Item]
+$Id = 1185
+$Proto = Yardfoot005
+Hex = 62 12
+
+[Quarry/Item]
+$Id = 1186
+$Proto = Yardfoot006
+Hex = 62 14
+
+[Quarry/Item]
+$Id = 1187
+$Proto = Yardfoot000
+Hex = 62 16
+
+[Quarry/Item]
+$Id = 1188
+$Proto = Yardfoot007
+Hex = 62 18
+
+[Quarry/Item]
+$Id = 1189
+$Proto = Yardfoot007
+Hex = 62 20
+
+[Quarry/Item]
+$Id = 1190
+$Proto = Yardfoot007
+Hex = 62 22
+
+[Quarry/Item]
+$Id = 1191
+$Proto = Yardfoot003
+Hex = 62 24
+
+[Quarry/Item]
+$Id = 1192
+$Proto = Yardfoot006
+Hex = 62 26
+
+[Quarry/Item]
+$Id = 1193
+$Proto = Yardfoot003
+Hex = 62 28
+
+[Quarry/Item]
+$Id = 1194
+$Proto = Yardfoot007
+Hex = 62 30
+
+[Quarry/Item]
+$Id = 1195
+$Proto = Yardfoot004
+Hex = 62 32
+
+[Quarry/Item]
+$Id = 1196
+$Proto = Yardfoot005
+Hex = 62 34
+
+[Quarry/Item]
+$Id = 1197
+$Proto = Yardfoot000
+Hex = 62 36
+
+[Quarry/Item]
+$Id = 1198
+$Proto = Yardfoot006
+Hex = 62 38
+
+[Quarry/Item]
+$Id = 1199
+$Proto = Yardfoot000
+Hex = 62 40
+
+[Quarry/Item]
+$Id = 1200
+$Proto = Yardfoot006
+Hex = 62 42
+
+[Quarry/Item]
+$Id = 1201
+$Proto = Yardfoot006
+Hex = 62 44
+
+[Quarry/Item]
+$Id = 1202
+$Proto = Yardfoot000
+Hex = 62 46
+
+[Quarry/Item]
+$Id = 1203
+$Proto = Yardfoot000
+Hex = 62 48
+
+[Quarry/Item]
+$Id = 1204
+$Proto = Yardfoot007
+Hex = 62 50
+
+[Quarry/Item]
+$Id = 1205
+$Proto = Yardfoot000
+Hex = 62 52
+
+[Quarry/Item]
+$Id = 1206
+$Proto = Yardfoot005
+Hex = 62 54
+
+[Quarry/Item]
+$Id = 1207
+$Proto = Yardfoot004
+Hex = 62 56
+
+[Quarry/Item]
+$Id = 1208
+$Proto = Yardfoot003
+Hex = 62 58
+
+[Quarry/Item]
+$Id = 1209
+$Proto = Yardfoot000
+Hex = 62 60
+
+[Quarry/Item]
+$Id = 1210
+$Proto = Yardfoot003
+Hex = 62 62
+
+[Quarry/Item]
+$Id = 1211
+$Proto = Yardfoot004
+Hex = 62 64
+
+[Quarry/Item]
+$Id = 1212
+$Proto = Yardfoot007
+Hex = 62 66
+
+[Quarry/Item]
+$Id = 1213
+$Proto = Yardfoot000
+Hex = 62 68
+
+[Quarry/Item]
+$Id = 1214
+$Proto = Yardfoot004
+Hex = 62 70
+
+[Quarry/Item]
+$Id = 1215
+$Proto = Yardfoot000
+Hex = 62 72
+
+[Quarry/Item]
+$Id = 1216
+$Proto = Yardfoot006
+Hex = 62 74
+
+[Quarry/Item]
+$Id = 1217
+$Proto = Yardfoot007
+Hex = 64 0
+
+[Quarry/Item]
+$Id = 1218
+$Proto = Yardfoot004
+Hex = 64 2
+
+[Quarry/Item]
+$Id = 1219
+$Proto = Yardfoot004
+Hex = 64 4
+
+[Quarry/Item]
+$Id = 1220
+$Proto = Yardfoot005
+Hex = 64 6
+
+[Quarry/Item]
+$Id = 1221
+$Proto = Yardfoot007
+Hex = 64 8
+
+[Quarry/Item]
+$Id = 1222
+$Proto = Yardfoot005
+Hex = 64 10
+
+[Quarry/Item]
+$Id = 1223
+$Proto = Yardfoot007
+Hex = 64 12
+
+[Quarry/Item]
+$Id = 1224
+$Proto = Yardfoot006
+Hex = 64 14
+
+[Quarry/Item]
+$Id = 1225
+$Proto = Yardfoot000
+Hex = 64 16
+
+[Quarry/Item]
+$Id = 1226
+$Proto = Yardfoot000
+Hex = 64 18
+
+[Quarry/Item]
+$Id = 1227
+$Proto = Yardfoot003
+Hex = 64 20
+
+[Quarry/Item]
+$Id = 1228
+$Proto = Yardfoot000
+Hex = 64 22
+
+[Quarry/Item]
+$Id = 1229
+$Proto = Yardfoot005
+Hex = 64 24
+
+[Quarry/Item]
+$Id = 1230
+$Proto = Yardfoot007
+Hex = 64 26
+
+[Quarry/Item]
+$Id = 1231
+$Proto = Yardfoot005
+Hex = 64 28
+
+[Quarry/Item]
+$Id = 1232
+$Proto = Yardfoot006
+Hex = 64 30
+
+[Quarry/Item]
+$Id = 1233
+$Proto = Yardfoot004
+Hex = 64 32
+
+[Quarry/Item]
+$Id = 1234
+$Proto = Yardfoot004
+Hex = 64 34
+
+[Quarry/Item]
+$Id = 1235
+$Proto = Yardfoot003
+Hex = 64 36
+
+[Quarry/Item]
+$Id = 1236
+$Proto = Yardfoot005
+Hex = 64 38
+
+[Quarry/Item]
+$Id = 1237
+$Proto = Yardfoot007
+Hex = 64 40
+
+[Quarry/Item]
+$Id = 1238
+$Proto = Yardfoot000
+Hex = 64 42
+
+[Quarry/Item]
+$Id = 1239
+$Proto = Yardfoot007
+Hex = 64 44
+
+[Quarry/Item]
+$Id = 1240
+$Proto = Yardfoot003
+Hex = 64 46
+
+[Quarry/Item]
+$Id = 1241
+$Proto = Yardfoot003
+Hex = 64 48
+
+[Quarry/Item]
+$Id = 1242
+$Proto = Yardfoot004
+Hex = 64 50
+
+[Quarry/Item]
+$Id = 1243
+$Proto = Yardfoot000
+Hex = 64 52
+
+[Quarry/Item]
+$Id = 1244
+$Proto = Yardfoot004
+Hex = 64 54
+
+[Quarry/Item]
+$Id = 1245
+$Proto = Yardfoot003
+Hex = 64 56
+
+[Quarry/Item]
+$Id = 1246
+$Proto = Yardfoot005
+Hex = 64 58
+
+[Quarry/Item]
+$Id = 1247
+$Proto = Yardfoot005
+Hex = 64 60
+
+[Quarry/Item]
+$Id = 1248
+$Proto = Yardfoot007
+Hex = 64 62
+
+[Quarry/Item]
+$Id = 1249
+$Proto = Yardfoot007
+Hex = 64 64
+
+[Quarry/Item]
+$Id = 1250
+$Proto = Yardfoot006
+Hex = 64 66
+
+[Quarry/Item]
+$Id = 1251
+$Proto = Yardfoot005
+Hex = 64 68
+
+[Quarry/Item]
+$Id = 1252
+$Proto = Yardfoot006
+Hex = 64 70
+
+[Quarry/Item]
+$Id = 1253
+$Proto = Yardfoot004
+Hex = 64 72
+
+[Quarry/Item]
+$Id = 1254
+$Proto = Yardfoot004
+Hex = 64 74
+
+[Quarry/Item]
+$Id = 1255
+$Proto = Yardfoot007
+Hex = 66 0
+
+[Quarry/Item]
+$Id = 1256
+$Proto = Yardfoot003
+Hex = 66 2
+
+[Quarry/Item]
+$Id = 1257
+$Proto = Yardfoot003
+Hex = 66 4
+
+[Quarry/Item]
+$Id = 1258
+$Proto = Yardfoot003
+Hex = 66 6
+
+[Quarry/Item]
+$Id = 1259
+$Proto = Yardfoot005
+Hex = 66 8
+
+[Quarry/Item]
+$Id = 1260
+$Proto = Yardfoot000
+Hex = 66 10
+
+[Quarry/Item]
+$Id = 1261
+$Proto = Yardfoot000
+Hex = 66 12
+
+[Quarry/Item]
+$Id = 1262
+$Proto = Yardfoot004
+Hex = 66 14
+
+[Quarry/Item]
+$Id = 1263
+$Proto = Yardfoot004
+Hex = 66 16
+
+[Quarry/Item]
+$Id = 1264
+$Proto = Yardfoot003
+Hex = 66 18
+
+[Quarry/Item]
+$Id = 1265
+$Proto = Yardfoot003
+Hex = 66 20
+
+[Quarry/Item]
+$Id = 1266
+$Proto = Yardfoot000
+Hex = 66 22
+
+[Quarry/Item]
+$Id = 1267
+$Proto = Yardfoot003
+Hex = 66 24
+
+[Quarry/Item]
+$Id = 1268
+$Proto = Yardfoot000
+Hex = 66 26
+
+[Quarry/Item]
+$Id = 1269
+$Proto = Yardfoot005
+Hex = 66 28
+
+[Quarry/Item]
+$Id = 1270
+$Proto = Yardfoot006
+Hex = 66 30
+
+[Quarry/Item]
+$Id = 1271
+$Proto = Yardfoot004
+Hex = 66 32
+
+[Quarry/Item]
+$Id = 1272
+$Proto = Yardfoot006
+Hex = 66 34
+
+[Quarry/Item]
+$Id = 1273
+$Proto = Yardfoot000
+Hex = 66 36
+
+[Quarry/Item]
+$Id = 1274
+$Proto = Yardfoot000
+Hex = 66 38
+
+[Quarry/Item]
+$Id = 1275
+$Proto = Yardfoot005
+Hex = 66 40
+
+[Quarry/Item]
+$Id = 1276
+$Proto = Yardfoot003
+Hex = 66 42
+
+[Quarry/Item]
+$Id = 1277
+$Proto = Yardfoot005
+Hex = 66 44
+
+[Quarry/Item]
+$Id = 1278
+$Proto = Yardfoot000
+Hex = 66 46
+
+[Quarry/Item]
+$Id = 1279
+$Proto = Yardfoot003
+Hex = 66 48
+
+[Quarry/Item]
+$Id = 1280
+$Proto = Yardfoot007
+Hex = 66 50
+
+[Quarry/Item]
+$Id = 1281
+$Proto = Yardfoot007
+Hex = 66 52
+
+[Quarry/Item]
+$Id = 1282
+$Proto = Yardfoot004
+Hex = 66 54
+
+[Quarry/Item]
+$Id = 1283
+$Proto = Yardfoot000
+Hex = 66 56
+
+[Quarry/Item]
+$Id = 1284
+$Proto = Yardfoot007
+Hex = 66 58
+
+[Quarry/Item]
+$Id = 1285
+$Proto = Yardfoot004
+Hex = 66 60
+
+[Quarry/Item]
+$Id = 1286
+$Proto = Yardfoot005
+Hex = 66 62
+
+[Quarry/Item]
+$Id = 1287
+$Proto = Yardfoot004
+Hex = 66 64
+
+[Quarry/Item]
+$Id = 1288
+$Proto = Yardfoot005
+Hex = 66 66
+
+[Quarry/Item]
+$Id = 1289
+$Proto = Yardfoot003
+Hex = 66 68
+
+[Quarry/Item]
+$Id = 1290
+$Proto = Yardfoot007
+Hex = 66 70
+
+[Quarry/Item]
+$Id = 1291
+$Proto = Yardfoot000
+Hex = 66 72
+
+[Quarry/Item]
+$Id = 1292
+$Proto = Yardfoot000
+Hex = 66 74
+
+[Quarry/Item]
+$Id = 1293
+$Proto = Yardfoot007
+Hex = 68 0
+
+[Quarry/Item]
+$Id = 1294
+$Proto = Yardfoot000
+Hex = 68 2
+
+[Quarry/Item]
+$Id = 1295
+$Proto = Yardfoot004
+Hex = 68 4
+
+[Quarry/Item]
+$Id = 1296
+$Proto = Yardfoot005
+Hex = 68 6
+
+[Quarry/Item]
+$Id = 1297
+$Proto = Yardfoot007
+Hex = 68 8
+
+[Quarry/Item]
+$Id = 1298
+$Proto = Yardfoot004
+Hex = 68 10
+
+[Quarry/Item]
+$Id = 1299
+$Proto = Yardfoot003
+Hex = 68 12
+
+[Quarry/Item]
+$Id = 1300
+$Proto = Yardfoot003
+Hex = 68 14
+
+[Quarry/Item]
+$Id = 1301
+$Proto = Yardfoot003
+Hex = 68 16
+
+[Quarry/Item]
+$Id = 1302
+$Proto = Yardfoot007
+Hex = 68 18
+
+[Quarry/Item]
+$Id = 1303
+$Proto = Yardfoot000
+Hex = 68 20
+
+[Quarry/Item]
+$Id = 1304
+$Proto = Yardfoot007
+Hex = 68 22
+
+[Quarry/Item]
+$Id = 1305
+$Proto = Yardfoot007
+Hex = 68 24
+
+[Quarry/Item]
+$Id = 1306
+$Proto = Yardfoot003
+Hex = 68 26
+
+[Quarry/Item]
+$Id = 1307
+$Proto = Yardfoot006
+Hex = 68 28
+
+[Quarry/Item]
+$Id = 1308
+$Proto = Yardfoot000
+Hex = 68 30
+
+[Quarry/Item]
+$Id = 1309
+$Proto = Yardfoot006
+Hex = 68 32
+
+[Quarry/Item]
+$Id = 1310
+$Proto = Yardfoot004
+Hex = 68 34
+
+[Quarry/Item]
+$Id = 1311
+$Proto = Yardfoot006
+Hex = 68 36
+
+[Quarry/Item]
+$Id = 1312
+$Proto = Yardfoot004
+Hex = 68 38
+
+[Quarry/Item]
+$Id = 1313
+$Proto = Yardfoot004
+Hex = 68 40
+
+[Quarry/Item]
+$Id = 1314
+$Proto = Yardfoot007
+Hex = 68 42
+
+[Quarry/Item]
+$Id = 1315
+$Proto = Yardfoot006
+Hex = 68 44
+
+[Quarry/Item]
+$Id = 1316
+$Proto = Yardfoot004
+Hex = 68 46
+
+[Quarry/Item]
+$Id = 1317
+$Proto = Yardfoot003
+Hex = 68 48
+
+[Quarry/Item]
+$Id = 1318
+$Proto = Yardfoot007
+Hex = 68 50
+
+[Quarry/Item]
+$Id = 1319
+$Proto = Yardfoot006
+Hex = 68 52
+
+[Quarry/Item]
+$Id = 1320
+$Proto = Yardfoot006
+Hex = 68 54
+
+[Quarry/Item]
+$Id = 1321
+$Proto = Yardfoot006
+Hex = 68 56
+
+[Quarry/Item]
+$Id = 1322
+$Proto = Yardfoot006
+Hex = 68 58
+
+[Quarry/Item]
+$Id = 1323
+$Proto = Yardfoot007
+Hex = 68 60
+
+[Quarry/Item]
+$Id = 1324
+$Proto = Yardfoot000
+Hex = 68 62
+
+[Quarry/Item]
+$Id = 1325
+$Proto = Yardfoot000
+Hex = 68 64
+
+[Quarry/Item]
+$Id = 1326
+$Proto = Yardfoot006
+Hex = 68 66
+
+[Quarry/Item]
+$Id = 1327
+$Proto = Yardfoot000
+Hex = 68 68
+
+[Quarry/Item]
+$Id = 1328
+$Proto = Yardfoot003
+Hex = 68 70
+
+[Quarry/Item]
+$Id = 1329
+$Proto = Yardfoot004
+Hex = 68 72
+
+[Quarry/Item]
+$Id = 1330
+$Proto = Yardfoot006
+Hex = 68 74
+
+[Quarry/Item]
+$Id = 1331
+$Proto = Yardfoot007
+Hex = 70 0
+
+[Quarry/Item]
+$Id = 1332
+$Proto = Yardfoot003
+Hex = 70 2
+
+[Quarry/Item]
+$Id = 1333
+$Proto = Yardfoot007
+Hex = 70 4
+
+[Quarry/Item]
+$Id = 1334
+$Proto = Yardfoot007
+Hex = 70 6
+
+[Quarry/Item]
+$Id = 1335
+$Proto = Yardfoot000
+Hex = 70 8
+
+[Quarry/Item]
+$Id = 1336
+$Proto = Yardfoot000
+Hex = 70 10
+
+[Quarry/Item]
+$Id = 1337
+$Proto = Yardfoot006
+Hex = 70 12
+
+[Quarry/Item]
+$Id = 1338
+$Proto = Yardfoot000
+Hex = 70 14
+
+[Quarry/Item]
+$Id = 1339
+$Proto = Yardfoot003
+Hex = 70 16
+
+[Quarry/Item]
+$Id = 1340
+$Proto = Yardfoot000
+Hex = 70 18
+
+[Quarry/Item]
+$Id = 1341
+$Proto = Yardfoot006
+Hex = 70 20
+
+[Quarry/Item]
+$Id = 1342
+$Proto = Yardfoot005
+Hex = 70 22
+
+[Quarry/Item]
+$Id = 1343
+$Proto = Yardfoot006
+Hex = 70 24
+
+[Quarry/Item]
+$Id = 1344
+$Proto = Yardfoot005
+Hex = 70 26
+
+[Quarry/Item]
+$Id = 1345
+$Proto = Yardfoot003
+Hex = 70 28
+
+[Quarry/Item]
+$Id = 1346
+$Proto = Yardfoot006
+Hex = 70 30
+
+[Quarry/Item]
+$Id = 1347
+$Proto = Yardfoot004
+Hex = 70 32
+
+[Quarry/Item]
+$Id = 1348
+$Proto = Yardfoot004
+Hex = 70 34
+
+[Quarry/Item]
+$Id = 1349
+$Proto = Yardfoot005
+Hex = 70 36
+
+[Quarry/Item]
+$Id = 1350
+$Proto = Yardfoot003
+Hex = 70 38
+
+[Quarry/Item]
+$Id = 1351
+$Proto = Yardfoot006
+Hex = 70 40
+
+[Quarry/Item]
+$Id = 1352
+$Proto = Yardfoot003
+Hex = 70 42
+
+[Quarry/Item]
+$Id = 1353
+$Proto = Yardfoot007
+Hex = 70 44
+
+[Quarry/Item]
+$Id = 1354
+$Proto = Yardfoot005
+Hex = 70 46
+
+[Quarry/Item]
+$Id = 1355
+$Proto = Yardfoot003
+Hex = 70 48
+
+[Quarry/Item]
+$Id = 1356
+$Proto = Yardfoot005
+Hex = 70 50
+
+[Quarry/Item]
+$Id = 1357
+$Proto = Yardfoot004
+Hex = 70 52
+
+[Quarry/Item]
+$Id = 1358
+$Proto = Yardfoot007
+Hex = 70 54
+
+[Quarry/Item]
+$Id = 1359
+$Proto = Yardfoot000
+Hex = 70 56
+
+[Quarry/Item]
+$Id = 1360
+$Proto = Yardfoot003
+Hex = 70 58
+
+[Quarry/Item]
+$Id = 1361
+$Proto = Yardfoot000
+Hex = 70 60
+
+[Quarry/Item]
+$Id = 1362
+$Proto = Yardfoot000
+Hex = 70 62
+
+[Quarry/Item]
+$Id = 1363
+$Proto = Yardfoot004
+Hex = 70 64
+
+[Quarry/Item]
+$Id = 1364
+$Proto = Yardfoot000
+Hex = 70 66
+
+[Quarry/Item]
+$Id = 1365
+$Proto = Yardfoot007
+Hex = 70 68
+
+[Quarry/Item]
+$Id = 1366
+$Proto = Yardfoot004
+Hex = 70 70
+
+[Quarry/Item]
+$Id = 1367
+$Proto = Yardfoot000
+Hex = 70 72
+
+[Quarry/Item]
+$Id = 1368
+$Proto = Yardfoot003
+Hex = 70 74
+
+[Quarry/Item]
+$Id = 1369
+$Proto = Yardfoot007
+Hex = 72 0
+
+[Quarry/Item]
+$Id = 1370
+$Proto = Yardfoot006
+Hex = 72 2
+
+[Quarry/Item]
+$Id = 1371
+$Proto = Yardfoot003
+Hex = 72 4
+
+[Quarry/Item]
+$Id = 1372
+$Proto = Yardfoot005
+Hex = 72 6
+
+[Quarry/Item]
+$Id = 1373
+$Proto = Yardfoot004
+Hex = 72 8
+
+[Quarry/Item]
+$Id = 1374
+$Proto = Yardfoot003
+Hex = 72 10
+
+[Quarry/Item]
+$Id = 1375
+$Proto = Yardfoot005
+Hex = 72 12
+
+[Quarry/Item]
+$Id = 1376
+$Proto = Yardfoot003
+Hex = 72 14
+
+[Quarry/Item]
+$Id = 1377
+$Proto = Yardfoot005
+Hex = 72 16
+
+[Quarry/Item]
+$Id = 1378
+$Proto = Yardfoot000
+Hex = 72 18
+
+[Quarry/Item]
+$Id = 1379
+$Proto = Yardfoot005
+Hex = 72 20
+
+[Quarry/Item]
+$Id = 1380
+$Proto = Yardfoot004
+Hex = 72 22
+
+[Quarry/Item]
+$Id = 1381
+$Proto = Yardfoot000
+Hex = 72 24
+
+[Quarry/Item]
+$Id = 1382
+$Proto = Yardfoot005
+Hex = 72 26
+
+[Quarry/Item]
+$Id = 1383
+$Proto = Yardfoot000
+Hex = 72 28
+
+[Quarry/Item]
+$Id = 1384
+$Proto = Yardfoot006
+Hex = 72 30
+
+[Quarry/Item]
+$Id = 1385
+$Proto = Yardfoot007
+Hex = 72 32
+
+[Quarry/Item]
+$Id = 1386
+$Proto = Yardfoot003
+Hex = 72 34
+
+[Quarry/Item]
+$Id = 1387
+$Proto = Yardfoot006
+Hex = 72 36
+
+[Quarry/Item]
+$Id = 1388
+$Proto = Yardfoot005
+Hex = 72 38
+
+[Quarry/Item]
+$Id = 1389
+$Proto = Yardfoot007
+Hex = 72 40
+
+[Quarry/Item]
+$Id = 1390
+$Proto = Yardfoot005
+Hex = 72 42
+
+[Quarry/Item]
+$Id = 1391
+$Proto = Yardfoot004
+Hex = 72 44
+
+[Quarry/Item]
+$Id = 1392
+$Proto = Yardfoot000
+Hex = 72 46
+
+[Quarry/Item]
+$Id = 1393
+$Proto = Yardfoot007
+Hex = 72 48
+
+[Quarry/Item]
+$Id = 1394
+$Proto = Yardfoot000
+Hex = 72 50
+
+[Quarry/Item]
+$Id = 1395
+$Proto = Yardfoot006
+Hex = 72 52
+
+[Quarry/Item]
+$Id = 1396
+$Proto = Yardfoot005
+Hex = 72 54
+
+[Quarry/Item]
+$Id = 1397
+$Proto = Yardfoot004
+Hex = 72 56
+
+[Quarry/Item]
+$Id = 1398
+$Proto = Yardfoot005
+Hex = 72 58
+
+[Quarry/Item]
+$Id = 1399
+$Proto = Yardfoot006
+Hex = 72 60
+
+[Quarry/Item]
+$Id = 1400
+$Proto = Yardfoot003
+Hex = 72 62
+
+[Quarry/Item]
+$Id = 1401
+$Proto = Yardfoot003
+Hex = 72 64
+
+[Quarry/Item]
+$Id = 1402
+$Proto = Yardfoot005
+Hex = 72 66
+
+[Quarry/Item]
+$Id = 1403
+$Proto = Yardfoot007
+Hex = 72 68
+
+[Quarry/Item]
+$Id = 1404
+$Proto = Yardfoot005
+Hex = 72 70
+
+[Quarry/Item]
+$Id = 1405
+$Proto = Yardfoot000
+Hex = 72 72
+
+[Quarry/Item]
+$Id = 1406
+$Proto = Yardfoot000
+Hex = 72 74
+
+[Quarry/Item]
+$Id = 1407
+$Proto = Yardfoot000
+Hex = 74 0
+
+[Quarry/Item]
+$Id = 1408
+$Proto = Yardfoot004
+Hex = 74 2
+
+[Quarry/Item]
+$Id = 1409
+$Proto = Yardfoot005
+Hex = 74 4
+
+[Quarry/Item]
+$Id = 1410
+$Proto = Yardfoot003
+Hex = 74 6
+
+[Quarry/Item]
+$Id = 1411
+$Proto = Yardfoot006
+Hex = 74 8
+
+[Quarry/Item]
+$Id = 1412
+$Proto = Yardfoot007
+Hex = 74 10
+
+[Quarry/Item]
+$Id = 1413
+$Proto = Yardfoot000
+Hex = 74 12
+
+[Quarry/Item]
+$Id = 1414
+$Proto = Yardfoot007
+Hex = 74 14
+
+[Quarry/Item]
+$Id = 1415
+$Proto = Yardfoot000
+Hex = 74 16
+
+[Quarry/Item]
+$Id = 1416
+$Proto = Yardfoot003
+Hex = 74 18
+
+[Quarry/Item]
+$Id = 1417
+$Proto = Yardfoot005
+Hex = 74 20
+
+[Quarry/Item]
+$Id = 1418
+$Proto = Yardfoot006
+Hex = 74 22
+
+[Quarry/Item]
+$Id = 1419
+$Proto = Yardfoot005
+Hex = 74 24
+
+[Quarry/Item]
+$Id = 1420
+$Proto = Yardfoot006
+Hex = 74 26
+
+[Quarry/Item]
+$Id = 1421
+$Proto = Yardfoot006
+Hex = 74 28
+
+[Quarry/Item]
+$Id = 1422
+$Proto = Yardfoot006
+Hex = 74 30
+
+[Quarry/Item]
+$Id = 1423
+$Proto = Yardfoot005
+Hex = 74 32
+
+[Quarry/Item]
+$Id = 1424
+$Proto = Yardfoot007
+Hex = 74 34
+
+[Quarry/Item]
+$Id = 1425
+$Proto = Yardfoot003
+Hex = 74 36
+
+[Quarry/Item]
+$Id = 1426
+$Proto = Yardfoot004
+Hex = 74 38
+
+[Quarry/Item]
+$Id = 1427
+$Proto = Yardfoot007
+Hex = 74 40
+
+[Quarry/Item]
+$Id = 1428
+$Proto = Yardfoot003
+Hex = 74 42
+
+[Quarry/Item]
+$Id = 1429
+$Proto = Yardfoot000
+Hex = 74 44
+
+[Quarry/Item]
+$Id = 1430
+$Proto = Yardfoot004
+Hex = 74 46
+
+[Quarry/Item]
+$Id = 1431
+$Proto = Yardfoot004
+Hex = 74 48
+
+[Quarry/Item]
+$Id = 1432
+$Proto = Yardfoot005
+Hex = 74 50
+
+[Quarry/Item]
+$Id = 1433
+$Proto = Yardfoot007
+Hex = 74 52
+
+[Quarry/Item]
+$Id = 1434
+$Proto = Yardfoot000
+Hex = 74 54
+
+[Quarry/Item]
+$Id = 1435
+$Proto = Yardfoot006
+Hex = 74 56
+
+[Quarry/Item]
+$Id = 1436
+$Proto = Yardfoot000
+Hex = 74 58
+
+[Quarry/Item]
+$Id = 1437
+$Proto = Yardfoot005
+Hex = 74 60
+
+[Quarry/Item]
+$Id = 1438
+$Proto = Yardfoot003
+Hex = 74 62
+
+[Quarry/Item]
+$Id = 1439
+$Proto = Yardfoot005
+Hex = 74 64
+
+[Quarry/Item]
+$Id = 1440
+$Proto = Yardfoot007
+Hex = 74 66
+
+[Quarry/Item]
+$Id = 1441
+$Proto = Yardfoot000
+Hex = 74 68
+
+[Quarry/Item]
+$Id = 1442
+$Proto = Yardfoot006
+Hex = 74 70
+
+[Quarry/Item]
+$Id = 1443
+$Proto = Yardfoot005
+Hex = 74 72
+
+[Quarry/Item]
+$Id = 1444
+$Proto = Yardfoot000
+Hex = 74 74
+
+[Quarry/Item]
+$Id = 1445
+$Proto = Yardrock01
+Hex = 15 49
+
+[Quarry/Item]
+$Id = 1446
+$Proto = Yardweed06
+Hex = 16 47
+
+[Quarry/Item]
+$Id = 1447
+$Proto = Yardtree2
+Hex = 60 54
+
+[Quarry/Item]
+$Id = 1448
+$Proto = Yardrock01
+Hex = 20 13
+
+[Quarry/Item]
+$Id = 1449
+$Proto = Yardweed03
+Hex = 67 50
+
+[Quarry/Item]
+$Id = 1450
+$Proto = Yardrock01
+Hex = 49 60
+
+[Quarry/Item]
+$Id = 1451
+$Proto = Yardweed01
+Hex = 42 13
+
+[Quarry/Item]
+$Id = 1452
+$Proto = Yardweed01
+Hex = 23 59
+
+[Quarry/Item]
+$Id = 1453
+$Proto = Yardweed06
+Hex = 35 50
+
+[Quarry/Item]
+$Id = 1454
+$Proto = Yardweed01
+Hex = 50 49
+
+[Quarry/Item]
+$Id = 1455
+$Proto = Yardrock01
+Hex = 26 54
+
+[Quarry/Item]
+$Id = 1456
+$Proto = Yardtree2
+Hex = 8 41
+
+[Quarry/Item]
+$Id = 1457
+$Proto = Yardtree2
+Hex = 33 50
+
+[Quarry/Item]
+$Id = 1458
+$Proto = Yardrock01
+Hex = 28 59
+
+[Quarry/Item]
+$Id = 1459
+$Proto = Yardtree2
+Hex = 56 20
+
+[Quarry/Item]
+$Id = 1460
+$Proto = Yardweed03
+Hex = 41 65
+
+[Quarry/Item]
+$Id = 1461
+$Proto = Yardrock01
+Hex = 35 64
+
+[Quarry/Item]
+$Id = 1462
+$Proto = Yardtree2
+Hex = 43 25
+
+[Quarry/Item]
+$Id = 1463
+$Proto = Yardweed03
+Hex = 49 35
+
+[Quarry/Item]
+$Id = 1464
+$Proto = Yardweed03
+Hex = 53 43
+
+[Quarry/Item]
+$Id = 1465
+$Proto = Yardweed01
+Hex = 48 14
+
+[Quarry/Item]
+$Id = 1466
+$Proto = Yardtree2
+Hex = 60 31
+
+[Quarry/Item]
+$Id = 1467
+$Proto = Yardweed03
+Hex = 51 15
+
+[Quarry/Item]
+$Id = 1468
+$Proto = Yardtree2
+Hex = 52 24
+
+[Quarry/Item]
+$Id = 1469
+$Proto = Yardweed03
+Hex = 65 60
+
+[Quarry/Item]
+$Id = 1470
+$Proto = Yardrock01
+Hex = 36 66
+
+[Quarry/Item]
+$Id = 1471
+$Proto = Yardweed03
+Hex = 19 17
+
+[Quarry/Item]
+$Id = 1472
+$Proto = Yardweed01
+Hex = 56 15
+
+[Quarry/Item]
+$Id = 1473
+$Proto = Yardweed03
+Hex = 59 39
+
+[Quarry/Item]
+$Id = 1474
+$Proto = Yardweed03
+Hex = 50 25
+
+[Quarry/Item]
+$Id = 1475
+$Proto = Yardweed03
+Hex = 29 25
+
+[Quarry/Item]
+$Id = 1476
+$Proto = Yardweed06
+Hex = 26 13
+
+[Quarry/Item]
+$Id = 1477
+$Proto = Yardrock01
+Hex = 15 31
+
+[Quarry/Item]
+$Id = 1478
+$Proto = Yardweed01
+Hex = 50 9
+
+[Quarry/Item]
+$Id = 1479
+$Proto = Yardweed06
+Hex = 8 56
+
+[Quarry/Item]
+$Id = 1480
+$Proto = Yardweed06
+Hex = 23 45
+
+[Quarry/Item]
+$Id = 1481
+$Proto = Yardrock01
+Hex = 35 57
+
+[Quarry/Item]
+$Id = 1482
+$Proto = Yardrock01
+Hex = 26 64
+
+[Quarry/Item]
+$Id = 1483
+$Proto = Yardrock01
+Hex = 23 9
+
+[Quarry/Item]
+$Id = 1484
+$Proto = Yardtree2
+Hex = 18 18
+
+[Quarry/Item]
+$Id = 1485
+$Proto = Yardtree2
+Hex = 8 30
+
+[Quarry/Item]
+$Id = 1486
+$Proto = Yardrock01
+Hex = 60 51
+
+[Quarry/Item]
+$Id = 1487
+$Proto = Yardweed06
+Hex = 63 58
+
+[Quarry/Item]
+$Id = 1488
+$Proto = Yardtree2
+Hex = 35 53
+
+[Quarry/Item]
+$Id = 1489
+$Proto = Yardweed06
+Hex = 49 10
+
+[Quarry/Item]
+$Id = 1490
+$Proto = Yardweed01
+Hex = 16 50
+
+[Quarry/Item]
+$Id = 1491
+$Proto = Yardweed06
+Hex = 24 39
+
+[Quarry/Item]
+$Id = 1492
+$Proto = Yardtree2
+Hex = 48 15
+
+[Quarry/Item]
+$Id = 1493
+$Proto = Yardweed03
+Hex = 30 16
+
+[Quarry/Item]
+$Id = 1494
+$Proto = Yardrock01
+Hex = 14 16
+
+[Quarry/Item]
+$Id = 1495
+$Proto = Yardweed01
+Hex = 32 65
+
+[Quarry/Item]
+$Id = 1496
+$Proto = Yardtree2
+Hex = 15 9
+
+[Quarry/Item]
+$Id = 1497
+$Proto = Yardweed06
+Hex = 39 22
+
+[Quarry/Item]
+$Id = 1498
+$Proto = Yardtree2
+Hex = 33 35
+
+[Quarry/Item]
+$Id = 1499
+$Proto = Yardrock01
+Hex = 25 25
+
+[Quarry/Item]
+$Id = 1500
+$Proto = Yardrock01
+Hex = 28 20
+
+[Quarry/Item]
+$Id = 1501
+$Proto = Yardrock01
+Hex = 35 18
+
+[Quarry/Item]
+$Id = 1502
+$Proto = Yardtree2
+Hex = 64 37
+
+[Quarry/Item]
+$Id = 1503
+$Proto = Yardweed06
+Hex = 19 48
+
+[Quarry/Item]
+$Id = 1504
+$Proto = Yardtree2
+Hex = 38 62
+
+[Quarry/Item]
+$Id = 1505
+$Proto = Yardrock01
+Hex = 29 64
+
+[Quarry/Item]
+$Id = 1506
+$Proto = Yardweed03
+Hex = 45 53
+
+[Quarry/Item]
+$Id = 1507
+$Proto = Yardrock01
+Hex = 34 27
+
+[Quarry/Item]
+$Id = 1508
+$Proto = Yardweed06
+Hex = 33 55
+
+[Quarry/Item]
+$Id = 1509
+$Proto = Yardweed01
+Hex = 59 24
+
+[Quarry/Item]
+$Id = 1510
+$Proto = Yardtree2
+Hex = 27 55
+
+[Quarry/Item]
+$Id = 1511
+$Proto = Yardrock01
+Hex = 55 25
+
+[Quarry/Item]
+$Id = 1512
+$Proto = Yardweed03
+Hex = 65 24
+
+[Quarry/Item]
+$Id = 1513
+$Proto = Yardtree2
+Hex = 43 54
+
+[Quarry/Item]
+$Id = 1514
+$Proto = Yardweed06
+Hex = 39 13
+
+[Quarry/Item]
+$Id = 1515
+$Proto = Yardrock01
+Hex = 30 48
+
+[Quarry/Item]
+$Id = 1516
+$Proto = Yardrock01
+Hex = 53 19
+
+[Quarry/Item]
+$Id = 1517
+$Proto = Yardweed01
+Hex = 11 48
+
+[Quarry/Item]
+$Id = 1518
+$Proto = Yardrock01
+Hex = 40 10
+
+[Quarry/Item]
+$Id = 1519
+$Proto = Yardrock01
+Hex = 27 67
+
+[Quarry/Item]
+$Id = 1520
+$Proto = Yardrock01
+Hex = 29 14
+
+[Quarry/Item]
+$Id = 1521
+$Proto = Yardtree2
+Hex = 62 20
+
+[Quarry/Item]
+$Id = 1522
+$Proto = Yardtree2
+Hex = 53 53
+
+[Quarry/Item]
+$Id = 1523
+$Proto = Yardrock01
+Hex = 54 61
+
+[Quarry/Item]
+$Id = 1524
+$Proto = Yardtree2
+Hex = 63 15
+
+[Quarry/Item]
+$Id = 1525
+$Proto = Yardrock01
+Hex = 34 24
+
+[Quarry/Item]
+$Id = 1526
+$Proto = Yardtree2
+Hex = 51 15
+
+[Quarry/Item]
+$Id = 1527
+$Proto = Yardrock01
+Hex = 34 63
+
+[Quarry/Item]
+$Id = 1528
+$Proto = Yardrock01
+Hex = 54 26
+
+[Quarry/Item]
+$Id = 1529
+$Proto = Yardrock01
+Hex = 51 9
+
+[Quarry/Item]
+$Id = 1530
+$Proto = Yardrock01
+Hex = 64 31
+
+[Quarry/Item]
+$Id = 1531
+$Proto = Yardweed06
+Hex = 35 9
+
+[Quarry/Item]
+$Id = 1532
+$Proto = Yardweed03
+Hex = 29 55
+
+[Quarry/Item]
+$Id = 1533
+$Proto = Yardrock01
+Hex = 62 23
+
+[Quarry/Item]
+$Id = 1534
+$Proto = Yardweed06
+Hex = 39 58
+
+[Quarry/Item]
+$Id = 1535
+$Proto = Yardweed06
+Hex = 34 51
+
+[Quarry/Item]
+$Id = 1536
+$Proto = Yardrock01
+Hex = 63 26
+
+[Quarry/Item]
+$Id = 1537
+$Proto = Yardrock01
+Hex = 62 63
+
+[Quarry/Item]
+$Id = 1538
+$Proto = Yardweed03
+Hex = 35 65
+
+[Quarry/Item]
+$Id = 1539
+$Proto = Yardweed01
+Hex = 45 53
+
+[Quarry/Item]
+$Id = 1540
+$Proto = Yardweed03
+Hex = 64 18
+
+[Quarry/Item]
+$Id = 1541
+$Proto = Yardtree2
+Hex = 47 65
+
+[Quarry/Item]
+$Id = 1542
+$Proto = Yardrock01
+Hex = 26 32
+
+[Quarry/Item]
+$Id = 1543
+$Proto = Yardweed01
+Hex = 24 30
+
+[Quarry/Item]
+$Id = 1544
+$Proto = Yardtree2
+Hex = 63 55
+
+[Quarry/Item]
+$Id = 1545
+$Proto = Yardweed01
+Hex = 8 43
+
+[Quarry/Item]
+$Id = 1546
+$Proto = Yardrock01
+Hex = 37 66
+
+[Quarry/Item]
+$Id = 1547
+$Proto = Yardweed03
+Hex = 18 47
+
+[Quarry/Item]
+$Id = 1548
+$Proto = Yardweed03
+Hex = 50 47
+
+[Quarry/Item]
+$Id = 1549
+$Proto = Yardrock01
+Hex = 64 54
+
+[Quarry/Item]
+$Id = 1550
+$Proto = Yardweed01
+Hex = 24 14
+
+[Quarry/Item]
+$Id = 1551
+$Proto = Yardweed06
+Hex = 23 52
+
+[Quarry/Item]
+$Id = 1552
+$Proto = Yardtree2
+Hex = 30 9
+
+[Quarry/Item]
+$Id = 1553
+$Proto = Yardtree2
+Hex = 25 10
+
+[Quarry/Item]
+$Id = 1554
+$Proto = Yardweed03
+Hex = 20 51
+
+[Quarry/Item]
+$Id = 1555
+$Proto = Yardrock01
+Hex = 32 31
+
+[Quarry/Item]
+$Id = 1556
+$Proto = Yardweed03
+Hex = 52 20
+
+[Quarry/Item]
+$Id = 1557
+$Proto = Yardrock01
+Hex = 26 31
+
+[Quarry/Item]
+$Id = 1558
+$Proto = Yardweed06
+Hex = 54 45
+
+[Quarry/Item]
+$Id = 1559
+$Proto = Yardweed06
+Hex = 49 49
+
+[Quarry/Item]
+$Id = 1560
+$Proto = Yardrock01
+Hex = 47 52
+
+[Quarry/Item]
+$Id = 1561
+$Proto = Yardweed06
+Hex = 8 11
+
+[Quarry/Item]
+$Id = 1562
+$Proto = Yardweed06
+Hex = 38 56
+
+[Quarry/Item]
+$Id = 1563
+$Proto = Yardtree2
+Hex = 56 58
+
+[Quarry/Item]
+$Id = 1564
+$Proto = Yardrock01
+Hex = 15 10
+
+[Quarry/Item]
+$Id = 1565
+$Proto = Yardrock01
+Hex = 14 38
+
+[Quarry/Item]
+$Id = 1566
+$Proto = Yardtree2
+Hex = 22 11
+
+[Quarry/Item]
+$Id = 1567
+$Proto = Yardweed06
+Hex = 52 31
+
+[Quarry/Item]
+$Id = 1568
+$Proto = Yardweed03
+Hex = 52 51
+
+[Quarry/Item]
+$Id = 1569
+$Proto = Yardrock01
+Hex = 12 63
+
+[Quarry/Item]
+$Id = 1570
+$Proto = Yardweed06
+Hex = 53 8
+
+[Quarry/Item]
+$Id = 1571
+$Proto = Yardweed03
+Hex = 18 28
+
+[Quarry/Item]
+$Id = 1572
+$Proto = Yardtree2
+Hex = 22 47
+
+[Quarry/Item]
+$Id = 1573
+$Proto = Yardtree2
+Hex = 60 10
+
+[Quarry/Item]
+$Id = 1574
+$Proto = Yardtree2
+Hex = 59 10
+
+[Quarry/Item]
+$Id = 1575
+$Proto = Yardrock01
+Hex = 13 19
+
+[Quarry/Item]
+$Id = 1576
+$Proto = Yardweed01
+Hex = 8 11
+
+[Quarry/Item]
+$Id = 1577
+$Proto = Yardweed06
+Hex = 46 9
+
+[Quarry/Item]
+$Id = 1578
+$Proto = Yardweed03
+Hex = 19 29
+
+[Quarry/Item]
+$Id = 1579
+$Proto = Yardrock01
+Hex = 29 35
+
+[Quarry/Item]
+$Id = 1580
+$Proto = Yardrock01
+Hex = 56 64
+
+[Quarry/Item]
+$Id = 1581
+$Proto = Yardweed06
+Hex = 67 12
+
+[Quarry/Item]
+$Id = 1582
+$Proto = Yardweed03
+Hex = 25 48
+
+[Quarry/Item]
+$Id = 1583
+$Proto = Yardweed01
+Hex = 61 9
+
+[Quarry/Item]
+$Id = 1584
+$Proto = Yardweed03
+Hex = 54 43
+
+[Quarry/Item]
+$Id = 1585
+$Proto = Yardweed06
+Hex = 61 29
+
+[Quarry/Item]
+$Id = 1586
+$Proto = Yardweed06
+Hex = 64 65
+
+[Quarry/Item]
+$Id = 1587
+$Proto = Yardrock01
+Hex = 37 13
+
+[Quarry/Item]
+$Id = 1588
+$Proto = Yardrock01
+Hex = 47 27
+
+[Quarry/Item]
+$Id = 1589
+$Proto = Yardtree2
+Hex = 18 55
+
+[Quarry/Item]
+$Id = 1590
+$Proto = Yardtree2
+Hex = 28 50
+
+[Quarry/Item]
+$Id = 1591
+$Proto = Yardtree2
+Hex = 44 55
+
+[Quarry/Item]
+$Id = 1592
+$Proto = Yardtree2
+Hex = 13 36
+
+[Quarry/Item]
+$Id = 1593
+$Proto = Yardweed06
+Hex = 59 54
+
+[Quarry/Item]
+$Id = 1594
+$Proto = Yardtree2
+Hex = 24 25
+
+[Quarry/Item]
+$Id = 1595
+$Proto = Yardweed06
+Hex = 17 49
+
+[Quarry/Item]
+$Id = 1596
+$Proto = Yardrock01
+Hex = 35 54
+
+[Quarry/Item]
+$Id = 1597
+$Proto = Yardweed01
+Hex = 43 28
+
+[Quarry/Item]
+$Id = 1598
+$Proto = Yardrock01
+Hex = 12 67
+
+[Quarry/Item]
+$Id = 1599
+$Proto = Yardtree2
+Hex = 9 39
+
+[Quarry/Item]
+$Id = 1600
+$Proto = Yardrock01
+Hex = 25 26
+
+[Quarry/Item]
+$Id = 1601
+$Proto = Yardrock01
+Hex = 57 38
+
+[Quarry/Item]
+$Id = 1602
+$Proto = Yardtree2
+Hex = 13 8
+
+[Quarry/Item]
+$Id = 1603
+$Proto = Yardweed03
+Hex = 34 52
+
+[Quarry/Item]
+$Id = 1604
+$Proto = Yardrock01
+Hex = 29 14
+
+[Quarry/Item]
+$Id = 1605
+$Proto = Yardweed03
+Hex = 12 34
+
+[Quarry/Item]
+$Id = 1606
+$Proto = Yardrock01
+Hex = 21 13
+
+[Quarry/Item]
+$Id = 1607
+$Proto = Yardrock01
+Hex = 10 16
+
+[Quarry/Item]
+$Id = 1608
+$Proto = Yardrock01
+Hex = 35 65
+
+[Quarry/Item]
+$Id = 1609
+$Proto = Yardrock01
+Hex = 10 36
+
+[Quarry/Item]
+$Id = 1610
+$Proto = Yardtree2
+Hex = 26 47
+
+[Quarry/Item]
+$Id = 1611
+$Proto = Yardweed06
+Hex = 31 37
+
+[Quarry/Item]
+$Id = 1612
+$Proto = Yardweed01
+Hex = 25 45
+
+[Quarry/Item]
+$Id = 1613
+$Proto = Yardrock01
+Hex = 28 61
+
+[Quarry/Item]
+$Id = 1614
+$Proto = Yardrock01
+Hex = 25 62
+
+[Quarry/Item]
+$Id = 1615
+$Proto = Yardweed01
+Hex = 57 26
+
+[Quarry/Item]
+$Id = 1616
+$Proto = Yardtree2
+Hex = 8 33
+
+[Quarry/Item]
+$Id = 1617
+$Proto = Yardtree2
+Hex = 28 49
+
+[Quarry/Item]
+$Id = 1618
+$Proto = Yardweed03
+Hex = 53 50
+
+[Quarry/Item]
+$Id = 1619
+$Proto = Yardrock01
+Hex = 32 20
+
+[Quarry/Item]
+$Id = 1620
+$Proto = Yardtree2
+Hex = 17 43
+
+[Quarry/Item]
+$Id = 1621
+$Proto = Yardweed03
+Hex = 19 34
+
+[Quarry/Item]
+$Id = 1622
+$Proto = Yardweed06
+Hex = 48 60
+
+[Quarry/Item]
+$Id = 1623
+$Proto = Yardweed01
+Hex = 34 25
+
+[Quarry/Item]
+$Id = 1624
+$Proto = Yardrock01
+Hex = 37 64
+
+[Quarry/Item]
+$Id = 1625
+$Proto = Yardweed01
+Hex = 65 64
+
+[Quarry/Item]
+$Id = 1626
+$Proto = Yardweed01
+Hex = 36 32
+
+[Quarry/Item]
+$Id = 1627
+$Proto = Yardrock01
+Hex = 52 30
+
+[Quarry/Item]
+$Id = 1628
+$Proto = Yardweed03
+Hex = 52 27
+
+[Quarry/Item]
+$Id = 1629
+$Proto = Yardweed01
+Hex = 26 10
+
+[Quarry/Item]
+$Id = 1630
+$Proto = Yardtree2
+Hex = 39 23
+
+[Quarry/Item]
+$Id = 1631
+$Proto = Yardtree2
+Hex = 34 18
+
+[Quarry/Item]
+$Id = 1632
+$Proto = Yardrock01
+Hex = 19 57
+
+[Quarry/Item]
+$Id = 1633
+$Proto = Yardtree2
+Hex = 12 20
+
+[Quarry/Item]
+$Id = 1634
+$Proto = Yardrock01
+Hex = 17 26
+
+[Quarry/Item]
+$Id = 1635
+$Proto = Yardweed01
+Hex = 26 64
+
+[Quarry/Item]
+$Id = 1636
+$Proto = Yardweed03
+Hex = 46 57
+
+[Quarry/Item]
+$Id = 1637
+$Proto = Yardrock01
+Hex = 11 43
+
+[Quarry/Item]
+$Id = 1638
+$Proto = Yardtree2
+Hex = 61 30
+
+[Quarry/Item]
+$Id = 1639
+$Proto = Yardrock01
+Hex = 54 62
+
+[Quarry/Item]
+$Id = 1640
+$Proto = Yardweed01
+Hex = 67 57
+
+[Quarry/Item]
+$Id = 1641
+$Proto = Yardweed06
+Hex = 62 27
+
+[Quarry/Item]
+$Id = 1642
+$Proto = Yardweed01
+Hex = 55 65
+
+[Quarry/Item]
+$Id = 1643
+$Proto = Yardtree2
+Hex = 58 33
+
+[Quarry/Item]
+$Id = 1644
+$Proto = Yardrock01
+Hex = 51 32
+
+[Quarry/Item]
+$Id = 1645
+$Proto = Yardweed06
+Hex = 25 64
+
+[Quarry/Item]
+$Id = 1646
+$Proto = Yardrock01
+Hex = 64 57
+
+[Quarry/Item]
+$Id = 1647
+$Proto = Yardrock01
+Hex = 55 50
+
+[Quarry/Item]
+$Id = 1648
+$Proto = Yardrock01
+Hex = 10 49
+
+[Quarry/Item]
+$Id = 1649
+$Proto = Yardrock01
+Hex = 10 66
+
+[Quarry/Item]
+$Id = 1650
+$Proto = Yardweed03
+Hex = 11 49
+
+[Quarry/Item]
+$Id = 1651
+$Proto = Yardrock01
+Hex = 51 24
+
+[Quarry/Item]
+$Id = 1652
+$Proto = Yardweed03
+Hex = 11 52
+
+[Quarry/Item]
+$Id = 1653
+$Proto = Yardrock01
+Hex = 51 21
+
+[Quarry/Item]
+$Id = 1654
+$Proto = Yardrock01
+Hex = 30 60
+
+[Quarry/Item]
+$Id = 1655
+$Proto = Yardrock01
+Hex = 20 33
+
+[Quarry/Item]
+$Id = 1656
+$Proto = Yardweed06
+Hex = 30 11
+
+[Quarry/Item]
+$Id = 1657
+$Proto = Yardrock01
+Hex = 43 11
+
+[Quarry/Item]
+$Id = 1658
+$Proto = Yardtree2
+Hex = 15 15
+
+[Quarry/Item]
+$Id = 1659
+$Proto = Yardrock01
+Hex = 39 28
+
+[Quarry/Item]
+$Id = 1660
+$Proto = Yardweed06
+Hex = 18 17
+
+[Quarry/Item]
+$Id = 1661
+$Proto = Yardweed03
+Hex = 37 9
+
+[Quarry/Item]
+$Id = 1662
+$Proto = Yardweed01
+Hex = 18 10
+
+[Quarry/Item]
+$Id = 1663
+$Proto = Yardweed01
+Hex = 49 62
+
+[Quarry/Item]
+$Id = 1664
+$Proto = Yardweed01
+Hex = 15 57
+
+[Quarry/Item]
+$Id = 1665
+$Proto = Yardweed03
+Hex = 57 25
+
+[Quarry/Item]
+$Id = 1666
+$Proto = Yardweed06
+Hex = 20 52
+
+[Quarry/Item]
+$Id = 1667
+$Proto = Yardtree2
+Hex = 49 60
+
+[Quarry/Item]
+$Id = 1668
+$Proto = Yardtree2
+Hex = 15 52
+
+[Quarry/Item]
+$Id = 1669
+$Proto = Yardtruck3
+Hex = 31 30
+
+[Quarry/Item]
+$Id = 1670
+$Proto = Yardboxes1
+Hex = 37 32
+
+[Quarry/Item]
+$Id = 1671
+$Proto = Yardbarrel
+Hex = 38 32
+
+[Quarry/Item]
+$Id = 1672
+$Proto = Yardtree1
+Hex = 49 40
+
+[Quarry/Item]
+$Id = 1673
+$Proto = Yardrock01
+Hex = 50 40
+
+[Quarry/Item]
+$Id = 1674
+$Proto = Yardrock01
+Hex = 48 39
+
+[Quarry/Item]
+$Id = 1675
+$Proto = Yardrock01
+Hex = 33 45
+
+[Quarry/Item]
+$Id = 1676
+$Proto = Yardrock01
+Hex = 34 46
+
+[Quarry/Item]
+$Id = 1677
+$Proto = Yardrock01
+Hex = 35 47
+
+[Quarry/Item]
+$Id = 1678
+$Proto = Yardtree2
+Hex = 34 47
+
+[Quarry/Item]
+$Id = 1679
+$Proto = Yardjunk1
+Hex = 40 48
+
+[Quarry/Item]
+$Id = 1680
+$Proto = Yardbarrel2
+Hex = 41 49
+
+[Quarry/Item]
+$Id = 1681
+$Proto = Yardsign03
+Hex = 42 49
+
+[Quarry/Item]
+$Id = 1682
+$Proto = Yardrock01
+Hex = 42 34
+
+[Quarry/Item]
+$Id = 1683
+$Proto = Yardtree2
+Hex = 43 34
+
+[Quarry/Item]
+$Id = 1684
+$Proto = Yardrock01
+Hex = 44 35
+
+[Quarry/Item]
+$Id = 1685
+$Proto = Yardweed04
+Hex = 37 38
+
+[Quarry/Item]
+$Id = 1686
+$Proto = Yardweed06
+Hex = 45 43
+
+[Quarry/Item]
+$Id = 1687
+$Proto = Yardweed02
+Hex = 38 47
+
+[Quarry/Item]
+$Id = 1688
+$Proto = Yardweed07
+Hex = 46 44

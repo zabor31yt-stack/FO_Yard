@@ -1,0 +1,2 @@
+# MemorySanitizer ignorelist.
+# Keep empty by default; add only narrow entries for code that cannot be instrumented

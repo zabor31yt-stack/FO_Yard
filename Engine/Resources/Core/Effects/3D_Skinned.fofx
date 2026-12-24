@@ -1,0 +1,173 @@
+# 3D_Skinned — skinned 3D model shader with a drop shadow.
+# Where: engine default for the SkinnedModel slot (3D skinned models); two passes (drop-shadow + textured shading).
+# How: both passes skin the mesh by blending up to four bone matrices per vertex. Pass1 (shadow) projects the skinned position onto the ground plane using the fixed camera/shadow angle constants and writes a flat black, texture-alpha-masked silhouette. Pass2 shades with a simple Lambert term (clamped to a minimum light power) against a constant light direction and samples MainTex; both passes discard near-zero alpha. Depth test LessEqual.
+# Profile: minimal — targets the lowest D3D feature level (no gl_FragCoord/derivative/dynamic-indexing features) so it runs on the weakest hardware; embedding projects override with richer copies where needed.
+
+[Effect]
+Passes = 2
+ShadowPass = 1
+DepthFunc = LessEqual
+CullVariants = True
+
+[ShaderCommon]
+const vec3 LightDir = vec3(0.0, 0.0, 1.0);
+const float LightPower = 0.6;
+const float CameraAngleCos = 0.9010770213221; // cos(25.7)
+const float CameraAngleSin = 0.4336590845875; // sin(25.7)
+const float ShadowAngleTan = 0.2548968037538; // tan(14.3)
+const float AlphaDepthCutoff = 1.0 / 255.0;
+const float InteriorShade = 0.35; // Brightness of the inner side that a cut leaves visible
+
+[VertexShader Pass2]
+layout(set = 0, binding = 0, std140) uniform ProjBuf { mat4 ProjMatrix; };
+layout(set = 0, binding = 6, std140) uniform ModelBuf { vec4 LightColor; vec4 GroundPosition; mat4 WorldMatrices[MAX_BONES]; };
+
+layout(location = 0) in vec3 InPosition;
+layout(location = 1) in vec3 InNormal;
+layout(location = 2) in vec2 InTexCoord;
+layout(location = 3) in vec2 InTexCoordBase;
+layout(location = 4) in vec3 InTangent;
+layout(location = 5) in vec3 InBinormal;
+layout(location = 6) in vec4 InBlendWeights;
+layout(location = 7) in vec4 InBlendIndices;
+layout(location = 8) in vec4 InColor;
+
+layout(location = 0) out vec4 Color;
+layout(location = 1) out vec2 TexCoord;
+layout(location = 2) out float AboveGround;
+
+void main(void)
+{
+    // Skinning
+    vec4 weights = InBlendWeights;
+    vec4 indices = InBlendIndices;
+    vec4 position = vec4(0.0);
+    vec3 normal = vec3(0.0);
+    for (int i = 0; i < 4; i++) {
+        float w = weights.x;
+        if (w > 0.0) {
+            mat4 m44 = WorldMatrices[int(indices.x)];
+            mat3 m33 = mat3(m44[0].xyz, m44[1].xyz, m44[2].xyz);
+            position += m44 * vec4(InPosition, 1.0) * w;
+            normal += m33 * InNormal * w;
+        }
+        weights = weights.yzwx;
+        indices = indices.yzwx;
+    }
+    
+    // Position
+    gl_Position = ProjMatrix * position;
+
+    // Height over the model ground plane; GroundPosition.w is zero when the model is not clipped, otherwise the tolerance
+    // below the plane that stays drawn
+    AboveGround = GroundPosition.w > 0.0 ? (position.y - GroundPosition.y) * CameraAngleCos + (position.z - GroundPosition.z) * CameraAngleSin + GroundPosition.w : 1.0;
+    
+    // Normal
+    normal = normalize(normal);
+    
+    // Shade
+    float light = max(LightPower, dot(normal, LightDir));
+    Color = vec4(light, light, light, 1.0);
+    
+    // Pass to fragment shader
+    TexCoord = InTexCoord;
+}
+
+[FragmentShader Pass2]
+layout(set = 1, binding = 0) uniform sampler2D MainTex;
+
+layout(location = 0) in vec4 Color;
+layout(location = 1) in vec2 TexCoord;
+layout(location = 2) in float AboveGround;
+
+layout(location = 0) out vec4 FragColor;
+
+void main(void)
+{
+    // Parts of a cut body that flew below the ground are not drawn
+    if (AboveGround < 0.0) {
+        discard;
+    }
+
+    FragColor = texture(MainTex, TexCoord) * Color;
+    if (FragColor.a <= AlphaDepthCutoff) {
+        discard;
+    }
+
+    // Back faces are drawn only for a mesh opened by a cut, and its inner side stays in shade
+    if (!gl_FrontFacing) {
+        FragColor.rgb *= InteriorShade;
+    }
+}
+
+[VertexShader Pass1]
+layout(set = 0, binding = 0, std140) uniform ProjBuf { mat4 ProjMatrix; };
+layout(set = 0, binding = 6, std140) uniform ModelBuf { vec4 LightColor; vec4 GroundPosition; mat4 WorldMatrices[MAX_BONES]; };
+
+layout(location = 0) in vec3 InPosition;
+layout(location = 1) in vec3 InNormal;
+layout(location = 2) in vec2 InTexCoord;
+layout(location = 3) in vec2 InTexCoordBase;
+layout(location = 4) in vec3 InTangent;
+layout(location = 5) in vec3 InBinormal;
+layout(location = 6) in vec4 InBlendWeights;
+layout(location = 7) in vec4 InBlendIndices;
+layout(location = 8) in vec4 InColor;
+
+layout(location = 0) out vec2 TexCoord;
+layout(location = 1) out float AboveGround;
+
+void main(void)
+{
+    // Skinning
+    vec4 weights = InBlendWeights;
+    vec4 indices = InBlendIndices;
+    vec4 position = vec4(0.0);
+    for (int i = 0; i < 4; i++) {
+        float w = weights.x;
+        if (w > 0.0) {
+            mat4 m44 = WorldMatrices[int(indices.x)];
+            position += m44 * vec4(InPosition, 1.0) * w;
+        }
+        weights = weights.yzwx;
+        indices = indices.yzwx;
+    }
+    
+    // Calculate shadow position
+    float d = (position.y - GroundPosition.y) * CameraAngleCos;
+    d -= (GroundPosition.z - position.z) * CameraAngleSin;
+
+    // The shadow of a part that a cut animation threw under the ground is not drawn either
+    AboveGround = GroundPosition.w > 0.0 ? d + GroundPosition.w : 1.0;
+    position.y -= d * CameraAngleCos;
+    d *= ShadowAngleTan;
+    position.y += d * CameraAngleSin;
+    position.z -= 10.0;
+    
+    // Position
+    gl_Position = ProjMatrix * position;
+    
+    // Pass to fragment shader
+    TexCoord = InTexCoord;
+}
+
+[FragmentShader Pass1]
+layout(set = 1, binding = 0) uniform sampler2D MainTex;
+
+layout(location = 0) in vec2 TexCoord;
+layout(location = 1) in float AboveGround;
+
+layout(location = 0) out vec4 FragColor;
+
+void main(void)
+{
+    if (AboveGround < 0.0) {
+        discard;
+    }
+
+    FragColor.rgb = vec3(0.0);
+    FragColor.a = texture(MainTex, TexCoord).a;
+    if (FragColor.a <= AlphaDepthCutoff) {
+        discard;
+    }
+}

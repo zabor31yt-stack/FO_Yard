@@ -1,0 +1,721 @@
+// FOnline Engine
+// SPDX-License-Identifier: MIT
+
+#include "Common.h"
+
+#include "catch_amalgamated.hpp"
+
+#include "ClientConnection.h"
+#include "NetSockets.h"
+#include "NetworkClient.h"
+#include "NetworkServer.h"
+#include "NetworkUdp.h"
+#include "Test_BakerHelpers.h"
+
+FO_BEGIN_NAMESPACE
+
+namespace
+{
+    static std::atomic_uint16_t TestClientPort {48000};
+
+    class ThrowingNetworkClientConnection final : public NetworkClientConnection
+    {
+    public:
+        explicit ThrowingNetworkClientConnection(ClientNetworkSettings& settings) :
+            NetworkClientConnection(SettingsPtr(settings))
+        {
+        }
+
+        [[nodiscard]] auto GetDisconnectCount() const noexcept -> size_t { return _disconnectCount; }
+
+        void SetConnectingState() noexcept
+        {
+            _isConnecting = true;
+            _isConnected = false;
+        }
+
+        void SetConnectedState() noexcept
+        {
+            _isConnecting = false;
+            _isConnected = true;
+        }
+
+        void ThrowOnCheck() noexcept { _throwOnCheck = true; }
+        void ThrowOnSend() noexcept { _throwOnSend = true; }
+        void ThrowOnReceive() noexcept { _throwOnReceive = true; }
+
+    protected:
+        auto CheckStatusImpl(bool for_write) -> bool override
+        {
+            ignore_unused(for_write);
+
+            if (_throwOnCheck) {
+                throw std::runtime_error("check failure");
+            }
+
+            return true;
+        }
+
+        auto SendDataImpl(const_span<uint8_t> buf) -> size_t override
+        {
+            if (_throwOnSend) {
+                throw std::runtime_error("send failure");
+            }
+
+            return buf.size();
+        }
+
+        auto ReceiveDataImpl(vector<uint8_t>& buf) -> size_t override
+        {
+            if (_throwOnReceive) {
+                throw std::runtime_error("receive failure");
+            }
+
+            if (buf.empty()) {
+                return 0;
+            }
+
+            buf[0] = uint8_t {42};
+            return 1;
+        }
+
+        void DisconnectImpl() noexcept override { _disconnectCount++; }
+
+    private:
+        static auto SettingsPtr(ClientNetworkSettings& settings) noexcept -> ptr<ClientNetworkSettings> { return &settings; }
+
+        bool _throwOnCheck {};
+        bool _throwOnSend {};
+        bool _throwOnReceive {};
+        size_t _disconnectCount {};
+    };
+
+    static auto MakeClientNetworkSettings() -> GlobalSettings
+    {
+        auto settings {GlobalSettings(false)};
+
+        settings.SetupDefaultSettings();
+        settings.ApplyAutoSettings({});
+
+        return settings;
+    }
+}
+
+TEST_CASE("NetworkClientInterthreadSendReceiveAndDisconnect")
+{
+    auto settings {MakeClientNetworkSettings()};
+    auto port {TestClientPort.fetch_add(1)};
+    BakerTests::OverrideSetting(settings.Network.ServerPort, port);
+
+    InterthreadDataCallback server_send_to_client {};
+    vector<uint8_t> server_received {};
+    size_t client_disconnect_count {0};
+
+    REQUIRE(AddInterthreadListener(port, [&](InterthreadDataCallback client_receive) -> InterthreadDataCallback {
+        server_send_to_client = std::move(client_receive);
+
+        return [&](const_span<uint8_t> buf) {
+            if (buf.empty()) {
+                client_disconnect_count++;
+            }
+            else {
+                server_received.assign(buf.begin(), buf.end());
+            }
+        };
+    }));
+
+    auto cleanup {scope_exit([port]() noexcept { safe_call([port] { (void)RemoveInterthreadListener(port); }); })};
+
+    auto conn {NetworkClientConnection::CreateInterthreadConnection(&settings)};
+    REQUIRE(server_send_to_client);
+
+    CHECK_FALSE(conn->IsConnecting());
+    CHECK(conn->IsConnected());
+    CHECK(conn->CheckStatus(true));
+    CHECK_FALSE(conn->CheckStatus(false));
+
+    vector<uint8_t> incoming_data {1, 2, 3};
+    server_send_to_client(incoming_data);
+
+    CHECK(conn->CheckStatus(false));
+
+    auto recv_data {conn->ReceiveData()};
+    CHECK(vector<uint8_t>(recv_data.begin(), recv_data.end()) == incoming_data);
+    CHECK(conn->GetBytesReceived() == incoming_data.size());
+
+    vector<uint8_t> outgoing_data {4, 5, 6, 7};
+    CHECK(conn->SendData(outgoing_data) == outgoing_data.size());
+    CHECK(server_received == outgoing_data);
+    CHECK(conn->GetBytesSend() == outgoing_data.size());
+
+    conn->Disconnect();
+
+    CHECK_FALSE(conn->IsConnecting());
+    CHECK_FALSE(conn->IsConnected());
+    CHECK(client_disconnect_count == 1);
+    CHECK_FALSE(conn->CheckStatus(true));
+    CHECK(conn->SendData(outgoing_data) == 0);
+    CHECK(conn->ReceiveData().empty());
+
+    conn->Disconnect();
+    CHECK(client_disconnect_count == 1);
+}
+
+TEST_CASE("NetworkClientInterthreadHandlesServerDisconnect")
+{
+    auto settings {MakeClientNetworkSettings()};
+    auto port {TestClientPort.fetch_add(1)};
+    BakerTests::OverrideSetting(settings.Network.ServerPort, port);
+
+    InterthreadDataCallback server_send_to_client {};
+
+    REQUIRE(AddInterthreadListener(port, [&](InterthreadDataCallback client_receive) -> InterthreadDataCallback {
+        server_send_to_client = std::move(client_receive);
+
+        return [](const_span<uint8_t>) { };
+    }));
+
+    auto cleanup {scope_exit([port]() noexcept { safe_call([port] { (void)RemoveInterthreadListener(port); }); })};
+
+    auto conn {NetworkClientConnection::CreateInterthreadConnection(&settings)};
+    REQUIRE(server_send_to_client);
+
+    server_send_to_client({});
+
+    CHECK_FALSE(conn->CheckStatus(false));
+    CHECK_FALSE(conn->IsConnecting());
+    CHECK_FALSE(conn->IsConnected());
+    CHECK(conn->ReceiveData().empty());
+}
+
+TEST_CASE("ClientConnectionRequiredInterthreadNeverFallsBackToSockets")
+{
+    // Sockets start up front so a wrong branch reaches a live socket attempt; a socket creation
+    // failure would otherwise fake the expected immediate Failed callback and hide the missing check
+    REQUIRE(net_sockets::startup());
+
+    auto settings {MakeClientNetworkSettings()};
+    uint16_t port {TestClientPort.fetch_add(1)};
+    BakerTests::OverrideSetting(settings.Network.ServerPort, port);
+    BakerTests::OverrideSetting(settings.ClientNetwork.RequireInterthreadTransport, true);
+    REQUIRE_FALSE(HasInterthreadListener(port));
+
+    SECTION("TcpPreference")
+    {
+        BakerTests::OverrideSetting(settings.ClientNetwork.UseUdp, false);
+    }
+
+    SECTION("UdpPreference")
+    {
+        BakerTests::OverrideSetting(settings.ClientNetwork.UseUdp, true);
+    }
+
+    size_t connect_call_count {0};
+    optional<ClientConnection::ConnectResult> connect_result {};
+    ClientConnection client {&settings, ClientConnection::ResourceMode::Platform};
+
+    client.SetConnectHandler([&](ClientConnection::ConnectResult result) {
+        connect_call_count++;
+        connect_result = result;
+    });
+
+    client.Connect();
+
+    CHECK(connect_call_count == 1);
+    CHECK(connect_result == ClientConnection::ConnectResult::Failed);
+    CHECK_FALSE(client.IsConnecting());
+    CHECK_FALSE(client.IsConnected());
+
+    CHECK_NOTHROW(client.Process());
+    client.Disconnect();
+    CHECK(connect_call_count == 1);
+}
+
+TEST_CASE("ClientConnectionRequiredInterthreadUsesAvailableListener")
+{
+    auto settings {MakeClientNetworkSettings()};
+    uint16_t port {TestClientPort.fetch_add(1)};
+    BakerTests::OverrideSetting(settings.Network.ServerPort, port);
+    BakerTests::OverrideSetting(settings.ClientNetwork.RequireInterthreadTransport, true);
+    BakerTests::OverrideSetting(settings.ClientNetwork.UseUdp, true);
+
+    size_t accept_count {0};
+
+    REQUIRE(AddInterthreadListener(port, [&](InterthreadDataCallback) -> InterthreadDataCallback {
+        accept_count++;
+
+        return [](const_span<uint8_t>) { };
+    }));
+
+    {
+        auto cleanup {scope_exit([port]() noexcept { safe_call([port] { (void)RemoveInterthreadListener(port); }); })};
+
+        size_t connect_call_count {0};
+        optional<ClientConnection::ConnectResult> connect_result {};
+        ClientConnection client {&settings, ClientConnection::ResourceMode::Platform};
+
+        client.SetConnectHandler([&](ClientConnection::ConnectResult result) {
+            connect_call_count++;
+            connect_result = result;
+        });
+
+        client.Connect();
+
+        CHECK(accept_count == 1);
+        CHECK(client.IsConnecting());
+        CHECK_FALSE(client.IsConnected());
+        CHECK(connect_call_count == 0);
+
+        client.Disconnect();
+        CHECK(connect_call_count == 1);
+        CHECK(connect_result == ClientConnection::ConnectResult::Failed);
+        CHECK_FALSE(client.IsConnecting());
+        CHECK_FALSE(client.IsConnected());
+        CHECK(accept_count == 1);
+    }
+
+    CHECK_FALSE(HasInterthreadListener(port));
+}
+
+TEST_CASE("ClientConnectionInterthreadNotRequiredKeepsSocketAttempt")
+{
+    REQUIRE(net_sockets::startup());
+
+    auto settings {MakeClientNetworkSettings()};
+    uint16_t port {TestClientPort.fetch_add(1)};
+    BakerTests::OverrideSetting(settings.Network.ServerPort, port);
+    BakerTests::OverrideSetting(settings.ClientNetwork.ServerHost, string {"127.0.0.1"});
+    BakerTests::OverrideSetting(settings.ClientNetwork.ProxyType, 0);
+    REQUIRE_FALSE(HasInterthreadListener(port));
+
+    SECTION("DefaultSetting")
+    {
+        CHECK_FALSE(settings.ClientNetwork.RequireInterthreadTransport);
+    }
+
+    SECTION("ExplicitFalse")
+    {
+        BakerTests::OverrideSetting(settings.ClientNetwork.RequireInterthreadTransport, false);
+    }
+
+    SECTION("ExplicitFalseUdpPreference")
+    {
+        BakerTests::OverrideSetting(settings.ClientNetwork.RequireInterthreadTransport, false);
+        BakerTests::OverrideSetting(settings.ClientNetwork.UseUdp, true);
+    }
+
+    size_t connect_call_count {0};
+    optional<ClientConnection::ConnectResult> connect_result {};
+    ClientConnection client {&settings, ClientConnection::ResourceMode::Platform};
+
+    client.SetConnectHandler([&](ClientConnection::ConnectResult result) {
+        connect_call_count++;
+        connect_result = result;
+    });
+
+    client.Connect();
+
+    // Only the immediate state counts: the OS outcome of the attempt arrives only once it is pumped
+    CHECK(connect_call_count == 0);
+    CHECK_FALSE(connect_result.has_value());
+    CHECK(client.IsConnecting());
+    CHECK_FALSE(client.IsConnected());
+
+    client.Disconnect();
+    CHECK(connect_call_count == 1);
+}
+
+TEST_CASE("ClientConnectionDisconnectsOnMalformedCompressedInput")
+{
+    auto settings {MakeClientNetworkSettings()};
+    auto port {TestClientPort.fetch_add(1)};
+    BakerTests::ApplyTestChannelKeys(settings);
+    BakerTests::OverrideSetting(settings.Network.ServerPort, port);
+    BakerTests::OverrideSetting(settings.Network.DisableZlibCompression, false);
+
+    // The garbage has to arrive inside a valid channel, or the channel rejects it before any decompression
+    SecureChannelIdentity server_identity {ParseSecureChannelKey(BakerTests::TEST_CHANNEL_SECRET_KEY, "Test")};
+    SecureChannel server_channel {server_identity};
+    InterthreadDataCallback server_send_to_client {};
+    size_t client_disconnect_count {0};
+
+    REQUIRE(AddInterthreadListener(port, [&](InterthreadDataCallback client_receive) -> InterthreadDataCallback {
+        server_send_to_client = std::move(client_receive);
+
+        return [&](const_span<uint8_t> buf) {
+            if (buf.empty()) {
+                client_disconnect_count++;
+            }
+            else {
+                vector<uint8_t> plaintext {};
+                server_channel.Receive(buf, plaintext);
+            }
+        };
+    }));
+
+    auto cleanup {scope_exit([port]() noexcept { safe_call([port] { (void)RemoveInterthreadListener(port); }); })};
+
+    optional<ClientConnection::ConnectResult> connect_result {};
+    ClientConnection client {&settings, ClientConnection::ResourceMode::Platform};
+    client.SetConnectHandler([&](ClientConnection::ConnectResult result) { connect_result = result; });
+    client.Connect();
+    REQUIRE(server_send_to_client);
+
+    CHECK_NOTHROW(client.Process());
+    REQUIRE(server_channel.IsEstablished());
+
+    vector<uint8_t> answer_and_invalid {};
+    server_channel.Seal(vector<uint8_t> {0x00, 0x00}, answer_and_invalid);
+    server_send_to_client(answer_and_invalid);
+
+    CHECK_NOTHROW(client.Process());
+    CHECK_FALSE(client.IsConnecting());
+    CHECK_FALSE(client.IsConnected());
+    CHECK(connect_result == ClientConnection::ConnectResult::Failed);
+    CHECK(client_disconnect_count == 1);
+}
+
+TEST_CASE("NetworkClientWrapperDisconnectsAndRethrowsOnImplExceptions")
+{
+    auto settings {MakeClientNetworkSettings()};
+    ThrowingNetworkClientConnection conn {settings};
+
+    SECTION("CheckStatusWhileConnecting")
+    {
+        conn.SetConnectingState();
+        conn.ThrowOnCheck();
+
+        CHECK_THROWS(conn.CheckStatus(false));
+        CHECK_FALSE(conn.IsConnecting());
+        CHECK_FALSE(conn.IsConnected());
+        CHECK(conn.GetDisconnectCount() == 1);
+    }
+
+    SECTION("SendDataWhileConnected")
+    {
+        conn.SetConnectedState();
+        conn.ThrowOnSend();
+
+        CHECK_THROWS(conn.SendData(vector<uint8_t> {7, 8, 9}));
+        CHECK_FALSE(conn.IsConnecting());
+        CHECK_FALSE(conn.IsConnected());
+        CHECK(conn.GetDisconnectCount() == 1);
+        CHECK(conn.GetBytesSend() == 0);
+    }
+
+    SECTION("ReceiveDataWhileConnected")
+    {
+        conn.SetConnectedState();
+        conn.ThrowOnReceive();
+
+        CHECK_THROWS(conn.ReceiveData());
+        CHECK_FALSE(conn.IsConnecting());
+        CHECK_FALSE(conn.IsConnected());
+        CHECK(conn.GetDisconnectCount() == 1);
+        CHECK(conn.GetBytesReceived() == 0);
+    }
+}
+
+TEST_CASE("NetworkClientSocketsTalksToARealServer")
+{
+    // The socket transports were previously assumed untestable, but a server on a loopback port is enough:
+    // the client dials 127.0.0.1 and the whole connect / send / receive / disconnect path runs for real
+    REQUIRE(net_sockets::startup());
+
+    auto server_settings {MakeClientNetworkSettings()};
+    auto client_settings {MakeClientNetworkSettings()};
+
+    std::mutex accepted_locker {};
+    vector<shared_ptr<NetworkServerConnection>> accepted {};
+
+    uint16_t port {0};
+    string startup_error {};
+    auto start_server {[&]() -> unique_ptr<NetworkServer> {
+        for (int32_t attempt {0}; attempt != 64; ++attempt) {
+            port = TestClientPort.fetch_add(1);
+            BakerTests::OverrideSetting(server_settings.Network.ServerPort, port);
+
+            try {
+                return NetworkServer::StartAsioServer(&server_settings, [&](shared_ptr<NetworkServerConnection> conn) {
+                    std::scoped_lock locker {accepted_locker};
+                    accepted.emplace_back(std::move(conn));
+                });
+            }
+            catch (const std::exception& ex) {
+                startup_error = ex.what();
+            }
+        }
+
+        throw std::runtime_error(startup_error.empty() ? "NetworkServer ASIO start failed" : startup_error.c_str());
+    }};
+
+    unique_ptr<NetworkServer> server {start_server()};
+
+    // Declaration order would destroy these after the io_context their asio objects reference, so they are
+    // released here while it is still alive
+    auto shutdown_server {scope_exit([&]() noexcept {
+        safe_call([&] {
+            std::scoped_lock locker {accepted_locker};
+            accepted.clear();
+        });
+
+        safe_call([&server] { server->Shutdown(); });
+    })};
+
+    BakerTests::OverrideSetting(client_settings.ClientNetwork.ServerHost, string {"127.0.0.1"});
+    BakerTests::OverrideSetting(client_settings.Network.ServerPort, port);
+    BakerTests::OverrideSetting(client_settings.ClientNetwork.ProxyType, 0);
+
+    auto conn {NetworkClientConnection::CreateSocketsConnection(&client_settings)};
+
+    // The connect is asynchronous and completes on writability, so the write-side status is what settles it
+    bool connected {false};
+
+    for (int32_t i {0}; i < 500 && !connected; i++) {
+        (void)conn->CheckStatus(true);
+        connected = conn->IsConnected();
+
+        if (!connected) {
+            std::this_thread::sleep_for(std::chrono::milliseconds {10});
+        }
+    }
+
+    CHECK(connected);
+
+    if (connected) {
+        shared_ptr<NetworkServerConnection> server_conn {};
+
+        for (int32_t i {0}; i < 500 && !server_conn; i++) {
+            {
+                std::scoped_lock locker {accepted_locker};
+
+                if (!accepted.empty()) {
+                    server_conn = accepted.front();
+                }
+            }
+
+            if (!server_conn) {
+                std::this_thread::sleep_for(std::chrono::milliseconds {10});
+            }
+        }
+
+        REQUIRE(static_cast<bool>(server_conn));
+        CHECK_FALSE(server_conn->GetHost().empty());
+
+        vector<uint8_t> outgoing {9, 8, 7, 6};
+        CHECK(conn->SendData(outgoing) == outgoing.size());
+        CHECK(conn->GetBytesSend() >= outgoing.size());
+
+        // The accepted connection reports the payload through its async receive callback, and the same
+        // callback set carries the downstream payload back; the callbacks can only be installed once
+        std::atomic_size_t server_received {};
+        vector<uint8_t> downstream {1, 1, 2, 3, 5, 8};
+        std::atomic_bool downstream_sent {};
+        server_conn->SetAsyncCallbacks(
+            [&downstream, &downstream_sent]() -> vector<uint8_t> {
+                if (downstream_sent.exchange(true)) {
+                    return {};
+                }
+
+                return downstream;
+            },
+            [&server_received](const_span<uint8_t> buf) { server_received.fetch_add(buf.size()); }, []() {});
+
+        for (int32_t i {0}; i < 500 && server_received.load() == 0; i++) {
+            server_conn->Dispatch();
+            std::this_thread::sleep_for(std::chrono::milliseconds {10});
+        }
+
+        CHECK(server_received.load() > 0);
+
+        // The downstream payload travels back on the same socket, so the client receive path runs for real
+        size_t client_received {0};
+
+        for (int32_t i {0}; i < 500 && client_received == 0; i++) {
+            server_conn->Dispatch();
+
+            if (conn->CheckStatus(false)) {
+                client_received = conn->ReceiveData().size();
+            }
+
+            if (client_received == 0) {
+                std::this_thread::sleep_for(std::chrono::milliseconds {10});
+            }
+        }
+
+        CHECK(client_received > 0);
+        CHECK(conn->GetBytesReceived() > 0);
+
+        server_conn->Disconnect();
+    }
+
+    conn->Disconnect();
+    CHECK_FALSE(conn->IsConnected());
+}
+
+TEST_CASE("NetworkServerUdpRequiresAValidCookieBeforeAdmission")
+{
+    REQUIRE(net_sockets::startup());
+
+    auto server_settings {MakeClientNetworkSettings()};
+    std::atomic<size_t> accepted_connections {0};
+    uint16_t port {0};
+    string startup_error {};
+    auto start_server {[&]() -> unique_ptr<NetworkServer> {
+        for (int32_t attempt {0}; attempt != 64; ++attempt) {
+            port = TestClientPort.fetch_add(1);
+            BakerTests::OverrideSetting(server_settings.Network.ServerPort, port);
+
+            try {
+                return NetworkServer::StartUdpSocketsServer(&server_settings, [&](shared_ptr<NetworkServerConnection>) { accepted_connections++; });
+            }
+            catch (const std::exception& ex) {
+                startup_error = ex.what();
+            }
+        }
+
+        throw std::runtime_error(startup_error.empty() ? "NetworkServer UDP start failed" : startup_error.c_str());
+    }};
+
+    unique_ptr<NetworkServer> server {start_server()};
+    auto shutdown_server {scope_exit([&server]() noexcept { safe_call([&server] { server->Shutdown(); }); })};
+
+    udp_socket client_socket {};
+    REQUIRE(client_socket.bind("127.0.0.1", 0, false));
+
+    array<uint8_t, 256> packet_buffer {};
+    auto receive_packet {[&](UdpPacketInfo& packet) {
+        if (!client_socket.can_read(std::chrono::seconds {2})) {
+            return false;
+        }
+
+        string host {};
+        uint16_t source_port {0};
+        int32_t received {client_socket.receive_from(packet_buffer, host, source_port)};
+
+        return received > 0 && TryParseUdpPacket(make_const_span(packet_buffer.data(), numeric_cast<size_t>(received)), packet);
+    }};
+
+    constexpr uint32_t client_salt {0xDEADBEEFU};
+    auto initial_connect {MakeUdpConnectPacket(client_salt)};
+    REQUIRE(client_socket.send_to("127.0.0.1", port, initial_connect) == numeric_cast<int32_t>(initial_connect.size()));
+
+    UdpPacketInfo challenge {};
+    REQUIRE(receive_packet(challenge));
+    REQUIRE(challenge.Type == UdpPacketType::Challenge);
+    CHECK(challenge.Value == client_salt);
+    CHECK(accepted_connections.load() == 0);
+
+    vector<uint8_t> valid_cookie {challenge.Payload.begin(), challenge.Payload.end()};
+    vector<uint8_t> forged_cookie {valid_cookie};
+    forged_cookie.front() ^= uint8_t {0x01};
+    auto forged_connect {MakeUdpConnectPacket(client_salt, forged_cookie)};
+    REQUIRE(client_socket.send_to("127.0.0.1", port, forged_connect) == numeric_cast<int32_t>(forged_connect.size()));
+
+    UdpPacketInfo renewed_challenge {};
+    REQUIRE(receive_packet(renewed_challenge));
+    REQUIRE(renewed_challenge.Type == UdpPacketType::Challenge);
+    CHECK(accepted_connections.load() == 0);
+
+    // The parsed payload views the shared receive buffer, which the next receive overwrites
+    vector<uint8_t> renewed_cookie {renewed_challenge.Payload.begin(), renewed_challenge.Payload.end()};
+
+    // A cookie is bound to the endpoint it was issued to, so another source cannot replay it
+    udp_socket other_socket {};
+    REQUIRE(other_socket.bind("127.0.0.1", 0, false));
+    auto replayed_connect {MakeUdpConnectPacket(client_salt, valid_cookie)};
+    REQUIRE(other_socket.send_to("127.0.0.1", port, replayed_connect) == numeric_cast<int32_t>(replayed_connect.size()));
+    REQUIRE(other_socket.can_read(std::chrono::seconds {2}));
+
+    string replay_host {};
+    uint16_t replay_port {0};
+    int32_t replay_received {other_socket.receive_from(packet_buffer, replay_host, replay_port)};
+    REQUIRE(replay_received > 0);
+
+    UdpPacketInfo replay_reply {};
+    REQUIRE(TryParseUdpPacket(make_const_span(packet_buffer.data(), numeric_cast<size_t>(replay_received)), replay_reply));
+    CHECK(replay_reply.Type == UdpPacketType::Challenge);
+    CHECK(accepted_connections.load() == 0);
+
+    auto validated_connect {MakeUdpConnectPacket(client_salt, renewed_cookie)};
+    REQUIRE(client_socket.send_to("127.0.0.1", port, validated_connect) == numeric_cast<int32_t>(validated_connect.size()));
+
+    UdpPacketInfo accept {};
+    REQUIRE(receive_packet(accept));
+    CHECK(accept.Type == UdpPacketType::Accept);
+    CHECK(accept.Value == client_salt);
+    CHECK(accept.SessionId != 0U);
+    CHECK(accepted_connections.load() == 1);
+}
+
+TEST_CASE("NetworkClientUdpSocketsTalksToARealServer")
+{
+    REQUIRE(net_sockets::startup());
+
+    auto server_settings {MakeClientNetworkSettings()};
+    auto client_settings {MakeClientNetworkSettings()};
+
+    std::mutex accepted_locker {};
+    vector<shared_ptr<NetworkServerConnection>> accepted {};
+
+    uint16_t port {0};
+    string startup_error {};
+    auto start_server {[&]() -> unique_ptr<NetworkServer> {
+        for (int32_t attempt {0}; attempt != 64; ++attempt) {
+            port = TestClientPort.fetch_add(1);
+            BakerTests::OverrideSetting(server_settings.Network.ServerPort, port);
+
+            try {
+                return NetworkServer::StartUdpSocketsServer(&server_settings, [&](shared_ptr<NetworkServerConnection> conn) {
+                    std::scoped_lock locker {accepted_locker};
+                    accepted.emplace_back(std::move(conn));
+                });
+            }
+            catch (const std::exception& ex) {
+                startup_error = ex.what();
+            }
+        }
+
+        throw std::runtime_error(startup_error.empty() ? "NetworkServer UDP start failed" : startup_error.c_str());
+    }};
+
+    unique_ptr<NetworkServer> server {start_server()};
+
+    // Declaration order would destroy these after the io_context their asio objects reference, so they are
+    // released here while it is still alive
+    auto shutdown_server {scope_exit([&]() noexcept {
+        safe_call([&] {
+            std::scoped_lock locker {accepted_locker};
+            accepted.clear();
+        });
+
+        safe_call([&server] { server->Shutdown(); });
+    })};
+
+    BakerTests::OverrideSetting(client_settings.ClientNetwork.ServerHost, string {"127.0.0.1"});
+    BakerTests::OverrideSetting(client_settings.Network.ServerPort, port);
+
+    auto conn {NetworkClientConnection::CreateUdpSocketsConnection(&client_settings)};
+
+    // The UDP transport performs its own handshake, so it needs pumping on both sides before it settles
+    bool connected {false};
+
+    for (int32_t i {0}; i < 800 && !connected; i++) {
+        (void)conn->CheckStatus(false);
+        connected = conn->IsConnected();
+
+        if (!connected) {
+            std::this_thread::sleep_for(std::chrono::milliseconds {10});
+        }
+    }
+
+    REQUIRE(connected);
+
+    vector<uint8_t> outgoing {1, 2, 3, 4, 5};
+    CHECK(conn->SendData(outgoing) == outgoing.size());
+
+    conn->Disconnect();
+    CHECK_FALSE(conn->IsConnected());
+}
+
+FO_END_NAMESPACE

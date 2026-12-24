@@ -1,0 +1,536 @@
+[ProtoCritter]
+$Name = TutorialPlayer
+LookDistance = 45
+ModelName = art/critters/hmjmpsaa.frm
+$Text engl = "Player"
+$Text russ = "Игрок"
+
+[ProtoCritter]
+$Name = TutorialGuide
+LookDistance = 45
+ModelName = art/critters/hmlthraa.frm
+$Text engl = "Guide"
+$Text russ = "Проводник"
+
+[ProtoItem]
+$Name = TutorialSupply
+SpriteEffect = Effects/2D_Default.fofx
+PicMap = art/scenery/crate1.frm
+$Text engl = "Signal cache"
+$Text russ = "Сигнальный контейнер"
+
+[ProtoLocation]
+$Name = TutorialLocation
+$Text engl = "Tutorial outpost"
+$Text russ = "Учебный аванпост"
+
+[ProtoItem]
+$Name = Yardfoot004
+Static = True
+Corner = North
+PicMap = art/tiles/foot004.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardfoot005
+Static = True
+Corner = North
+PicMap = art/tiles/foot005.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardfoot003
+Static = True
+Corner = North
+PicMap = art/tiles/foot003.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardfoot000
+Static = True
+Corner = North
+PicMap = art/tiles/foot000.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardfoot006
+Static = True
+Corner = North
+PicMap = art/tiles/foot006.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardfoot007
+Static = True
+Corner = North
+PicMap = art/tiles/foot007.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardcmt2000
+Static = True
+Corner = North
+PicMap = art/tiles/cmt2000.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardcmt4000
+Static = True
+Corner = North
+PicMap = art/tiles/cmt4000.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardcmt3000
+Static = True
+Corner = North
+PicMap = art/tiles/cmt3000.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardcmt1000
+Static = True
+Corner = North
+PicMap = art/tiles/cmt1000.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardroad04
+Static = True
+Corner = North
+PicMap = art/tiles/road04.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardroad02
+Static = True
+Corner = North
+PicMap = art/tiles/road02.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardroad01
+Static = True
+Corner = North
+PicMap = art/tiles/road01.frm
+NoLightInfluence = False
+IsTile = True
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardstb031
+Static = True
+Corner = North
+PicMap = art/walls/stb031.frm
+NoLightInfluence = False
+IsWall = True
+SpriteEffect = Effects/Reveal.fofx
+
+[ProtoItem]
+$Name = Yardstb029
+Static = True
+Corner = North
+PicMap = art/walls/stb029.frm
+NoLightInfluence = False
+IsWall = True
+SpriteEffect = Effects/Reveal.fofx
+
+[ProtoItem]
+$Name = Yardstb027
+Static = True
+Corner = North
+PicMap = art/walls/stb027.frm
+NoLightInfluence = False
+IsWall = True
+SpriteEffect = Effects/Reveal.fofx
+
+[ProtoItem]
+$Name = Yardstb036
+Static = True
+Corner = North
+PicMap = art/walls/stb036.frm
+NoLightInfluence = False
+IsWall = True
+SpriteEffect = Effects/Reveal.fofx
+
+[ProtoItem]
+$Name = Yardstb038
+Static = True
+Corner = North
+PicMap = art/walls/stb038.frm
+NoLightInfluence = False
+IsWall = True
+SpriteEffect = Effects/Reveal.fofx
+
+[ProtoItem]
+$Name = Yardstb037
+Static = True
+Corner = North
+PicMap = art/walls/stb037.frm
+NoLightInfluence = False
+IsWall = True
+SpriteEffect = Effects/Reveal.fofx
+
+[ProtoItem]
+$Name = Yardboxes1
+Static = True
+Corner = North
+PicMap = art/scenery/boxes1.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardbarrel2
+Static = True
+Corner = North
+PicMap = art/scenery/barrel2.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardtable1
+Static = True
+Corner = North
+PicMap = art/scenery/table1.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardchair2
+Static = True
+Corner = North
+PicMap = art/scenery/chair2.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardcar1
+Static = True
+Corner = North
+PicMap = art/scenery/car1.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardjunk1
+Static = True
+Corner = North
+PicMap = art/scenery/junk1.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardbarrel
+Static = True
+Corner = North
+PicMap = art/scenery/barrel.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardsign03
+Static = True
+Corner = North
+PicMap = art/scenery/sign03.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardjunklit1
+Static = True
+Corner = North
+PicMap = art/scenery/junklit1.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardboxes3
+Static = True
+Corner = North
+PicMap = art/scenery/boxes3.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardbarrel3
+Static = True
+Corner = North
+PicMap = art/scenery/barrel3.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardtruck3
+Static = True
+Corner = North
+PicMap = art/scenery/truck3.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardjunk4
+Static = True
+Corner = North
+PicMap = art/scenery/junk4.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardtree2
+Static = True
+Corner = North
+PicMap = art/scenery/tree2.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardfirehy
+Static = True
+Corner = North
+PicMap = art/scenery/firehy.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardcar4
+Static = True
+Corner = North
+PicMap = art/scenery/car4.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardtree1
+Static = True
+Corner = North
+PicMap = art/scenery/tree1.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardrock01
+Static = True
+Corner = North
+PicMap = art/scenery/rock01.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardcar2
+Static = True
+Corner = North
+PicMap = art/scenery/car2.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardboxes4
+Static = True
+Corner = North
+PicMap = art/scenery/boxes4.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardjunk2
+Static = True
+Corner = North
+PicMap = art/scenery/junk2.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardtrashcn
+Static = True
+Corner = North
+PicMap = art/scenery/trashcn.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardbarrel6
+Static = True
+Corner = North
+PicMap = art/scenery/barrel6.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardweed05
+Static = True
+Corner = North
+PicMap = art/scenery/weed05.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardjunk14
+Static = True
+Corner = North
+PicMap = art/scenery/junk14.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardtable2
+Static = True
+Corner = North
+PicMap = art/scenery/table2.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardboxes2
+Static = True
+Corner = North
+PicMap = art/scenery/boxes2.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardbarrel7
+Static = True
+Corner = North
+PicMap = art/scenery/barrel7.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardchair1
+Static = True
+Corner = North
+PicMap = art/scenery/chair1.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardtable7
+Static = True
+Corner = North
+PicMap = art/scenery/table7.frm
+NoLightInfluence = False
+
+[ProtoItem]
+$Name = Yardweed02
+Static = True
+Corner = North
+PicMap = art/scenery/weed02.frm
+NoLightInfluence = False
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardweed01
+Static = True
+Corner = North
+PicMap = art/scenery/weed01.frm
+NoLightInfluence = False
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardtrash1
+Static = True
+Corner = North
+PicMap = art/scenery/trash1.frm
+NoLightInfluence = False
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardweed03
+Static = True
+Corner = North
+PicMap = art/scenery/weed03.frm
+NoLightInfluence = False
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardweed06
+Static = True
+Corner = North
+PicMap = art/scenery/weed06.frm
+NoLightInfluence = False
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardweed07
+Static = True
+Corner = North
+PicMap = art/scenery/weed07.frm
+NoLightInfluence = False
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardweed04
+Static = True
+Corner = North
+PicMap = art/scenery/weed04.frm
+NoLightInfluence = False
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardtrash3
+Static = True
+Corner = North
+PicMap = art/scenery/trash3.frm
+NoLightInfluence = False
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoItem]
+$Name = Yardtrash4
+Static = True
+Corner = North
+PicMap = art/scenery/trash4.frm
+NoLightInfluence = False
+NoBlock = True
+ShootThru = True
+LightThru = True
+
+[ProtoCritter]
+$Name = YardRaider
+LookDistance = 45
+ModelName = art/critters/hmmetlaa.frm
+$Text engl = "Raider"
+$Text russ = "Налётчик"
+
+[ProtoCritter]
+$Name = QuarryScorpion
+LookDistance = 40
+ModelName = art/critters/stalker.frm
+$Text engl = "Scorpion"
+$Text russ = "Скорпион"
