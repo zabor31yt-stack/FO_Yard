@@ -36,6 +36,11 @@ OVERRIDES = {
     "ClientNetwork.ChannelServerKeys": "$FILE{Workspace/TutorialChannel.pub}",
     "Server.DbStorage": "Memory",
     "Server.WorkerThreads": "2",
+    # One figure per hex, and script code never runs in two threads at once
+    "Geometry.CritterBlockHex": "True",
+    "Server.SingleThreadedLogic": "True",
+    # Same value the uploaded config had by hand; without it here a clean build stops
+    "Render.EggTransparencyTransitionFactor": "0.42f",
     "Server.EntityStartId": "10000000001",
     "Server.EntityIdReserveBatch": "1000",
     "ServerNetwork.DisableNetworking": "False",

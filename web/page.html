@@ -1,0 +1,120 @@
+  <style>
+    html, body { overflow: hidden; overscroll-behavior: none; background: #0c0c0a !important; color: #d2c89e; font: 14px/1.4 monospace; }
+    #canvas { image-rendering: pixelated; outline: none; touch-action: none; }
+    #bar { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 4px; padding: 4px; background: #171710e6; border: 1px solid #665e49; }
+    #bar button, #start button { font: inherit; color: #e7d6a1; background: #34332a; border: 1px solid #70674d; padding: 6px 9px; cursor: pointer; white-space: nowrap; }
+    #bar button:hover, #start button:hover, #bar button[aria-pressed=true] { color: #beff88; background: #304023; border-color: #80a85c; }
+    :focus-visible { outline: 2px solid #beff88; outline-offset: 2px; }
+    #start { position: fixed; inset: 0; z-index: 6; display: grid; place-content: center; background: #080804b0; }
+    #start section { padding: 22px 26px; background: #161610f5; border: 1px solid #796f4e; line-height: 1.8; max-width: 92vw; }
+    #start h1 { margin: 0 0 8px; font-size: 20px; letter-spacing: 3px; }
+    #start p { margin: 0 0 14px; }
+    #lost { position: fixed; inset: auto 0 0; z-index: 9; padding: 12px; text-align: center; background: #6b2a1a; color: #ffe9cf; }
+    [hidden] { display: none !important; }
+  </style>
+  <div id="bar">
+    <button type="button" data-key="KeyA" id="aim" aria-pressed="false">Aim (A)</button>
+    <button type="button" data-key="KeyR" id="run" aria-pressed="false">Run (R)</button>
+    <button type="button" data-key="Home">Find me (Home)</button>
+    <button type="button" data-key="KeyM">Yard / Quarry (M)</button>
+    <button type="button" id="full">Full screen</button>
+  </div>
+  <div id="start"><section>
+    <h1>YARD / QUARRY</h1>
+    <p>Click: walk. Double click or Shift + click: run.<br>Arrow keys or window edges: move the camera.<br>Click an enemy: shoot. Right button: look around.<br>Click a body or the crate: walk up and take.</p>
+    <button type="button" id="play">Play full screen</button>
+    <button type="button" id="window">Play in the window</button>
+  </section></div>
+  <div id="lost" hidden>Connection lost. Is the game server still running? Trying again...</div>
+  <script>
+    (function () {
+      'use strict';
+      const el = id => document.getElementById(id), canvas = el('canvas'), root = document.documentElement;
+
+      // One game pixel is a whole number of screen pixels, and at least 600 lines are visible
+      const real = window.devicePixelRatio || 1;
+      function zoom() {
+        const dense = Math.max(1, Math.round(real)), most = Math.min(innerHeight / 600, innerWidth / 960);
+        return Math.max(1, Math.floor(most * dense) / dense);
+      }
+      window.foSize = () => { const z = zoom(); return [Math.max(640, Math.round(innerWidth / z)), Math.max(400, Math.round(innerHeight / z))]; };
+      // the engine asks for the density by itself and must work in game pixels
+      Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => 1 });
+      // full screen opens with an animation of many sizes: remind the engine about the last one
+      let later = [];
+      function nudge() { later.forEach(clearTimeout); later = [80, 350, 900, 1600].map(ms => setTimeout(() => window.dispatchEvent(new Event('resize')), ms)); }
+      window.addEventListener('resize', e => { if (e.isTrusted) nudge(); });
+      document.addEventListener('fullscreenchange', nudge);
+
+      // First frame of the original cursor files, shown by the browser itself, so the cursor never lags
+      const files = /*CURSORS*/null;
+      const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+      function cursor(name, x, y) {
+        const raw = bytes(files[name]), palette = bytes(files.palette), head = new DataView(raw.buffer);
+        const at = 62 + head.getUint32(34), w = head.getUint16(at), h = head.getUint16(at + 2);
+        const sheet = document.createElement('canvas'); sheet.width = w; sheet.height = h;
+        const g = sheet.getContext('2d'), image = g.createImageData(w, h);
+        for (let i = 0; i < w * h; i++) { const slot = 4 * raw[at + 12 + i]; image.data.set(palette.subarray(slot, slot + 4), i * 4); }
+        g.putImageData(image, 0, 0);
+        return 'url(' + sheet.toDataURL() + ') ' + x + ' ' + y + ', ' + (name === 'CROSSUSE' ? 'crosshair' : 'default');
+      }
+      const cursors = { 1: cursor('STDARROW', 0, 0), 2: cursor('ACTARROW', 0, 0), 3: cursor('CROSSUSE', 10, 10) };
+      const rule = document.head.appendChild(document.createElement('style'));
+      // a rule of the page: the engine writes its own cursor on the canvas
+      function show(kind) { rule.textContent = '#canvas{cursor:' + (cursors[kind] || cursors[1]) + '!important}'; }
+      show(1);
+
+      // The game tells the page about the cursor and the buttons through its log
+      const log = console.log;
+      console.log = function (line) {
+        const m = typeof line === 'string' && /yard\|(cursor|aim|run)\|(\d)/.exec(line);
+        if (!m) return log.apply(console, arguments);
+        if (m[1] === 'cursor') show(+m[2]); else el(m[1]).setAttribute('aria-pressed', String(m[2] === '1'));
+      };
+
+      function press(code) {
+        const key = code === 'Home' ? 'Home' : code.slice(3).toLowerCase(), num = { KeyA: 65, KeyR: 82, KeyM: 77, Home: 36 }[code];
+        for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { key, code, keyCode: num, which: num, bubbles: true, cancelable: true }));
+      }
+      document.querySelectorAll('[data-key]').forEach(b => b.addEventListener('click', () => { press(b.dataset.key); b.blur(); canvas.focus(); }));
+
+      function full() {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
+        canvas.focus();
+      }
+      el('full').hidden = !root.requestFullscreen;
+      el('full').addEventListener('click', e => { full(); e.target.blur(); });
+      const start = go => { el('start').hidden = true; if (go) full(); canvas.focus(); };
+      el('play').addEventListener('click', () => start(true));
+      el('window').addEventListener('click', () => start(false));
+
+      // The pointer left the game: pull it off the edge, so the camera stops
+      canvas.addEventListener('mouseleave', e => {
+        if (!e.isTrusted || e.buttons) return;
+        const r = canvas.getBoundingClientRect(), fit = (v, a, b) => Math.max(a + 40, Math.min(b - 40, v));
+        const o = { clientX: fit(e.clientX, r.left, r.right), clientY: fit(e.clientY, r.top, r.bottom), bubbles: true, pointerId: 1, pointerType: 'mouse' };
+        canvas.dispatchEvent(new PointerEvent('pointermove', o));
+        canvas.dispatchEvent(new MouseEvent('mousemove', o));
+      });
+
+      // The server stopped or the computer slept: say so and come back by itself
+      let open = 0, seen = false, lost = 0, busy = false;
+      const Native = window.WebSocket;
+      window.WebSocket = new Proxy(Native, { construct(T, a) {
+        const s = Reflect.construct(T, a);
+        s.addEventListener('open', () => { open++; seen = true; lost = 0; s.was = true; });
+        s.addEventListener('close', () => { if (s.was) open--; if (open < 1) lost = lost || Date.now(); });
+        return s;
+      } });
+      setInterval(() => {
+        if (open > 0 || !lost || Date.now() - lost < 3000) return;
+        el('lost').hidden = false;
+        if (busy) return;
+        busy = true;
+        const probe = new Native('ws://' + location.hostname + ':4011', 'binary');
+        probe.onopen = () => { probe.close(); location.reload(); };
+        probe.onclose = () => { setTimeout(() => { busy = false; }, 2000); };
+      }, 1000);
+    })();
+  </script>
