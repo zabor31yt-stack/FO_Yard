@@ -1,5 +1,13 @@
 # FOnline · Двор и карьер
 
+[Движок Цвета](https://github.com/cvet/fonline/tree/5469504a5f1f513cad441760cbfeba78654034b1) подключён как подмодуль. Скачать вместе с движком без полной истории
+
+```sh
+git clone --branch main --depth 1 --recurse-submodules --shallow-submodules https://github.com/zabor31yt-stack/FO_Yard.git
+```
+
+Для существующего клона выполните `git submodule update --init --recursive`. ZIP с GitHub не содержит движок.
+
 Прототип Codex на базе FOnline. Ветка `main` содержит исходники версии с браузерным управлением, ветка `mac` — вариант для macOS.
 
 Клиент на Linux передаёт картинку в браузер через viewer.cjs. Для него нужен Node.js с модулем ws и запущенный графический клиент. Инструкции для Mac находятся в [ветке mac](../../tree/mac).

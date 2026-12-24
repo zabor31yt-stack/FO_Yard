@@ -1,6 +1,0 @@
-{
-    global:
-        FO_BakeResources;
-    local:
-        *;
-};
