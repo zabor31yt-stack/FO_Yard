@@ -83,14 +83,15 @@ jobs:
         with: {name: parts}
       - uses: actions/download-artifact@v4
         with: {name: mac-server, path: out}
-      - run: python3 web/pack.py --client Build/client --server out/FOMM_ServerHeadless --page-server out/page-server --baking Build/linux/Baking --out "Yard and Quarry"
-      - name: Play it for real in Chrome
+      - run: python3 web/pack.py --client Build/client --server out/FOMM_ServerHeadless --page-server out/page-server --baking Build/linux/Baking --out yard-demo-mac
+      - name: Play a copy for real in Chrome
         run: |
           npm install --no-save --silent playwright-core@1
-          node web/check.cjs "Yard and Quarry"
-      - run: tar -czf yard-demo.tar.gz "Yard and Quarry"
+          cp -R yard-demo-mac /tmp/copy
+          chmod -R a-x+X /tmp/copy
+          node web/check.cjs /tmp/copy
       - uses: actions/upload-artifact@v4
-        with: {name: yard-demo-mac, path: yard-demo.tar.gz, retention-days: 30}
+        with: {name: yard-demo-mac, path: yard-demo-mac, retention-days: 30}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: check, path: check/, if-no-files-found: ignore, retention-days: 7}

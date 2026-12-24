@@ -1,5 +1,8 @@
   <style>
     html, body { overflow: hidden; overscroll-behavior: none; background: #0c0c0a !important; color: #d2c89e; font: 14px/1.4 monospace; }
+    /* the engine never makes its picture bigger than the canvas; on a dense screen the page does it */
+    #game-shell { inset: 0 !important; width: 100% !important; height: 100% !important; }
+    #canvas { width: 100% !important; height: 100% !important; }
     #canvas { image-rendering: pixelated; outline: none; touch-action: none; }
     #bar { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 4px; padding: 4px; background: #171710e6; border: 1px solid #665e49; }
     #bar button, #start button { font: inherit; color: #e7d6a1; background: #34332a; border: 1px solid #70674d; padding: 6px 9px; cursor: pointer; white-space: nowrap; }

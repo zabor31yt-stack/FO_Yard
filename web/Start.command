@@ -2,6 +2,7 @@
 # Starts the game on this computer and opens it in the browser. Close this window to stop the game.
 cd "$(dirname "$0")/game" || exit 1
 command -v xattr >/dev/null && xattr -dr com.apple.quarantine .. 2>/dev/null
+chmod +x server page-server
 fail() { echo; echo "$*"; [ -n "$DEMO_TEST" ] || read -r -p "Press Enter to close. "; exit 1; }
 busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 for port in 4010 4011 8090; do busy $port && fail "Port $port is busy. Close the other game window and start again."; done
