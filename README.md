@@ -12,7 +12,13 @@
 2. Скачать внизу страницы сборки `yard-demo-mac` в «Загрузки».
 3. Выполнить на Mac `mac/install.sh`. Он берёт из «Загрузок» самую новую версию, ссылка остаётся прежней.
 
-Если менялись только правила, карты или картинки, минуты GitHub не нужны. На Linux собрать `BakeResources` и `web/package-client.sh`, сложить `Baking` и `web` (без `FOMM_Client.*`) в `yard-update.zip`, положить в «Загрузки» и выполнить на Mac `mac/update.sh`. Программы остаются прежними; если новая версия не запустится, вернётся старая.
+Если менялись только правила, карты или картинки, минуты GitHub не нужны. На Linux собрать `BakeResources` и `web/package-client.sh`, сложить `Baking`, `web` (без `FOMM_Client.*`) и `mac/update.sh` в папку `yard-update`, сжать в `yard-update.zip`. На Mac файл должен лежать в «Загрузках», команда одна:
+
+```sh
+cd ~/Downloads && { [ -d yard-update ] || unzip -q yard-update.zip; } && bash yard-update/update.sh
+```
+
+ Программы остаются прежними; если новая версия не запустится, вернётся старая.
 
 Выключить: `launchctl bootout gui/$(id -u)/local.yard`. Включить снова: ещё раз `mac/install.sh`.
 
