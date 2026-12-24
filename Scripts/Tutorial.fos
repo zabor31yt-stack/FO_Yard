@@ -4,13 +4,22 @@ namespace Tutorial
 ///@ Property Critter Common int32 SuppliesCollected Mutable PublicSync Persistent
 ///@ Property Player Server string TutorialAccount Mutable Persistent
 
-///@ Property Critter Common int32 RaiderHP Mutable PublicSync
+///@ Property Critter Common int32 Life Mutable PublicSync
+///@ Property Critter Common int32 Ap Mutable PublicSync
+///@ Property Critter Server int32 Spot Mutable
+///@ Property Critter Server mpos Nest Mutable
+///@ Property Critter Server mpos Chase Mutable
+///@ Property Critter Server nanotime Busy Mutable
+///@ Property Critter Server nanotime Angry Mutable
+///@ Property Critter Server nanotime Hurt Mutable
+///@ Property Critter Server nanotime Healed Mutable
 ///@ Property Critter Common int32 Caps Mutable PublicSync Persistent
 ///@ Property Critter Common int32 Tails Mutable PublicSync Persistent
 ///@ Property Critter Common int32 Rounds Mutable PublicSync Persistent
-///@ RemoteCall Server FirePistol(mpos target, bool loot)
+///@ RemoteCall Server FirePistol(ident target, bool loot)
 ///@ RemoteCall Server Travel()
 ///@ RemoteCall Client ShotResult(int32 hp)
+///@ RemoteCall Client Shot(ident shooter, ident target, int32 hp, int32 damage)
 ///@ RemoteCall Server EnterWorld()
 ///@ RemoteCall Server CollectSupply()
 ///@ RemoteCall Server FinishSmoke()
@@ -30,13 +39,43 @@ namespace Tutorial
 const hstring Pit = "Quarry".hstr();
 const hstring Bug = "QuarryScorpion".hstr();
 const hstring Enemy = "YardRaider".hstr();
-const mpos nest = mpos(37,45);
+const mpos nest = mpos(52,70);
 const hstring PlayerPid = "TutorialPlayer".hstr();
 const hstring GuidePid = "TutorialGuide".hstr();
 const hstring SupplyPid = "TutorialSupply".hstr();
 const hstring LocationPid = "TutorialLocation".hstr();
 const hstring MapPid = "TutorialMap".hstr();
 const int TimespanMillisecondsPlace = 2;
+// Pixels per second at which the frames of the figure were drawn: feet do not slide
+const int WalkPace = 86;
+// The large radscorpion has half the pace of a man and never runs
+const int BugPace = 43;
+const int RunPace = 256;
+// The rules and the numbers of the fight follow The Life After (github.com/cvet/fonline-tla): Scripts/Combat.fos,
+// Parameters.fos, AiSettings.fos, Critters/RaiderMale.focr and LargeRadscorpion.focr. What is simpler here is listed in README
+const int GunRange = 25;
+const int GunCost = 5;
+const int StingCost = 3;
+// A full bar of action points comes back in seven seconds, Combat.ApRegeneration
+const int ApTime = 7000;
+const int Tick = 250;
+const int LookNear = 4;
+
+// Life, armour class, threshold and resistance, action points, skill, free distance of the eyes
+int LifeOf(hstring who) { return who==Bug ? 26 : who==Enemy ? 60 : 50; }
+int ArmourOf(hstring who) { return who==Bug ? 5 : who==Enemy ? 23 : 9; }
+int ThresholdOf(hstring who) { return who==PlayerPid ? 0 : 2; }
+int ResistanceOf(hstring who) { return who==Enemy ? 25 : 0; }
+int PointsOf(hstring who) { return who==Bug ? 7 : 9; }
+int SkillOf(hstring who) { return who==Bug ? 75 : 90; }
+
+// Every hex beyond twelve takes four percent, every hex closer gives four; the armour class comes off
+int Chance(hstring from, hstring to, int distance)
+{
+    int chance=SkillOf(from)-ArmourOf(to);
+    if (from!=Bug) chance-=(distance-12)*4;
+    return chance<5 ? 5 : chance>95 ? 95 : chance;
+}
 
 timespan Milliseconds(int value)
 {
@@ -50,12 +89,52 @@ void InitServer()
 {
     Game.OnStart.Subscribe(OnServerStart);
     Game.OnCritterStopMoving.Subscribe(OnStop);
+    Game.OnPlayerLogout.Subscribe(OnPlayerLogout);
+    Game.OnPlayerMoveCritter.Subscribe(OnPlayerMove);
 }
 
 [[Event]]
 void OnStop(Critter cr)
 {
     Game.Log("yard_arrival=" + cr.Hex.x + "," + cr.Hex.y);
+}
+
+// The client asks for a pace, the server allows only the two real ones
+[[Event]]
+EventResult OnPlayerMove(Player player, Critter cr, int& speed)
+{
+    if (cr.Life <= 0) return EventResult::StopChain;
+    speed = speed > (WalkPace + RunPace) / 2 ? RunPace : WalkPace;
+    return EventResult::ContinueChain;
+}
+
+// Whoever closes the page takes the figure off the map
+[[Event]]
+void OnPlayerLogout(Player player)
+{
+    Critter? left = player.GetControlledCritter();
+    if (left == null) return;
+    player.SwitchCritter(null);
+    left.MakeControllable(false);
+    Game.DestroyCritter(left);
+    Game.Log("yard_player_out");
+}
+
+// Nearest free hex, ring by ring
+bool FreeHex(Map map, mpos near, mpos& hex)
+{
+    for (int reach=0;reach<12;reach++) {
+        for (int dy=-reach;dy<=reach;dy++) {
+            for (int dx=-reach;dx<=reach;dx++) {
+                mpos cell=mpos(near.x+dx,near.y+dy);
+                if (!map.IsHexValid(cell) || Game.GetDistance(near,cell)!=reach || !map.IsHexMovable(cell)) continue;
+                if (map.GetCrittersOnHex(cell,CritterFindType::Any).length()!=0) continue;
+                hex=cell;
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 [[Event]]
@@ -71,11 +150,134 @@ void OnServerStart()
         hstring[] mapPids = {MapPid,Pit};
         Location yard = Game.CreateLocation(LocationPid, mapPids);
         Map map = yard.GetMapByIndex(0);
-        map.AddCritter(GuidePid, mpos(44, 41), mdir(0));
+        map.AddCritter(GuidePid, mpos(64,61), mdir(0));
         SpawnEnemy(map);
         SpawnBugs(yard.GetMapByIndex(1));
-        map.AddItem(mpos(38, 41), SupplyPid);
+        map.AddItem(mpos(58,61), SupplyPid);
+        Game.StartTimeEvent(Milliseconds(Tick), Milliseconds(Tick), Think);
     }
+}
+
+bool KeepClosed(Critter cr, Item? gag)
+{
+    return false;
+}
+
+// Damage of one attack, 0 is a miss. The hero loads hollow points (double damage, resistance +25),
+// the raider armour piercing ones (half damage, resistance -25); the pistol itself gives 5 to 12
+int Strike(Critter from, Critter to)
+{
+    hstring who=from.ProtoId;
+    hstring whom=to.ProtoId;
+    if (Game.Random(1,100)>Chance(who,whom,Game.GetDistance(from.Hex,to.Hex))) return 0;
+    int damage=who==Bug ? Game.Random(1,8) : who==Enemy ? Game.Random(5,12)/2 : Game.Random(5,12)*2;
+    int resistance=ResistanceOf(whom)+(who==Bug ? 0 : who==Enemy ? -25 : 25);
+    if (resistance<0) resistance=0;
+    damage=(damage-ThresholdOf(whom))*(100-resistance)/100;
+    if (damage<0) damage=0;
+    to.Life=damage<to.Life ? to.Life-damage : 0;
+    return damage;
+}
+
+void Rest(Critter cr)
+{
+    int full=PointsOf(cr.ProtoId)*100;
+    if (cr.Ap>=full) return;
+    int more=cr.Ap+full*Tick/ApTime;
+    cr.Ap=more<full ? more : full;
+}
+
+// Everybody on the map sees who struck whom; damage 0 is a miss
+void Tell(Map map, Critter from, Critter to, int damage)
+{
+    auto crowd=map.GetCritters(PlayerPid,CritterFindType::Any);
+    for (int i=0;i<crowd.length();i++) {
+        Player? viewer=crowd[i].GetPlayer();
+        if (viewer!=null) viewer.ClientCall.Shot(from.Id,to.Id,to.Life,damage);
+    }
+}
+
+// Four times a second: enemies look around, come closer, strike; heroes heal and come back
+[[TimeEvent]] [[Async]]
+void Think()
+{
+    Location loc=Game.GetLocations(LocationPid)[0];
+    Game.Sync(loc);
+    Map yard=loc.GetMapByIndex(0);
+    Map pit=loc.GetMapByIndex(1);
+    Game.Sync(array<Entity> = {loc,yard,pit});
+    nanotime now=Game.GetPrecisionTime();
+    for (int m=0;m<2;m++) {
+        Map map=m==0 ? yard : pit;
+        auto heroes=map.GetCritters(PlayerPid,CritterFindType::Any);
+        auto mobs=map.GetCritters(m==0 ? Enemy : Bug,CritterFindType::Any);
+        for (int i=0;i<mobs.length();i++) Act(map,mobs[i],heroes,now);
+        for (int i=0;i<heroes.length();i++) Recover(yard,heroes[i],now);
+    }
+}
+
+void Act(Map map, Critter mob, Critter[] heroes, nanotime now)
+{
+    if (mob.Life<=0) return;
+    Rest(mob);
+    if (now<mob.Busy) return;
+    bool bug=mob.ProtoId==Bug;
+    // an enemy that is in a fight follows much further than it sees
+    int sight=now<mob.Angry ? 60 : bug ? 7 : 9;
+    int best=-1;
+    int near=sight+1;
+    for (int i=0;i<heroes.length();i++) {
+        if (heroes[i].Life<=0) continue;
+        int away=Game.GetDistance(mob.Hex,heroes[i].Hex);
+        if (away<near) { near=away; best=i; }
+    }
+    if (best<0) {
+        // nobody left to fight: it calms down, heals and goes home
+        mob.Life=LifeOf(mob.ProtoId);
+        mob.Angry=now;
+        if (mob.Hex!=mob.Nest && !mob.IsMoving()) mob.MoveToHex(mob.Nest,0,bug ? BugPace : WalkPace,KeepClosed);
+        return;
+    }
+    Critter hero=heroes[best];
+    mpos block;
+    // the raider does not waste a shot with less than forty percent
+    bool reach=bug ? near<=1 : near<=GunRange && Chance(Enemy,PlayerPid,near)>=40 && map.TraceShootableLine(mob.Hex,hero.Hex,block);
+    if (reach) {
+        if (mob.IsMoving()) mob.StopMoving();
+        int cost=(bug ? StingCost : GunCost)*100;
+        if (mob.Ap<cost) return;
+        mob.Ap-=cost;
+        mob.SetDir(Game.GetDirection(mob.Hex,hero.Hex));
+        int damage=Strike(mob,hero);
+        // the time of the movement itself
+        mob.Busy=now+Milliseconds(1200);
+        mob.Angry=now+Milliseconds(45000);
+        hero.Hurt=now;
+        Tell(map,mob,hero,damage);
+        Game.Log("hero_hp=" + hero.Life);
+        if (hero.Life==0) hero.StopMoving();
+        return;
+    }
+    if (mob.IsMoving() && mob.Chase==hero.Hex) return;
+    mob.Chase=hero.Hex;
+    mob.MoveToHex(hero.Hex,bug ? 1 : LookNear,bug ? BugPace : WalkPace,KeepClosed);
+}
+
+void Recover(Map yard, Critter hero, nanotime now)
+{
+    if (hero.Life<=0) {
+        mpos hex;
+        if (now<hero.Hurt+Milliseconds(5000) || !FreeHex(yard,mpos(61,61),hex)) return;
+        hero.Life=LifeOf(PlayerPid);
+        hero.Ap=PointsOf(PlayerPid)*100;
+        hero.TransferToMap(yard,hex,mdir(0));
+        Game.Log("hero_back");
+        return;
+    }
+    Rest(hero);
+    if (hero.Life>=LifeOf(PlayerPid) || now<hero.Hurt+Milliseconds(6000) || now<hero.Healed+Milliseconds(500)) return;
+    hero.Healed=now;
+    hero.Life+=1;
 }
 
 void RunContentTest()
@@ -89,11 +291,11 @@ void RunContentTest()
     hstring[] mapPids = {MapPid};
     Location location = Game.CreateLocation(LocationPid, mapPids);
     Map map = location.GetMapByIndex(0);
-    verify(map.Size.width == 82 && map.Size.height == 82, "Tutorial map size changed unexpectedly");
-    verify(map.WorkHex == mpos(41, 41), "Tutorial map work hex changed unexpectedly");
+    verify(map.Size.width == 122 && map.Size.height == 122, "Tutorial map size changed unexpectedly");
+    verify(map.WorkHex == mpos(61,61), "Tutorial map work hex changed unexpectedly");
 
-    map.AddCritter(GuidePid, mpos(44, 41), mdir(0));
-    map.AddItem(mpos(38, 41), SupplyPid);
+    map.AddCritter(GuidePid, mpos(64,61), mdir(0));
+    map.AddItem(mpos(58,61), SupplyPid);
     verify(map.GetCritters(GuidePid, CritterFindType::Any).length() == 1, "Tutorial guide spawn failed");
     verify(map.GetItems(SupplyPid).length() == 1, "Tutorial supply spawn failed");
 
@@ -104,38 +306,58 @@ void RunContentTest()
 [[ServerRemoteCall]] [[Async]]
 void EnterWorld(Player unloginedPlayer)
 {
+    if (unloginedPlayer.GetControlledCritter() != null) return;
     Location location = Game.GetLocations(LocationPid)[0];
     Game.Sync(unloginedPlayer, location);
     Map map = location.GetMapByIndex(0);
+    mpos hex;
+    if (!FreeHex(map, mpos(61,61), hex)) return;
+
+    // Log in first: a broken attempt fails here, before any figure exists. A guest leaves no record behind
+    unloginedPlayer.SetName("Player");
+    Player player = Game.LoginPlayerToTempSession(unloginedPlayer);
     Critter playerCritter = Game.CreateCritter(PlayerPid, true);
-    Game.Sync(array<Entity> = {unloginedPlayer, location, map, playerCritter});
-    int slot = int(map.GetCritters(PlayerPid, CritterFindType::Any).length());
-    playerCritter.TransferToMap(map, mpos(41, 41 + slot % 12), mdir(0));
-    Game.Log("yard_occupancy=" + (slot + 1));
-    unloginedPlayer.SetName("Player" + slot);
-    unloginedPlayer.TutorialAccount = "tutorial" + slot;
-    Player player = Game.LoginPlayerToNewRecord(unloginedPlayer);
     Game.Sync(array<Entity> = {player, location, map, playerCritter});
+    if (player.IsDestroyed) {
+        playerCritter.MakeControllable(false);
+        Game.DestroyCritter(playerCritter);
+        return;
+    }
+    playerCritter.Life = LifeOf(PlayerPid);
+    playerCritter.Ap = PointsOf(PlayerPid)*100;
+    playerCritter.TransferToMap(map, hex, mdir(0));
     player.SwitchCritter(playerCritter);
     player.ClientCall.WorldReady(SupplyPid);
+    Game.Log("yard_occupancy=" + map.GetCritters(PlayerPid, CritterFindType::Any).length());
 
     Game.Log("tutorial_server_world_ready");
 }
 
 void SpawnEnemy(Map map)
 {
-    Critter mob = map.AddCritter(Enemy,nest,mdir(3));
-    mob.RaiderHP = 60;
+    mpos hex;
+    if (map.GetCritters(Enemy,CritterFindType::Any).length()!=0 || !FreeHex(map,nest,hex)) return;
+    Critter mob = map.AddCritter(Enemy,hex,mdir(3));
+    mob.Life = LifeOf(Enemy);
+    mob.Ap = PointsOf(Enemy)*100;
+    mob.Nest = hex;
 }
 
+// Each place in the quarry keeps its own scorpion
 void SpawnBugs(Map map)
 {
-    mpos[] spots = {mpos(37,45),mpos(46,42),mpos(41,36)};
+    mpos[] spots = {mpos(52,70),mpos(70,52),mpos(56,50)};
     for (int i=0;i<3;i++) {
-        if (map.GetCrittersOnHex(spots[i],CritterFindType::Any).length()==0) {
-            Critter bug = map.AddCritter(Bug,spots[i],mdir(0));
-            bug.RaiderHP=40;
-        }
+        bool alive=false;
+        auto bugs=map.GetCritters(Bug,CritterFindType::Any);
+        for (int j=0;j<bugs.length();j++) if (bugs[j].Spot==i) alive=true;
+        mpos hex;
+        if (alive || !FreeHex(map,spots[i],hex)) continue;
+        Critter bug = map.AddCritter(Bug,hex,mdir(0));
+        bug.Life=LifeOf(Bug);
+        bug.Ap=PointsOf(Bug)*100;
+        bug.Nest=hex;
+        bug.Spot=i;
     }
 }
 
@@ -143,7 +365,7 @@ void SpawnBugs(Map map)
 void Travel(Player player)
 {
     Critter? hero = player.GetControlledCritter();
-    if (hero==null) return;
+    if (hero==null || hero.Life<=0) return;
     Location loc=Game.GetLocations(LocationPid)[0];
     Game.Sync(array<Entity> = {player,hero,loc});
     Map? current=hero.GetMap();
@@ -151,7 +373,10 @@ void Travel(Player player)
     Game.Sync(array<Entity> = {player,hero,loc,current});
     Map next=loc.GetMapByIndex(current.ProtoId==Pit ? 0 : 1);
     Game.Sync(array<Entity> = {player,hero,loc,current,next});
-    hero.TransferToMap(next,mpos(41,41),mdir(0));
+    mpos hex;
+    if (!FreeHex(next,mpos(61,61),hex)) return;
+    hero.StopMoving();
+    hero.TransferToMap(next,hex,mdir(0));
     Game.Log("travel=" + next.ProtoId.str);
 }
 
@@ -176,25 +401,24 @@ void Respawn()
     SpawnEnemy(map);
 }
 
-///@ Property Player Server nanotime LastShot Mutable
 [[ServerRemoteCall]]
 [[Async]]
-void FirePistol(Player player, mpos target, bool loot)
+void FirePistol(Player player, ident target, bool loot)
 {
     Critter? hero = player.GetControlledCritter();
-    if (hero == null || hero.IsMoving() || target.x>=76 || target.y>=76) return;
+    if (hero == null || hero.Life<=0) return;
     Map? map = hero.GetMap();
     if (map == null) return;
     Game.Sync(player, map);
-    auto mobs = map.GetCrittersOnHex(target,CritterFindType::Any);
-    if (mobs.length()==0) return;
-    Critter mob = mobs[0];
+    Critter? found = map.GetCritter(target);
+    if (found == null) return;
+    Critter mob = found;
     Game.Sync(array<Entity> = {player,map,hero,mob});
-    if ((mob.ProtoId != Enemy && mob.ProtoId != Bug) || mob.Hex != target) return;
+    if (mob.ProtoId != Enemy && mob.ProtoId != Bug) return;
     bool bug=mob.ProtoId==Bug;
     if (loot) {
-        if (mob.RaiderHP!=0) return;
-        if (Game.GetDistance(hero,target)>2) { player.ClientCall.ShotResult(-2); return; }
+        if (mob.Life!=0) return;
+        if (Game.GetDistance(hero,mob.Hex)>2) { player.ClientCall.ShotResult(-2); return; }
         if (bug) hero.Tails+=1;
         else { hero.Caps+=18; hero.Rounds+=6; }
         player.ClientCall.ShotResult(bug ? -3 : -4);
@@ -204,36 +428,44 @@ void FirePistol(Player player, mpos target, bool loot)
         else Game.StartTimeEvent(Milliseconds(12000),Respawn);
         return;
     }
-    if (mob.RaiderHP<=0) return;
+    if (mob.Life<=0) return;
+    if (hero.IsMoving()) hero.StopMoving();
     mpos block;
-    if (Game.GetDistance(hero,mob.Hex)>12 || !map.TraceShootableLine(hero.Hex,mob.Hex,block)) {
+    if (Game.GetDistance(hero,mob.Hex)>GunRange || !map.TraceShootableLine(hero.Hex,mob.Hex,block)) {
+        Game.Log("no_shot=" + hero.Hex.x + "," + hero.Hex.y + " to " + mob.Hex.x + "," + mob.Hex.y + " stop " + block.x + "," + block.y);
         player.ClientCall.ShotResult(-1);
         return;
     }
+    if (hero.Ap<GunCost*100) { player.ClientCall.ShotResult(-5); return; }
+    hero.Ap-=GunCost*100;
     nanotime now=Game.GetPrecisionTime();
-    if (now < player.LastShot + Milliseconds(1100)) { player.ClientCall.ShotResult(-5); return; }
-    player.LastShot = now;
+    hero.Hurt=now;
     hero.SetDir(Game.GetDirection(hero.Hex,mob.Hex));
-    mob.RaiderHP -= 20;
-    Game.Log("raider_hp=" + mob.RaiderHP);
-    player.ClientCall.ShotResult(mob.RaiderHP);
-    if (mob.RaiderHP <= 0) {
-        mob.ModelName = bug ? "art/critters/sting.frm".hstr() : "art/critters/fallen.frm".hstr();
+    int damage=Strike(hero,mob);
+    // a hit stops it for a moment, DamageHitDelay
+    if (damage>0) {
+        mob.StopMoving();
+        if (mob.Busy<now+Milliseconds(500)) mob.Busy=now+Milliseconds(500);
     }
+    // the others of its kind nearby join in
+    auto pack=map.GetCritters(mob.ProtoId,CritterFindType::Any);
+    for (int i=0;i<pack.length();i++) if (Game.GetDistance(pack[i].Hex,mob.Hex)<=26) pack[i].Angry=now+Milliseconds(45000);
+    Game.Log("mob_hp=" + mob.Life);
+    Tell(map,hero,mob,damage);
 }
 
 [[ServerRemoteCall]]
 void CollectSupply(Player player)
 {
     Critter? chosen = player.GetControlledCritter();
-    if (chosen==null) return;
+    if (chosen==null || chosen.Life<=0) return;
     Map? area=chosen.GetMap();
     if (area==null || area.ProtoId==Pit) {
         player.ClientCall.SupplyCollected(-1);
         return;
     }
 
-    if (Game.GetDistance(chosen, mpos(38,41)) > 4) {
+    if (Game.GetDistance(chosen, mpos(58,61)) > 4) {
         player.ClientCall.SupplyCollected(-1);
         return;
     }
@@ -274,21 +506,45 @@ string StatusText = "Connecting...";
 int CollectedCount = 0;
 uint panel = 0;
 uint cross = 0;
+uint[] white = {};
+uint[] red = {};
+uint blank = 0;
+bool wasDead=false;
+uint lamp = 0;
+int tries=0;
+nanotime retryAt;
+ident[] noteWho = {};
+string[] noteText = {};
+nanotime[] noteTime = {};
 int pan=0;
 int panSpeed=0;
 int lastPan=0;
 bool browserAim=false;
+bool shiftHeld=false;
+bool alwaysRun=false;
+nanotime lastClick;
+ipos lastPos;
+int cursorShown=0;
+bool centre=false;
+bool mouseSeen=false;
+mpos routeFrom;
+mpos routeTo;
+int routeSteps=0;
+nanotime routeAt;
 uint outline = 0;
 uint hand = 0;
 uint lookIcon = 0;
 bool inspect = false;
 bool hasGoal = false;
 mpos goal;
-mpos pendingHex;
+ident pendingId;
 int pending=0;
 nanotime pendingUntil;
 
 
+
+bool Fighter(Critter cr) { return cr.ProtoId==Enemy || cr.ProtoId==Bug; }
+bool Dead(Critter cr) { return cr.Life<=0 && cr.ProtoId!=GuidePid; }
 
 [[Event]]
 void SelectPose(Critter cr, CritterStateAnim& state, CritterActionAnim& action, AbstractItem? item,
@@ -297,21 +553,18 @@ void SelectPose(Critter cr, CritterStateAnim& state, CritterActionAnim& action, 
     state = CritterStateAnim(1);
     if (context == CritterAnimationContext::Action) return;
     bool walk = context == CritterAnimationContext::Moving || context == CritterAnimationContext::MovingBack;
-    action = CritterActionAnim(walk ? (movingSpeed >= 180 ? 3 : 2) : 1);
-    flags = walk ? CritterAnimationFlags::Movement : CritterAnimationFlags::Freeze;
-    speed = 1.0f;
+    action = CritterActionAnim(Dead(cr) ? 9 : walk ? (movingSpeed >= 180 ? 3 : 2) : 1);
+    flags = walk && !Dead(cr) ? CritterAnimationFlags::Movement : CritterAnimationFlags::Freeze;
+    // the scorpion moves its legs as slowly as it goes
+    speed = walk && cr.ProtoId==Bug ? 0.67f : 1.0f;
 }
 
 [[Event]]
 void SelectSprite(hstring model, CritterStateAnim state, CritterActionAnim action, uint& sprite)
 {
-    if (model.str=="art/critters/sting.frm" || model.str=="art/critters/fallen.frm" || model.str=="art/critters/stalker.frm") {
-        sprite=Game.LoadMapSprite(model.str);
-        return;
-    }
-    string name = model.str == "art/critters/hmlthraa.frm" ? "hmlthr" : (model.str == "art/critters/hmmetlaa.frm" ? "hmmetl" : "hmjmps");
+    string name = model.str == "art/critters/hmlthraa.frm" ? "hmlthr" : (model.str == "art/critters/hmmetlaa.frm" ? "hmmetl" : (model.str == "art/critters/mascrpaa.frm" ? "mascrp" : "hmjmps"));
     int a = int(action);
-    string suffix = a==2 ? "ab" : a==3 ? "at" : a==4 ? "hj" : a==5 ? "ao" : a==6 ? "hh" : a==7 ? "hi" : "aa";
+    string suffix = a==2 ? "ab" : a==3 ? "at" : a==4 ? "hj" : a==5 ? "ao" : a==6 ? "hh" : a==7 ? "hi" : a==8 ? "ba" : a==9 ? "zz" : a==10 ? "aq" : "aa";
     sprite = Game.LoadMapSprite("art/critters/" + name + suffix + ".frm");
 }
 
@@ -327,6 +580,37 @@ void InitClient()
     Game.OnKeyDown.Subscribe(OnKeyDown);
     Game.OnKeyUp.Subscribe(OnKeyUp);
     Game.OnMouseDown.Subscribe(OnMouse);
+    Game.OnInputLost.Subscribe(OnInputLost);
+    Game.OnMouseMove.Subscribe(OnMouseMove);
+}
+
+// Until the first move the pointer counts as the top left corner, and the camera would run there
+[[Event]]
+void OnMouseMove(ipos offset)
+{
+    mouseSeen=true;
+}
+
+// The window lost the keyboard: nothing may stay pressed
+[[Event]]
+void OnInputLost()
+{
+    pan=0;
+    shiftHeld=false;
+}
+
+// The page around the game shows the cursor and the buttons, it listens to these lines
+void TellPage()
+{
+    Game.Log("yard|aim|" + (browserAim ? 1 : 0));
+    Game.Log("yard|run|" + (alwaysRun ? 1 : 0));
+}
+
+void ShowCursor(int kind)
+{
+    if (kind==cursorShown) return;
+    cursorShown=kind;
+    Game.Log("yard|cursor|" + kind);
 }
 
 [[Event]]
@@ -352,6 +636,17 @@ void OnMapLoaded()
     hand = Game.LoadSprite("art/intrface/hand.frm");
     lookIcon = Game.LoadSprite("art/intrface/lookn.frm");
     panel = Game.LoadSprite("art/intrface/iface.frm");
+    blank = Game.LoadSprite("art/intrface/numblank.frm");
+    lamp = Game.LoadSprite("art/intrface/hlgrn.frm");
+    if (white.length()==0) {
+        for (int i=0;i<10;i++) {
+            white.insertLast(Game.LoadSprite("art/intrface/numw" + i + ".frm"));
+            red.insertLast(Game.LoadSprite("art/intrface/numr" + i + ".frm"));
+        }
+    }
+    noteWho.resize(0);
+    noteText.resize(0);
+    noteTime.resize(0);
     MapLoaded = true;
     hasGoal=false;
     pending=0;
@@ -361,7 +656,12 @@ void OnMapLoaded()
     panSpeed=0;
 
     cross=Game.LoadSprite("art/intrface/crossuse.frm");
-    StatusText = "Click to move. Space: collect the signal cache.";
+    StatusText = "Click to move";
+    browserAim=false;
+    routeSteps=0;
+    routeTo=mpos(0,0);
+    centre=true;
+    TellPage();
     Game.Log("tutorial_client_map_loaded");
     MaybeRunAutomation();
 }
@@ -402,14 +702,22 @@ void MaybeRunAutomation()
     }
 }
 
+// The panel stays in the middle of the bottom edge of any window
+ipos PanelPos()
+{
+    isize view=ScreenSize;
+    return ipos((view.width-640)/2,view.height-99);
+}
+
 bool OverPanel(ipos pt)
 {
-    return pt.y >= 669 && pt.x >= 192 && pt.x < 832;
+    ipos at=PanelPos();
+    return pt.y>=at.y && pt.x>=at.x && pt.x<at.x+640;
 }
 
 bool OverCache(ipos pt)
 {
-    ipos a = CurMap.GetHexScreenPos(mpos(38,41));
+    ipos a = CurMap.GetHexScreenPos(mpos(58,61));
     return pt.x >= a.x-15 && pt.x <= a.x+15 && pt.y >= a.y-29 && pt.y <= a.y+2;
 }
 
@@ -420,15 +728,67 @@ void ShotResult(int32 hp)
     if (hp==-2) { StatusText="Loot: within 2 hex"; return; }
     if (hp==-3) { StatusText="+1 tail"; return; }
     if (hp==-4) { StatusText="+18 caps +6 ammo"; return; }
-    if (hp==-5) { StatusText="Reloading"; return; }
-    if (hp < 0) { StatusText = "No clear shot"; return; }
-    StatusText = hp == 0 ? "Down. Loot nearby" : "Hit! -20 HP";
-    Chosen.Animate(CritterStateAnim(1),CritterActionAnim(6));
-    Chosen.Animate(CritterStateAnim(1),CritterActionAnim(4),null,true);
-    Chosen.Animate(CritterStateAnim(1),CritterActionAnim(7),null,true);
-    auto targets = CurMap.GetCritters(Enemy,CritterFindType::Any);
-    if (hp>0 && targets.length()>0)
-        targets[0].Animate(CritterStateAnim(1),CritterActionAnim(5));
+    if (hp==-5) { StatusText="Not enough AP"; return; }
+    // both have moved meanwhile: come closer and try again
+    if (tries<8 && pending==0 && !hasGoal) {
+        tries+=1;
+        pending=4;
+        retryAt=Game.GetPrecisionTime()+Milliseconds(300);
+        pendingUntil=retryAt+Milliseconds(5000);
+        return;
+    }
+    StatusText = "No clear shot";
+}
+
+[[ClientRemoteCall]]
+void Shot(ident shooter, ident target, int32 hp, int32 damage)
+{
+    if (!HasCurMap) return;
+    Critter? from=CurMap.GetCritter(shooter);
+    Critter? to=CurMap.GetCritter(target);
+    if (from!=null) {
+        if (from.ProtoId==Bug) from.Animate(CritterStateAnim(1),CritterActionAnim(10));
+        else {
+            from.Animate(CritterStateAnim(1),CritterActionAnim(6));
+            from.Animate(CritterStateAnim(1),CritterActionAnim(4),null,true);
+            from.Animate(CritterStateAnim(1),CritterActionAnim(7),null,true);
+        }
+        if (from.IsChosen) StatusText=damage<=0 ? "Missed" : hp<=0 ? "Down. Loot nearby" : "Hit: -" + damage + " HP";
+    }
+    if (to==null) return;
+    noteWho.insertLast(target);
+    noteText.insertLast(damage>0 ? "-" + damage : "MISS");
+    noteTime.insertLast(Game.GetPrecisionTime());
+    if (to.IsChosen) StatusText=damage>0 ? (from!=null && from.ProtoId==Bug ? "Stung: -" : "Shot: -") + damage + " HP" : "Missed you";
+    if (hp<=0) { to.StopAnim(); to.Animate(CritterStateAnim(1),CritterActionAnim(8)); }
+    // a hit does not break a step or a shot
+    else if (damage>0 && !to.IsMoving() && !to.IsAnimPlaying()) to.Animate(CritterStateAnim(1),CritterActionAnim(5));
+}
+
+// Numbers that fly up from whoever was struck
+void ShowNotes()
+{
+    nanotime now=Game.GetPrecisionTime();
+    for (int i=int(noteWho.length())-1;i>=0;i--) {
+        Critter? cr=CurMap.GetCritter(noteWho[i]);
+        if (cr==null || now>noteTime[i]+Milliseconds(900)) {
+            noteWho.removeAt(i);
+            noteText.removeAt(i);
+            noteTime.removeAt(i);
+            continue;
+        }
+        int step=0;
+        while (step<9 && now>noteTime[i]+Milliseconds(100*(step+1))) step++;
+        ipos p=Feet(cr);
+        Game.DrawText(noteText[i],ipos(p.x+12,p.y-60-step*3),isize(60,20),noteText[i]=="MISS" ? ucolor(210,200,158,255) : cr.IsChosen ? ucolor(255,84,62,255) : ucolor(255,218,100,255),TextFormat(FontType::Default,FontFlag::Bordered,0));
+    }
+}
+
+// Where the figure stands right now, also between two hexes
+ipos Feet(Critter cr)
+{
+    ipos p=CurMap.GetHexScreenPos(cr.Hex);
+    return ipos(p.x+cr.HexOffset.x,p.y+cr.HexOffset.y);
 }
 
 uint64 lastIdle = 0;
@@ -439,11 +799,11 @@ void ShowActors()
     for (int i=0;i<actors.length();i++) {
         Critter actor = actors[i];
         if (actor.ProtoId == Enemy || actor.ProtoId == Bug) {
-            ipos p = CurMap.GetHexScreenPos(actor.Hex);
-            Game.DrawText(actor.RaiderHP==0 ? "LOOT" : (actor.ProtoId==Bug ? "SCORP " : "RAIDER ") + actor.RaiderHP + " HP",ipos(p.x-35,p.y-(actor.RaiderHP==0 ? 45 : actor.ProtoId==Bug ? 65 : 85)),isize(130,20),ucolor(255,104,75,255),TextFormat(FontType::Default,FontFlag::Bordered,0));
+            ipos p = Feet(actor);
+            Game.DrawText(actor.Life==0 ? "LOOT" : (actor.ProtoId==Bug ? "SCORP " : "RAIDER ") + actor.Life + " HP",ipos(p.x-35,p.y-(actor.Life==0 ? 45 : actor.ProtoId==Bug ? 90 : 85)),isize(130,20),ucolor(255,104,75,255),TextFormat(FontType::Default,FontFlag::Bordered,0));
         }
-        if (actor.ProtoId==Bug || (actor.ProtoId==Enemy && actor.RaiderHP==0)) continue;
-        if (now != lastIdle && now % 12 == uint64(actor.ProtoId==Enemy ? 4 : actor.IsChosen ? 0 : 8) && !actor.IsMoving() && !actor.IsAnimPlaying())
+        if (Dead(actor)) continue;
+        if (now != lastIdle && now % 12 == uint64(Fighter(actor) ? 4 : actor.IsChosen ? 0 : 8) && !actor.IsMoving() && !actor.IsAnimPlaying())
             actor.Animate(CritterStateAnim(1),CritterActionAnim(1));
     }
     lastIdle = now;
@@ -457,9 +817,9 @@ Critter? Target(ipos pt)
     for (int i=0;i<actors.length();i++) {
         Critter a=actors[i];
         if (a.ProtoId!=Enemy && a.ProtoId!=Bug) continue;
-        ipos p=CurMap.GetHexScreenPos(a.Hex);
-        int w=a.RaiderHP==0 ? 28 : 16;
-        if (pt.x>=p.x-w && pt.x<=p.x+w && pt.y<=p.y+3 && pt.y>=p.y-(a.RaiderHP==0 ? 36 : 55)) return a;
+        ipos p=Feet(a);
+        int w=a.Life==0 ? 28 : 16;
+        if (pt.x>=p.x-w && pt.x<=p.x+w && pt.y<=p.y+3 && pt.y>=p.y-(a.Life==0 ? 36 : 55)) return a;
     }
     return null;
 }
@@ -472,6 +832,19 @@ int RouteLength(mpos hex)
     return distance > 0 ? distance : -1;
 }
 
+// The pointer asks on every frame, the way is counted only when something moved
+int PointerRoute(mpos hex)
+{
+    nanotime now=Game.GetPrecisionTime();
+    if (hex!=routeTo || Chosen.Hex!=routeFrom || now>routeAt) {
+        routeTo=hex;
+        routeFrom=Chosen.Hex;
+        routeAt=now+Milliseconds(300);
+        routeSteps=RouteLength(hex);
+    }
+    return routeSteps;
+}
+
 void PointerFeedback()
 {
     ipos pt = Game.MousePos;
@@ -481,33 +854,44 @@ void PointerFeedback()
         pending=0;
         StatusText="Route interrupted";
     }
-    if (pending!=0 && !Chosen.IsMoving()) {
+    if (pending==4 && Game.GetPrecisionTime()>retryAt) {
+        pending=0;
+        Critter? again=CurMap.GetCritter(pendingId);
+        if (again!=null && again.Life>0) Interact(again.Hex,1,false);
+    }
+    if (pending==1 && Chosen.IsMoving()) {
+        Critter? aim=CurMap.GetCritter(pendingId);
+        if (aim!=null && CanShoot(aim.Hex)) { Chosen.StopMove(); hasGoal=false; }
+    }
+    // a click without action points waits until they come back
+    if (pending!=0 && pending!=4 && !Chosen.IsMoving() && (pending!=1 || Chosen.Ap>=GunCost*100)) {
         int task=pending;
         pending=0;
         if (task==3) CurPlayer.ServerCall.CollectSupply();
-        else CurPlayer.ServerCall.FirePistol(pendingHex,task==2);
+        else CurPlayer.ServerCall.FirePistol(pendingId,task==2);
     }
     if (hasGoal) {
         ipos target = CurMap.GetHexScreenPos(goal);
         Game.DrawSprite(outline, ipos(target.x-16,target.y-8), ucolor(255,255,255,255), false);
     }
+    ShowCursor(OverPanel(pt) ? 2 : browserAim ? 3 : 1);
     if (OverPanel(pt)) return;
     mpos hex;
     if (!CurMap.GetHexAtScreenPos(pt,hex)) return;
-    bool cache = CurMap.ProtoId!=Pit && (OverCache(pt) || hex == mpos(38,41));
-    if (cache) hex = mpos(38,41);
+    bool cache = CurMap.ProtoId!=Pit && (OverCache(pt) || hex == mpos(58,61));
+    if (cache) hex = mpos(58,61);
     ipos center = CurMap.GetHexScreenPos(hex);
-    int n = RouteLength(hex);
+    int n = PointerRoute(hex);
     string caption = n < 0 ? "X" : (n == 0 ? "YOU" : "" + n);
     ucolor color = n < 0 ? ucolor(255,84,62,255) : ucolor(164,255,126,255);
     Critter? targetMob=Target(pt);
     if (targetMob!=null && !inspect) {
-        bool loot=targetMob.RaiderHP==0;
+        bool loot=targetMob.Life==0;
         int dist=Game.GetDistance(Chosen.Hex,targetMob.Hex);
-        caption=loot ? (dist>2 ? "Walk & loot" : "Take all") : (dist>12 ? "Out of range" : "Fire");
+        caption=loot ? (dist>2 ? "Walk & loot" : "Take all") : (!CanShoot(targetMob.Hex) ? "Walk & fire" : Chance(PlayerPid,targetMob.ProtoId,dist) + "%");
         color=loot ? gold : ucolor(255,110,88,255);
-        if (!loot && !browserAim) Game.DrawSprite(cross,ipos(pt.x-10,pt.y-10),ucolor(255,255,255,255),false);
-        else if (loot) Game.DrawSprite(hand,ipos(pt.x-10,pt.y-10),gold,false);
+        if (!loot) ShowCursor(3);
+        else Game.DrawSprite(hand,ipos(pt.x+10,pt.y+12),gold,false);
         Game.DrawText(caption,ipos(pt.x+17,pt.y-14),isize(125,20),color,TextFormat(FontType::Default,FontFlag::Bordered,0));
         return;
     } else if (browserAim) {
@@ -522,7 +906,8 @@ void PointerFeedback()
         color = gold;
     }
     Game.DrawSprite(outline, ipos(center.x-16, center.y-8), ucolor(255,255,255,255), false);
-    int x = center.x < 18 ? 2 : (center.x > 895 ? 875 : center.x-6);
+    int right = ScreenSize.width-149;
+    int x = center.x < 18 ? 2 : (center.x > right ? right : center.x-6);
     int y = center.y < 38 ? center.y+16 : center.y-31;
     if (inspect || cache) {
         Game.DrawSprite(inspect ? lookIcon : hand, ipos(x,y), isize(24,18), gold, true, false);
@@ -532,11 +917,22 @@ void PointerFeedback()
     Game.DrawText(caption, ipos(x,y), isize(140,21), color, style);
 }
 
+// Nothing stands between the hero and the target
+bool CanShoot(mpos target)
+{
+    int far=Game.GetDistance(Chosen.Hex,target);
+    if (far>GunRange) return false;
+    mpos end=target;
+    CurMap.GetHexInPath(Chosen.Hex,end,0.0f,0);
+    return end==target;
+}
+
 // Find the shortest reachable approach to a body or container.
 void Interact(mpos target, int task, bool run)
 {
-    int reach=task==2 ? 2 : 4;
-    if (task!=1 && Game.GetDistance(Chosen.Hex,target)>reach) {
+    int reach=task==3 ? 4 : 2;
+    // without a clear shot the hero walks up and fires from the first good place, as in The Life After
+    if (task==1 ? !CanShoot(target) : Game.GetDistance(Chosen.Hex,target)>reach) {
         int best=10000;
         for (int dx=-reach;dx<=reach;dx++) {
             for (int dy=-reach;dy<=reach;dy++) {
@@ -550,25 +946,40 @@ void Interact(mpos target, int task, bool run)
         hasGoal=true;
         StatusText="Approaching";
         Chosen.StopAnim();
-        Chosen.MoveToHex(goal,ipos(0,0),run ? 256 : 86);
+        Chosen.MoveToHex(goal,ipos(0,0),run ? RunPace : WalkPace);
     }
     else if (Chosen.IsMoving()) {
         Chosen.StopMove();
         hasGoal=false;
     }
-    pendingHex=target;
     pending=task;
     pendingUntil=Game.GetPrecisionTime()+Milliseconds(45000);
 }
 
 [[Event]]
 void OnMouse(MouseButton button)
-{ HandleMouse(button); }
+{
+    if (button==MouseButton::Right && browserAim) { browserAim=false; TellPage(); return; }
+    if (button==MouseButton::Left && HasChosen && HasCurMap) {
+        ipos pt=Game.MousePos;
+        // a miss with the sight on must not send the hero for a walk
+        if (browserAim && Target(pt)==null) return;
+        nanotime now=Game.GetPrecisionTime();
+        int dx=pt.x-lastPos.x;
+        int dy=pt.y-lastPos.y;
+        bool fast=shiftHeld || alwaysRun || (now<lastClick+Milliseconds(375) && dx*dx+dy*dy<289);
+        lastClick=now;
+        lastPos=pt;
+        if (fast) { HandleMouse(MouseButton::Middle); return; }
+    }
+    HandleMouse(button);
+}
 
 void HandleMouse(MouseButton button)
 {
-    if (!HasChosen || !HasCurMap || Settings.Tutorial.Automation) return;
+    if (!HasChosen || !HasCurMap || Dead(Chosen) || Settings.Tutorial.Automation) return;
     pending=0;
+    tries=0;
     if (button == MouseButton::Right) {
         inspect = !inspect;
         return;
@@ -578,24 +989,25 @@ void HandleMouse(MouseButton button)
     if (OverPanel(Game.MousePos)) return;
     Critter? target=Target(Game.MousePos);
     if (target!=null) {
-        Interact(target.Hex,target.RaiderHP==0 ? 2 : 1,button==MouseButton::Middle);
+        pendingId=target.Id;
+        Interact(target.Hex,target.Life==0 ? 2 : 1,button==MouseButton::Middle);
         return;
     }
     if (CurMap.ProtoId!=Pit && OverCache(Game.MousePos)) {
-        Interact(mpos(38,41),3,button==MouseButton::Middle);
+        Interact(mpos(58,61),3,button==MouseButton::Middle);
         return;
     }
     mpos destination;
     if (!CurMap.GetHexAtScreenPos(Game.MousePos, destination)) return;
-    if (CurMap.ProtoId!=Pit && destination == mpos(38,41)) {
-        Interact(mpos(38,41),3,button==MouseButton::Middle);
+    if (CurMap.ProtoId!=Pit && destination == mpos(58,61)) {
+        Interact(mpos(58,61),3,button==MouseButton::Middle);
         return;
     }
     if (RouteLength(destination) <= 0) return;
     if (Chosen.IsAnimPlaying()) Chosen.StopAnim();
     goal = destination;
     hasGoal = true;
-    Chosen.MoveToHex(destination, ipos(0, 0), button == MouseButton::Middle ? 256 : 86);
+    Chosen.MoveToHex(destination, ipos(0, 0), button == MouseButton::Middle ? RunPace : WalkPace);
     StatusText = "";
 }
 
@@ -607,6 +1019,7 @@ int Direction(KeyCode key)
 [[Event]]
 void OnKeyUp(KeyCode key)
 {
+    if (key==KeyCode::Lshift || key==KeyCode::Rshift) shiftHeld=false;
     pan &= ~Direction(key);
 }
 
@@ -615,16 +1028,30 @@ void OnKeyDown(KeyCode key, string text)
 {
     if (!HasChosen || !HasCurMap) return;
     pan |= Direction(key);
-    if (key==KeyCode::A || key==KeyCode::Z) { browserAim=key==KeyCode::A; inspect=false; }
+    if (key==KeyCode::Lshift || key==KeyCode::Rshift) shiftHeld=true;
+    if (key==KeyCode::A) { browserAim=!browserAim; inspect=false; TellPage(); }
+    if (key==KeyCode::R) { alwaysRun=!alwaysRun; TellPage(); }
+    if (key==KeyCode::Escape) { browserAim=false; inspect=false; TellPage(); }
     if (key==KeyCode::F) {
         inspect=false;
         if (Target(Game.MousePos)!=null) HandleMouse(MouseButton::Left);
         else StatusText="No target";
     }
     if (key==KeyCode::Home) { panSpeed=0; lastPan=0; CurMap.ManualScroll=ScrollDirection::None; CurMap.MoveScreenToHex(Chosen.Hex,ipos16(0,0),110,true); }
-    if (key==KeyCode::M) { pending=0; CurPlayer.ServerCall.Travel(); }
+    if (key==KeyCode::M && !Dead(Chosen)) { pending=0; CurPlayer.ServerCall.Travel(); }
     if (key == KeyCode::Space && MapLoaded && !Settings.Tutorial.Automation) {
         CurPlayer.ServerCall.CollectSupply();
+    }
+}
+
+// Three digits of a panel counter
+void Counter(ipos at, int value, bool alarm)
+{
+    int part=100;
+    for (int i=0;i<3;i++) {
+        int digit=(value/part)%10;
+        Game.DrawSprite(alarm ? red[digit] : white[digit],ipos(at.x+i*9,at.y),ucolor(255,255,255,255),false);
+        part/=10;
     }
 }
 
@@ -632,38 +1059,74 @@ void OnKeyDown(KeyCode key, string text)
 void OnRenderIface()
 {
     if (HasCurMap) {
+        // the map does not follow the size of the window by itself; the hero goes back to the middle
+        isize window=ScreenSize;
+        isize shown=CurMap.GetScreenSize();
+        if (shown.width!=window.width || shown.height!=window.height) {
+            CurMap.SetScreenSize(window);
+            centre=true;
+        }
         if (HasChosen) {
+            if (centre) {
+                centre=false;
+                CurMap.MoveScreenToHex(Chosen.Hex,ipos16(0,0),0,false);
+            }
             ipos pt=CurMap.GetHexScreenPos(Chosen.Hex);
             float[] center={float(pt.x+Chosen.HexOffset.x),float(pt.y-29+Chosen.HexOffset.y)};
             Game.SetEffectScriptValues(EffectType::GenericSprite,0,0,center);
-            if (pan!=0) {
-                lastPan=pan;
+            // the camera moves when the pointer touches the edge of the window
+            isize view=ScreenSize;
+            ipos mouse=Game.MousePos;
+            int scroll=pan;
+            if (mouseSeen) {
+                if (mouse.x<8) scroll|=1;
+                if (mouse.x>=view.width-8) scroll|=2;
+                if (mouse.y<8) scroll|=4;
+                if (mouse.y>=view.height-8) scroll|=8;
+            }
+            if (scroll!=0) {
+                lastPan=scroll;
                 panSpeed=panSpeed<270 ? panSpeed+90 : 360;
             }
             else panSpeed=panSpeed>100 ? panSpeed-100 : 0;
             int dir=panSpeed==0 ? 0 : lastPan;
             // Keep the map centre inside playable terrain while scrolling.
             mpos probe;
-            if ((dir&1)!=0 && !CurMap.GetHexAtScreenPos(ipos(420,384),probe)) dir &= ~1;
-            if ((dir&2)!=0 && !CurMap.GetHexAtScreenPos(ipos(604,384),probe)) dir &= ~2;
-            if ((dir&4)!=0 && !CurMap.GetHexAtScreenPos(ipos(512,300),probe)) dir &= ~4;
-            if ((dir&8)!=0 && !CurMap.GetHexAtScreenPos(ipos(512,468),probe)) dir &= ~8;
+            if ((dir&1)!=0 && !CurMap.GetHexAtScreenPos(ipos(view.width/2-92,view.height/2),probe)) dir &= ~1;
+            if ((dir&2)!=0 && !CurMap.GetHexAtScreenPos(ipos(view.width/2+92,view.height/2),probe)) dir &= ~2;
+            if ((dir&4)!=0 && !CurMap.GetHexAtScreenPos(ipos(view.width/2,view.height/2-84),probe)) dir &= ~4;
+            if ((dir&8)!=0 && !CurMap.GetHexAtScreenPos(ipos(view.width/2,view.height/2+84),probe)) dir &= ~8;
             CurMap.ManualScrollSpeed=(dir&3)!=0 && (dir&12)!=0 ? panSpeed*707/1000 : panSpeed;
             CurMap.ManualScroll=ScrollDirection(dir);
         }
         CurMap.DrawMap();
         if (HasChosen) ShowActors();
-        if (HasChosen && !Settings.Tutorial.Automation) PointerFeedback();
+        if (HasChosen) ShowNotes();
+        if (HasChosen && Dead(Chosen)!=wasDead) {
+            wasDead=!wasDead;
+            Game.Log("yard|dead|" + (wasDead ? 1 : 0));
+            pending=0;
+            hasGoal=false;
+            if (wasDead) ShowCursor(1);
+        }
+        if (HasChosen && !wasDead && !Settings.Tutorial.Automation) PointerFeedback();
+        ipos at=PanelPos();
         if (panel != 0) {
-            Game.DrawSprite(panel, ipos(192,669), ucolor(255,255,255,255), false);
+            Game.DrawSprite(panel, at, ucolor(255,255,255,255), false);
         }
         TextFormat text = TextFormat(FontType::Default, FontFlag::Bordered, 0);
-        Game.DrawText("FOnline  |  " + CollectedCount, ipos(222,700), isize(157,20), ucolor(90,255,112,255), text);
+        Game.DrawText("Supplies  " + CollectedCount, ipos(at.x+30,at.y+31), isize(157,20), ucolor(90,255,112,255), text);
+        if (HasChosen && white.length()==10) {
+            Counter(ipos(at.x+478,at.y+40),Chosen.Life,Chosen.Life*4<=LifeOf(PlayerPid));
+            Counter(ipos(at.x+478,at.y+75),ArmourOf(PlayerPid),false);
+            for (int i=0;i<Chosen.Ap/100;i++) Game.DrawSprite(lamp,ipos(at.x+316+i*9,at.y+14),ucolor(255,255,255,255),false);
+            Game.DrawSprite(blank,ipos(at.x+471,at.y+75),ucolor(255,255,255,255),false);
+        }
         if (HasChosen) {
-            Game.DrawText((CurMap.ProtoId==Pit ? "QUARRY" : "YARD") + "    Caps " + Chosen.Caps + "    Ammo " + Chosen.Rounds + "    Tails " + Chosen.Tails,ipos(370,646),isize(340,21),ucolor(238,214,144,255),text);
-            Game.DrawText("Hex " + Chosen.Hex.x + ", " + Chosen.Hex.y, ipos(222,717), isize(140,20), ucolor(90,255,112,255), text);
+            Game.DrawText((CurMap.ProtoId==Pit ? "QUARRY" : "YARD") + "    Caps " + Chosen.Caps + "    Ammo " + Chosen.Rounds + "    Tails " + Chosen.Tails,ipos(at.x+178,at.y-23),isize(340,21),ucolor(238,214,144,255),text);
+            Game.DrawText("Hex " + Chosen.Hex.x + ", " + Chosen.Hex.y, ipos(at.x+30,at.y+48), isize(140,20), ucolor(90,255,112,255), text);
             if (StatusText != "" && StatusText.length() < 21) {
-                Game.DrawText(StatusText, ipos(222,735), isize(150,20), ucolor(240,194,92,255), text);
+                Game.DrawText(StatusText, ipos(at.x+30,at.y+66), isize(150,20), ucolor(240,194,92,255), text);
             }
         }
     }

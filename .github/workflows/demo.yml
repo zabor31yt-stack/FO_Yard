@@ -1,0 +1,102 @@
+# Builds the demo for an Intel Mac: the game in the browser plus a small server on the same computer.
+# The finished folder is at the bottom of the run page, under Artifacts.
+name: demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/web-client]
+    paths: [.github/workflows/demo.yml, patches/**, web/**, Scripts/**, Content/**, Maps/**, Gallery/**, CMakeLists.txt, generate_config.py]
+concurrency: {group: demo, cancel-in-progress: true}
+permissions:
+  contents: read
+env:
+  CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+  CCACHE_MAXSIZE: 1500M
+  LAUNCHER: -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with: {submodules: true}
+      - uses: actions/cache/restore@v4
+        with: {path: ~/.cache/ccache, key: "browser-${{ github.run_id }}", restore-keys: browser-}
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ccache ninja-build gcc-14 g++-14 binutils-dev libgl-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxfixes-dev libxkbcommon-dev libxtst-dev
+          git clone -q --depth 1 https://github.com/emscripten-core/emsdk ../emsdk
+          ../emsdk/emsdk install "$(cat Engine/ThirdParty/emscripten)" && ../emsdk/emsdk activate "$(cat Engine/ThirdParty/emscripten)"
+      - name: Pack the graphics, maps and scripts
+        # No ccache here: with GCC precompiled headers it returns objects that carry an older commit's build hash.
+        run: |
+          cmake --preset linux -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14
+          cmake --build Build/linux --config Release --target BakeResources --parallel 4
+      - name: Browser client
+        run: |
+          git -C Engine apply ../patches/engine-web-resize.patch
+          source ../emsdk/emsdk_env.sh
+          cmake -S . -B Build/web -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE="$EMSDK/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake" -DFO_BUILD_CLIENT=ON -DFO_BUILD_SERVER=OFF -DFO_BUILD_BAKER=OFF -DFO_UNIT_TESTS=OFF $LAUNCHER
+          cmake --build Build/web --config Release --target FOMM_Client --parallel 4
+          web/package-client.sh "$EMSDK"
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: ~/.cache/ccache, key: "browser-${{ github.run_id }}"}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parts
+          path: |
+            Build/client
+            Build/linux/Baking
+            Workspace/TutorialChannel.*
+          retention-days: 7
+  mac:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+    steps:
+      - uses: actions/checkout@v6
+        with: {submodules: true}
+      - id: engine
+        run: echo "commit=$(git rev-parse HEAD:Engine)" >> "$GITHUB_OUTPUT"
+      # Mac minutes are expensive, so the server is compiled again only when something it is made of has changed.
+      - id: server
+        uses: actions/cache@v4
+        with:
+          path: out
+          key: server-${{ steps.engine.outputs.commit }}-${{ hashFiles('patches/engine-local-demo.patch', 'CMakeLists.txt', 'generate_config.py', 'FOnlineMinimalMultiplayer.fomain', 'Scripts/**', 'SourceExt/**', 'web/page-server.cpp') }}
+      - if: steps.server.outputs.cache-hit != 'true'
+        run: |
+          command -v ninja # comes with the runner; Homebrew has no ready packages for this Mac and compiles them for an hour
+          git -C Engine apply ../patches/engine-local-demo.patch
+          cmake -S . -B Build/mac -G "Ninja Multi-Config" -DFO_BUILD_CLIENT=OFF -DFO_BUILD_SERVER=ON -DFO_BUILD_BAKER=OFF -DFO_UNIT_TESTS=OFF
+          cmake --build Build/mac --config Release --target FOMM_ServerHeadless --parallel 4
+          clang++ -std=c++17 -O2 web/page-server.cpp -o Build/mac/page-server
+          mkdir out && cp Build/mac/Binaries/Server-*/FOMM_ServerHeadless Build/mac/page-server out/
+      - uses: actions/upload-artifact@v4
+        with: {name: mac-server, path: out, retention-days: 7}
+  demo:
+    needs: [browser, mac]
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with: {submodules: true}
+      - uses: actions/download-artifact@v4
+        with: {name: parts}
+      - uses: actions/download-artifact@v4
+        with: {name: mac-server, path: out}
+      - run: python3 web/pack.py --client Build/client --server out/FOMM_ServerHeadless --page-server out/page-server --baking Build/linux/Baking --out yard-demo-mac
+      - uses: actions/upload-artifact@v4
+        with: {name: yard-demo-mac, path: yard-demo-mac, retention-days: 30}
+      - name: Play a copy for real in Chrome
+        run: |
+          npm install --no-save --silent playwright-core@1
+          cp -R yard-demo-mac /tmp/copy
+          chmod -R a-x+X /tmp/copy
+          node web/check.cjs /tmp/copy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: check, path: check/, if-no-files-found: ignore, retention-days: 7}

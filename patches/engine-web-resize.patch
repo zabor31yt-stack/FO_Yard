@@ -1,0 +1,20 @@
+diff --git a/Source/Common/WebRelated.cpp b/Source/Common/WebRelated.cpp
+index f4c6cf7..741ecd5 100644
+--- a/Source/Common/WebRelated.cpp
++++ b/Source/Common/WebRelated.cpp
+@@ -360,10 +360,15 @@ extern "C"
+ 
+         if (settings.Web.AutoResize) {
+             auto& screen_state {FO_NAMESPACE GetApp()->ScreenState};
++            const auto old_size {screen_state.Size};
+             FO_NAMESPACE WebRelated::ApplyWindowSettings(settings, screen_state);
+ 
+             const auto screen_width {screen_state.Size.width};
+             const auto screen_height {screen_state.Size.height};
++
++            // The settings above already wrote the new size, and SetScreenSize skips a size that is not new:
++            // the picture would keep the old size and be stretched. Let it see the change
++            screen_state.Size = old_size;
+             const auto screen_size {FO_NAMESPACE GetApp()->MainWindow.GetScreenSize()};
+ 
+             if (screen_size.width != screen_width || screen_size.height != screen_height) {
