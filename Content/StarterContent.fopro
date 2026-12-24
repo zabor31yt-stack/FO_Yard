@@ -531,6 +531,6 @@ $Text russ = "Налётчик"
 [ProtoCritter]
 $Name = QuarryScorpion
 LookDistance = 40
-ModelName = art/critters/stalker.frm
+ModelName = art/critters/mascrpaa.frm
 $Text engl = "Scorpion"
 $Text russ = "Скорпион"

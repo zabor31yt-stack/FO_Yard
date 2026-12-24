@@ -13,6 +13,10 @@
     #start h1 { margin: 0 0 8px; font-size: 20px; letter-spacing: 3px; }
     #start p { margin: 0 0 14px; }
     #lost { position: fixed; inset: auto 0 0; z-index: 9; padding: 12px; text-align: center; background: #6b2a1a; color: #ffe9cf; }
+    #dead { position: fixed; inset: 0; z-index: 4; display: grid; place-content: center; text-align: center; gap: 8px; background: #2a0500a6; pointer-events: none; animation: dim 1.2s; }
+    #dead b { font-size: 44px; letter-spacing: 8px; color: #ff543e; }
+    #dead span { font-size: 16px; color: #ffe9cf; }
+    @keyframes dim { from { opacity: 0; } }
     [hidden] { display: none !important; }
   </style>
   <div id="bar">
@@ -24,10 +28,11 @@
   </div>
   <div id="start"><section>
     <h1>YARD / QUARRY</h1>
-    <p>Click: walk. Double click or Shift + click: run.<br>Arrow keys or window edges: move the camera.<br>Click an enemy: shoot. Right button: look around.<br>Click a body or the crate: walk up and take.</p>
+    <p>Click: walk. Double click or Shift + click: run.<br>Arrow keys or window edges: move the camera.<br>Click an enemy: shoot. They shoot and sting back.<br>Right button: look around.<br>Click a body or the crate: walk up and take.</p>
     <button type="button" id="play">Play full screen</button>
     <button type="button" id="window">Play in the window</button>
   </section></div>
+  <div id="dead" role="status" hidden><b>YOU DIED</b><span>Back in the yard in a few seconds</span></div>
   <div id="lost" hidden>Connection lost. Is the game server still running? Trying again...</div>
   <script>
     (function () {
@@ -70,9 +75,9 @@
       // The game tells the page about the cursor and the buttons through its log
       const log = console.log;
       console.log = function (line) {
-        const m = typeof line === 'string' && /yard\|(cursor|aim|run)\|(\d)/.exec(line);
+        const m = typeof line === 'string' && /yard\|(cursor|aim|run|dead)\|(\d)/.exec(line);
         if (!m) return log.apply(console, arguments);
-        if (m[1] === 'cursor') show(+m[2]); else el(m[1]).setAttribute('aria-pressed', String(m[2] === '1'));
+        if (m[1] === 'cursor') show(+m[2]); else if (m[1] === 'dead') el('dead').hidden = m[2] !== '1'; else el(m[1]).setAttribute('aria-pressed', String(m[2] === '1'));
       };
 
       function press(code) {
