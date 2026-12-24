@@ -278,6 +278,9 @@ int pan=0;
 int panSpeed=0;
 int lastPan=0;
 bool browserAim=false;
+bool shiftHeld=false;
+nanotime lastClick;
+ipos lastPos;
 uint outline = 0;
 uint hand = 0;
 uint lookIcon = 0;
@@ -492,6 +495,7 @@ void PointerFeedback()
         Game.DrawSprite(outline, ipos(target.x-16,target.y-8), ucolor(255,255,255,255), false);
     }
     if (OverPanel(pt)) return;
+    if (browserAim) Game.DrawSprite(cross,ipos(pt.x-10,pt.y-10),ucolor(255,255,255,255),false);
     mpos hex;
     if (!CurMap.GetHexAtScreenPos(pt,hex)) return;
     bool cache = CurMap.ProtoId!=Pit && (OverCache(pt) || hex == mpos(38,41));
@@ -563,7 +567,21 @@ void Interact(mpos target, int task, bool run)
 
 [[Event]]
 void OnMouse(MouseButton button)
-{ HandleMouse(button); }
+{
+    if (button==MouseButton::Right && browserAim) { browserAim=false; return; }
+    if (button==MouseButton::Left) {
+        ipos pt=Game.MousePos;
+        if (browserAim && HasCurMap && Target(pt)==null) return;
+        nanotime now=Game.GetPrecisionTime();
+        int dx=pt.x-lastPos.x;
+        int dy=pt.y-lastPos.y;
+        bool fast=shiftHeld || (now<lastClick+Milliseconds(375) && dx*dx+dy*dy<289);
+        lastClick=now;
+        lastPos=pt;
+        if (fast) { HandleMouse(MouseButton::Middle); return; }
+    }
+    HandleMouse(button);
+}
 
 void HandleMouse(MouseButton button)
 {
@@ -607,6 +625,7 @@ int Direction(KeyCode key)
 [[Event]]
 void OnKeyUp(KeyCode key)
 {
+    if (key==KeyCode::Lshift || key==KeyCode::Rshift) shiftHeld=false;
     pan &= ~Direction(key);
 }
 
@@ -614,8 +633,9 @@ void OnKeyUp(KeyCode key)
 void OnKeyDown(KeyCode key, string text)
 {
     if (!HasChosen || !HasCurMap) return;
+    if (key==KeyCode::Lshift || key==KeyCode::Rshift) shiftHeld=true;
     pan |= Direction(key);
-    if (key==KeyCode::A || key==KeyCode::Z) { browserAim=key==KeyCode::A; inspect=false; }
+    if (key==KeyCode::A || key==KeyCode::Z) { browserAim=key==KeyCode::A && !browserAim; inspect=false; }
     if (key==KeyCode::F) {
         inspect=false;
         if (Target(Game.MousePos)!=null) HandleMouse(MouseButton::Left);
@@ -636,8 +656,14 @@ void OnRenderIface()
             ipos pt=CurMap.GetHexScreenPos(Chosen.Hex);
             float[] center={float(pt.x+Chosen.HexOffset.x),float(pt.y-29+Chosen.HexOffset.y)};
             Game.SetEffectScriptValues(EffectType::GenericSprite,0,0,center);
-            if (pan!=0) {
-                lastPan=pan;
+            ipos mouse=Game.MousePos;
+            int scroll=pan;
+            if (mouse.x<10) scroll|=1;
+            if (mouse.x>=1014) scroll|=2;
+            if (mouse.y<10) scroll|=4;
+            if (mouse.y>=758) scroll|=8;
+            if (scroll!=0) {
+                lastPan=scroll;
                 panSpeed=panSpeed<270 ? panSpeed+90 : 360;
             }
             else panSpeed=panSpeed>100 ? panSpeed-100 : 0;

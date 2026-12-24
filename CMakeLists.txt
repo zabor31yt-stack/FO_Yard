@@ -132,3 +132,7 @@ foreach(t CommonLib ClientLib ServerLib BakerLib AngelScriptScripting AppHeadles
  endif()
 endforeach()
 target_precompile_headers(EssentialsLib PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:BasicCore.h>")
+
+# Resolve output paths for either Intel or Apple Silicon.
+file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/client-$<CONFIG>.path" CONTENT "$<TARGET_FILE:FOMM_Client>\n")
+file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/server-$<CONFIG>.path" CONTENT "$<TARGET_FILE:FOMM_ServerHeadless>\n")
