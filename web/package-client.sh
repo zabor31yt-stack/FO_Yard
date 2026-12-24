@@ -2,7 +2,7 @@
 # Joins the browser client with the packed resources. Usage: web/package-client.sh EMSDK_FOLDER
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export FO_EMSDK=$1
+export FO_EMSDK=$1 FO_WORKSPACE=$(dirname "$1")
 hash=$(cat Build/linux/Baking/Resources.build-hash)
 rm -rf Build/in Build/client Build/client-raw
 mkdir -p Build/in/Binaries
