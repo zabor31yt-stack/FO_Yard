@@ -1,0 +1,35 @@
+# Installs the desktop icon on a real Mac from the last demo and checks that it starts and stops the game.
+name: icon
+on:
+  push:
+    branches: [claude/web-client]
+    paths: [mac/**, .github/workflows/icon.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  icon:
+    runs-on: macos-26-intel
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with: {name: yard-demo-mac, run-id: 51537709860, github-token: "${{ github.token }}", path: zip/yard-demo-mac}
+      - run: |
+          mkdir -p ~/Downloads && (cd zip/yard-demo-mac && zip -qr ~/Downloads/yard-demo-mac.zip .)
+          up() { curl -fs -o /dev/null http://localhost:8090/ && nc -z 127.0.0.1 4011; }
+          await() { for i in $(seq 60); do if "$@"; then return 0; fi; sleep 0.5; done; echo "failed: $*"; cat ~/Library/Application\ Support/Yard/start.log; ps ax | grep -i yard; screencapture -x shot.png || true; exit 1; }
+          down() { ! up && ! pgrep -f Yard/Start.command >/dev/null && ! nc -z 127.0.0.1 4011; }
+          bash mac/install-icon.sh
+          await up; echo "ok   the icon starts the game"
+          sleep 8; screencapture -x shot.png || true
+          open ~/Desktop/Yard.app; sleep 3; [ "$(pgrep -f Yard/Start.command | wc -l)" -eq 1 ]; echo "ok   a second click does not start a second game"
+          osascript -e 'tell application id "com.apple.finder" to activate' || true
+          osascript -e "quit app \"$HOME/Desktop/Yard.app\""
+          await down; echo "ok   quitting stops the game"
+          open ~/Desktop/Yard.app; await up; echo "ok   it starts again"
+          bash mac/install-icon.sh; await up; echo "ok   installing again works"
+          ls -la@ ~/Desktop/Yard.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: icon-shot, path: shot.png, if-no-files-found: ignore, retention-days: 7}
