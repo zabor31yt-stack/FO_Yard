@@ -1,0 +1,31 @@
+# Builds the game server for the Mac demo. The game itself runs in the browser.
+name: mac-server
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/web-client]
+    paths: [.github/workflows/mac-server.yml, patches/**]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 75
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+    steps:
+      - uses: actions/checkout@v6
+        with: {submodules: true}
+      - run: git -C Engine apply ../patches/engine-macos15.patch
+      - run: |
+          command -v ninja || brew install ninja
+          cmake -S . -B Build/mac -G "Ninja Multi-Config" -DFO_BUILD_CLIENT=OFF -DFO_BUILD_SERVER=ON -DFO_BUILD_BAKER=OFF -DFO_UNIT_TESTS=OFF
+      - run: cmake --build Build/mac --config Release --target FOMM_ServerHeadless --parallel 4
+      - run: |
+          file Build/mac/Binaries/Server-*/FOMM_ServerHeadless
+          otool -L Build/mac/Binaries/Server-*/FOMM_ServerHeadless
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-server
+          path: Build/mac/Binaries/Server-*/FOMM_ServerHeadless
+          retention-days: 14
