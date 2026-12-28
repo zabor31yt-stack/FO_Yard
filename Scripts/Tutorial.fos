@@ -96,6 +96,8 @@ void InitServer()
 [[Event]]
 void OnStop(Critter cr)
 {
+    // enemies stop too, the log is about the heroes
+    if (cr.ProtoId!=PlayerPid) return;
     Game.Log("yard_arrival=" + cr.Hex.x + "," + cr.Hex.y);
 }
 

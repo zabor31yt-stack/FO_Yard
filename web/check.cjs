@@ -32,34 +32,7 @@ async function join(browser, seen) {
     let stops = count(/yard_arrival=/g)
     await one.mouse.click(640 + 128, 360 + 48)
     await until('a click walks', () => count(/yard_arrival=/g) > stops)
-    const second = [], two = await join(browser, second)
-    await until('the second player has a hero of his own', () => log().includes('yard_occupancy=2'))
-    await sleep(500); await one.screenshot({ path: out + '/2-two-players.png' })
-    await two.close()
-    await until('a closed tab takes the hero away', () => log().includes('yard_player_out'), 90000)
-    await one.click('[data-key=KeyM]')
-    await until('the quarry opens', () => log().includes('travel=Quarry'))
-    await sleep(2500); await one.screenshot({ path: out + '/3-quarry.png' })
-    // scorpions stand about eleven hexes away: one is shot at from afar, comes over and stings
-    const hp = () => +(log().match(/hero_hp=(\d+)/g) || ['=50']).pop().split('=')[1]
-    // the pointer goes round the hero, F shoots only when an enemy is under it
-    const around = [[0, -20], [32, -20], [16, -36], [48, -20], [-32, -20], [-16, -36], [16, -8], [-16, -8], [32, -40], [-32, -40], [-48, -20], [0, -50]]
-    const hunt = async re => { const from = count(re), end = Date.now() + 90000; while (Date.now() < end) { if (count(/travel=Quarry/g) <= count(/hero_back/g)) await one.keyboard.press('m'); await one.keyboard.press('Home'); await sleep(400); for (const [x, y] of around) { await one.mouse.move(640 + x, 360 + y); await one.keyboard.press('f'); await sleep(120); if (count(re) > from) return true } } return false }
-    const bug = [640 + 378, 360 + 30]
-    await one.mouse.move(...bug); await sleep(200); await one.screenshot({ path: out + '/4-aim.png' }); await one.mouse.click(...bug)
-    await until('a click on an enemy shoots', () => log().includes('mob_hp='))
-    await sleep(500); await one.screenshot({ path: out + '/4-shot.png' })
-    await until('the scorpion comes over and stings', () => hp() < 50, 60000)
-    await sleep(250); await one.screenshot({ path: out + '/4-sting.png' })
-    if (!await hunt(/mob_hp=0/g)) throw new Error('failed: a moving scorpion can be shot')
-    console.log('ok   a moving scorpion can be shot'); await sleep(1500); await one.screenshot({ path: out + '/5-body.png' })
-    if (!await hunt(/loot=QuarryScorpion/g)) throw new Error('failed: the loot can be taken')
-    console.log('ok   the loot can be taken')
-    await one.mouse.move(640, 200)
-    const before = await one.evaluate(() => new Promise(r => { let n = 0, t = performance.now(); requestAnimationFrame(function f(x) { n++; x - t < 3000 ? requestAnimationFrame(f) : r(Math.round(n * 1000 / (x - t))) }) }))
-    console.log('     frames per second here: ' + before)
-    await one.screenshot({ path: out + '/5-loot.png' })
-    await one.mouse.move(1279, 360, { steps: 4 }); await sleep(900); await one.screenshot({ path: out + '/6-camera.png' })
+    // the buttons are tried in the quiet yard: in the quarry the scorpions kill the hero meanwhile
     await one.mouse.move(640, 300); await one.keyboard.press('Home'); await sleep(900)
     await one.keyboard.press('r'); await one.keyboard.press('a'); await sleep(300)
     await until('the page buttons follow the keys', async () => await one.getAttribute('#run', 'aria-pressed') === 'true' && await one.getAttribute('#aim', 'aria-pressed') === 'true')
@@ -94,8 +67,38 @@ async function join(browser, seen) {
     await one.mouse.click(...panel(534, 16)); await sleep(500); await one.screenshot({ path: out + '/7-not-ready.png' })
     if (count(/yard_arrival=/g) !== stops) throw new Error('failed: a click on the panel or the window must not move the hero')
     console.log('ok   clicks on the panel and the window do not move the hero')
-    stops = count(/yard_arrival=/g); await one.mouse.click(400, 560); await sleep(350); await one.screenshot({ path: out + '/7-run.png' })
+    stops = count(/yard_arrival=/g); await one.mouse.click(640 - 128, 360 - 48); await sleep(350); await one.screenshot({ path: out + '/7-run.png' })
     await until('running works', () => count(/yard_arrival=/g) > stops)
+    await one.keyboard.press('r')
+    const second = [], two = await join(browser, second)
+    await until('the second player has a hero of his own', () => log().includes('yard_occupancy=2'))
+    await sleep(500); await one.screenshot({ path: out + '/2-two-players.png' })
+    await two.close()
+    await until('a closed tab takes the hero away', () => log().includes('yard_player_out'), 90000)
+    await one.click('[data-key=KeyM]')
+    await until('the quarry opens', () => log().includes('travel=Quarry'))
+    await sleep(2500); await one.screenshot({ path: out + '/3-quarry.png' })
+    // scorpions stand about eleven hexes away: one is shot at from afar, comes over and stings
+    const hp = () => +(log().match(/hero_hp=(\d+)/g) || ['=50']).pop().split('=')[1]
+    // the pointer goes round the hero, F shoots only when an enemy is under it
+    const around = [[0, -20], [32, -20], [16, -36], [48, -20], [-32, -20], [-16, -36], [16, -8], [-16, -8], [32, -40], [-32, -40], [-48, -20], [0, -50]]
+    const hunt = async re => { const from = count(re), end = Date.now() + 90000; while (Date.now() < end) { if (count(/travel=Quarry/g) <= count(/hero_back/g)) await one.keyboard.press('m'); await one.keyboard.press('Home'); await sleep(400); for (const [x, y] of around) { await one.mouse.move(640 + x, 360 + y); await one.keyboard.press('f'); await sleep(120); if (count(re) > from) return true } } return false }
+    const bug = [640 + 378, 360 + 30]
+    await one.mouse.move(...bug); await sleep(200); await one.screenshot({ path: out + '/4-aim.png' }); await one.mouse.click(...bug)
+    await until('a click on an enemy shoots', () => log().includes('mob_hp='))
+    await sleep(500); await one.screenshot({ path: out + '/4-shot.png' })
+    await until('the scorpion comes over and stings', () => hp() < 50, 60000)
+    await sleep(250); await one.screenshot({ path: out + '/4-sting.png' })
+    if (!await hunt(/mob_hp=0/g)) throw new Error('failed: a moving scorpion can be shot')
+    console.log('ok   a moving scorpion can be shot'); await sleep(1500); await one.screenshot({ path: out + '/5-body.png' })
+    if (!await hunt(/loot=QuarryScorpion/g)) throw new Error('failed: the loot can be taken')
+    console.log('ok   the loot can be taken')
+    await one.mouse.move(640, 200)
+    const before = await one.evaluate(() => new Promise(r => { let n = 0, t = performance.now(); requestAnimationFrame(function f(x) { n++; x - t < 3000 ? requestAnimationFrame(f) : r(Math.round(n * 1000 / (x - t))) }) }))
+    console.log('     frames per second here: ' + before)
+    await one.screenshot({ path: out + '/5-loot.png' })
+    await one.mouse.move(1279, 360, { steps: 4 }); await sleep(900); await one.screenshot({ path: out + '/6-camera.png' })
+    await one.mouse.move(640, 300); await one.keyboard.press('Home'); await sleep(900)
     await one.setViewportSize({ width: 1500, height: 940 }); await sleep(2500); await one.screenshot({ path: out + '/8-bigger-window.png' })
     await one.setViewportSize({ width: 1280, height: 720 }); await sleep(1500)
     await one.mouse.click(...panel(547, 47))
