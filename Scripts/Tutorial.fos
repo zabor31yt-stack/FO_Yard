@@ -540,6 +540,10 @@ mpos goal;
 ident pendingId;
 int pending=0;
 nanotime pendingUntil;
+// The window opened from the panel, by the number of its button, 0 is none
+int openWindow=0;
+int pressedButton=0;
+nanotime pressedAt;
 
 
 
@@ -650,6 +654,7 @@ void OnMapLoaded()
     MapLoaded = true;
     hasGoal=false;
     pending=0;
+    openWindow=0;
     inspect=false;
     pan=0;
     lastPan=0;
@@ -713,6 +718,107 @@ bool OverPanel(ipos pt)
 {
     ipos at=PanelPos();
     return pt.y>=at.y && pt.x>=at.x && pt.x<at.x+640;
+}
+
+// Buttons drawn on the panel picture. The places are pixels of iface.frm, the meaning follows Gui/Game.fogui of The Life After
+const int SwitchButton=1;
+const int InventoryButton=2;
+const int MenuButton=3;
+const int WeaponButton=4;
+const int SkillsButton=5;
+const int MapButton=6;
+const int CharacterButton=7;
+const int PipBoyButton=8;
+const int ButtonCount=8;
+
+ipos ButtonPos(int button)
+{
+    ipos[] places = {ipos(214,2),ipos(213,41),ipos(213,63),ipos(268,28),ipos(519,2),ipos(528,39),ipos(528,58),ipos(528,78)};
+    ipos at=PanelPos();
+    return ipos(at.x+places[button-1].x,at.y+places[button-1].y);
+}
+
+isize ButtonSize(int button)
+{
+    isize[] sizes = {isize(30,30),isize(29,18),isize(29,30),isize(181,62),isize(118,30),isize(38,17),isize(38,17),isize(38,17)};
+    return sizes[button-1];
+}
+
+// At most 20 letters: the line is shown on the green screen of the panel
+string ButtonHint(int button)
+{
+    if (button==InventoryButton) return "Inventory (I)";
+    if (button==WeaponButton) return browserAim ? "Aim off (A)" : "Aim (A)";
+    if (button==MapButton) return "Yard / Quarry (M)";
+    return "Not ready yet";
+}
+
+bool Inside(ipos pt, ipos at, isize size)
+{
+    return pt.x>=at.x && pt.x<at.x+size.width && pt.y>=at.y && pt.y<at.y+size.height;
+}
+
+int ButtonAt(ipos pt)
+{
+    for (int i=1;i<=ButtonCount;i++) if (Inside(pt,ButtonPos(i),ButtonSize(i))) return i;
+    return 0;
+}
+
+const isize WindowSize = isize(280,164);
+
+// Windows stand above the panel and the line with caps and ammo
+ipos WindowPos()
+{
+    ipos at=PanelPos();
+    return ipos(at.x+(640-WindowSize.width)/2,at.y-30-WindowSize.height);
+}
+
+ipos ClosePos()
+{
+    ipos at=WindowPos();
+    return ipos(at.x+WindowSize.width-26,at.y+6);
+}
+
+// The pointer is on the panel or on an open window: the map under them gets no clicks
+bool OverIface(ipos pt)
+{
+    return OverPanel(pt) || (openWindow!=0 && Inside(pt,WindowPos(),WindowSize));
+}
+
+void OpenWindow(int button)
+{
+    openWindow=openWindow==button ? 0 : button;
+    Game.Log("yard|window|" + openWindow);
+}
+
+void ToggleAim()
+{
+    browserAim=!browserAim;
+    inspect=false;
+    TellPage();
+}
+
+void ChangeMap()
+{
+    if (Dead(Chosen)) return;
+    pending=0;
+    CurPlayer.ServerCall.Travel();
+}
+
+void ClickIface(ipos pt)
+{
+    inspect=false;
+    if (!OverPanel(pt)) {
+        if (Inside(pt,ClosePos(),isize(20,20))) OpenWindow(0);
+        return;
+    }
+    int button=ButtonAt(pt);
+    if (button==0) return;
+    pressedButton=button;
+    pressedAt=Game.GetPrecisionTime();
+    if (button==InventoryButton) OpenWindow(button);
+    if (button==WeaponButton) ToggleAim();
+    if (button==MapButton) ChangeMap();
 }
 
 bool OverCache(ipos pt)
@@ -874,8 +980,9 @@ void PointerFeedback()
         ipos target = CurMap.GetHexScreenPos(goal);
         Game.DrawSprite(outline, ipos(target.x-16,target.y-8), ucolor(255,255,255,255), false);
     }
-    ShowCursor(OverPanel(pt) ? 2 : browserAim ? 3 : 1);
-    if (OverPanel(pt)) return;
+    bool iface=OverIface(pt);
+    ShowCursor(iface ? 2 : browserAim ? 3 : 1);
+    if (iface) return;
     mpos hex;
     if (!CurMap.GetHexAtScreenPos(pt,hex)) return;
     bool cache = CurMap.ProtoId!=Pit && (OverCache(pt) || hex == mpos(58,61));
@@ -962,6 +1069,7 @@ void OnMouse(MouseButton button)
     if (button==MouseButton::Right && browserAim) { browserAim=false; TellPage(); return; }
     if (button==MouseButton::Left && HasChosen && HasCurMap) {
         ipos pt=Game.MousePos;
+        if (OverIface(pt)) { ClickIface(pt); return; }
         // a miss with the sight on must not send the hero for a walk
         if (browserAim && Target(pt)==null) return;
         nanotime now=Game.GetPrecisionTime();
@@ -986,7 +1094,7 @@ void HandleMouse(MouseButton button)
     }
     if (button != MouseButton::Left && button != MouseButton::Middle) return;
     if (inspect) { inspect = false; return; }
-    if (OverPanel(Game.MousePos)) return;
+    if (OverIface(Game.MousePos)) return;
     Critter? target=Target(Game.MousePos);
     if (target!=null) {
         pendingId=target.Id;
@@ -1029,16 +1137,17 @@ void OnKeyDown(KeyCode key, string text)
     if (!HasChosen || !HasCurMap) return;
     pan |= Direction(key);
     if (key==KeyCode::Lshift || key==KeyCode::Rshift) shiftHeld=true;
-    if (key==KeyCode::A) { browserAim=!browserAim; inspect=false; TellPage(); }
+    if (key==KeyCode::A) ToggleAim();
     if (key==KeyCode::R) { alwaysRun=!alwaysRun; TellPage(); }
-    if (key==KeyCode::Escape) { browserAim=false; inspect=false; TellPage(); }
+    if (key==KeyCode::Escape) { browserAim=false; inspect=false; openWindow=0; TellPage(); }
+    if (key==KeyCode::I) OpenWindow(InventoryButton);
     if (key==KeyCode::F) {
         inspect=false;
         if (Target(Game.MousePos)!=null) HandleMouse(MouseButton::Left);
         else StatusText="No target";
     }
     if (key==KeyCode::Home) { panSpeed=0; lastPan=0; CurMap.ManualScroll=ScrollDirection::None; CurMap.MoveScreenToHex(Chosen.Hex,ipos16(0,0),110,true); }
-    if (key==KeyCode::M && !Dead(Chosen)) { pending=0; CurPlayer.ServerCall.Travel(); }
+    if (key==KeyCode::M) ChangeMap();
     if (key == KeyCode::Space && MapLoaded && !Settings.Tutorial.Automation) {
         CurPlayer.ServerCall.CollectSupply();
     }
@@ -1053,6 +1162,56 @@ void Counter(ipos at, int value, bool alarm)
         Game.DrawSprite(alarm ? red[digit] : white[digit],ipos(at.x+i*9,at.y),ucolor(255,255,255,255),false);
         part/=10;
     }
+}
+
+void FillRect(ipos at, isize size, ucolor color)
+{
+    int paint=int(color.value);
+    int right=at.x+size.width;
+    int bottom=at.y+size.height;
+    int[] corners = {at.x,at.y,paint, at.x,bottom,paint, right,bottom,paint, right,bottom,paint, right,at.y,paint, at.x,at.y,paint};
+    Game.DrawPrimitive(RenderPrimitiveType::TriangleList,corners);
+}
+
+// The button under the pointer is lighter, the one just pressed is darker
+void ShowButtons(ipos pt)
+{
+    if (pressedButton!=0 && Game.GetPrecisionTime()<pressedAt+Milliseconds(150)) {
+        FillRect(ButtonPos(pressedButton),ButtonSize(pressedButton),ucolor(0,0,0,110));
+        return;
+    }
+    pressedButton=0;
+    int button=ButtonAt(pt);
+    if (button!=0) FillRect(ButtonPos(button),ButtonSize(button),ucolor(255,218,100,45));
+}
+
+void WindowRow(int row, string name, string value)
+{
+    ipos at=WindowPos();
+    TextFormat text = TextFormat(FontType::Default, FontFlag::Bordered, 0);
+    Game.DrawText(name,ipos(at.x+16,at.y+38+row*22),isize(170,20),ucolor(90,255,112,255),text);
+    Game.DrawText(value,ipos(at.x+190,at.y+38+row*22),isize(80,20),ucolor(238,214,144,255),text);
+}
+
+void ShowInventory()
+{
+    WindowRow(0,"10mm pistol","in hand");
+    WindowRow(1,"Ammo","" + Chosen.Rounds);
+    WindowRow(2,"Supplies","" + Chosen.SuppliesCollected);
+    WindowRow(3,"Caps","" + Chosen.Caps);
+    WindowRow(4,"Scorpion tails","" + Chosen.Tails);
+}
+
+void ShowWindow(ipos pt)
+{
+    if (openWindow==0) return;
+    ipos at=WindowPos();
+    TextFormat text = TextFormat(FontType::Default, FontFlag::Bordered, 0);
+    FillRect(ipos(at.x-2,at.y-2),isize(WindowSize.width+4,WindowSize.height+4),ucolor(112,103,77,255));
+    FillRect(at,WindowSize,ucolor(16,20,12,240));
+    Game.DrawText(openWindow==InventoryButton ? "INVENTORY" : "",ipos(at.x+16,at.y+10),isize(200,20),ucolor(255,218,100,255),text);
+    Game.DrawText("X",ipos(ClosePos().x+6,ClosePos().y+4),isize(14,16),Inside(pt,ClosePos(),isize(20,20)) ? ucolor(255,255,255,255) : ucolor(238,214,144,255),text);
+    if (openWindow==InventoryButton) ShowInventory();
 }
 
 [[Event]]
@@ -1114,6 +1273,7 @@ void OnRenderIface()
         if (panel != 0) {
             Game.DrawSprite(panel, at, ucolor(255,255,255,255), false);
         }
+        if (HasChosen) ShowButtons(Game.MousePos);
         TextFormat text = TextFormat(FontType::Default, FontFlag::Bordered, 0);
         Game.DrawText("Supplies  " + CollectedCount, ipos(at.x+30,at.y+31), isize(157,20), ucolor(90,255,112,255), text);
         if (HasChosen && white.length()==10) {
@@ -1125,9 +1285,12 @@ void OnRenderIface()
         if (HasChosen) {
             Game.DrawText((CurMap.ProtoId==Pit ? "QUARRY" : "YARD") + "    Caps " + Chosen.Caps + "    Ammo " + Chosen.Rounds + "    Tails " + Chosen.Tails,ipos(at.x+178,at.y-23),isize(340,21),ucolor(238,214,144,255),text);
             Game.DrawText("Hex " + Chosen.Hex.x + ", " + Chosen.Hex.y, ipos(at.x+30,at.y+48), isize(140,20), ucolor(90,255,112,255), text);
-            if (StatusText != "" && StatusText.length() < 21) {
-                Game.DrawText(StatusText, ipos(at.x+30,at.y+66), isize(150,20), ucolor(240,194,92,255), text);
+            int button=ButtonAt(Game.MousePos);
+            string line=button!=0 ? ButtonHint(button) : StatusText;
+            if (line != "" && line.length() < 21) {
+                Game.DrawText(line, ipos(at.x+30,at.y+66), isize(150,20), ucolor(240,194,92,255), text);
             }
+            ShowWindow(Game.MousePos);
         }
     }
 }
