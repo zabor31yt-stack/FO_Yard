@@ -748,6 +748,8 @@ isize ButtonSize(int button)
 string ButtonHint(int button)
 {
     if (button==InventoryButton) return "Inventory (I)";
+    if (button==CharacterButton) return "Character (C)";
+    if (button==MenuButton) return "Controls";
     if (button==WeaponButton) return browserAim ? "Aim off (A)" : "Aim (A)";
     if (button==MapButton) return "Yard / Quarry (M)";
     return "Not ready yet";
@@ -816,7 +818,7 @@ void ClickIface(ipos pt)
     if (button==0) return;
     pressedButton=button;
     pressedAt=Game.GetPrecisionTime();
-    if (button==InventoryButton) OpenWindow(button);
+    if (button==InventoryButton || button==CharacterButton || button==MenuButton) OpenWindow(button);
     if (button==WeaponButton) ToggleAim();
     if (button==MapButton) ChangeMap();
 }
@@ -1141,6 +1143,7 @@ void OnKeyDown(KeyCode key, string text)
     if (key==KeyCode::R) { alwaysRun=!alwaysRun; TellPage(); }
     if (key==KeyCode::Escape) { browserAim=false; inspect=false; openWindow=0; TellPage(); }
     if (key==KeyCode::I) OpenWindow(InventoryButton);
+    if (key==KeyCode::C) OpenWindow(CharacterButton);
     if (key==KeyCode::F) {
         inspect=false;
         if (Target(Game.MousePos)!=null) HandleMouse(MouseButton::Left);
@@ -1202,6 +1205,23 @@ void ShowInventory()
     WindowRow(4,"Scorpion tails","" + Chosen.Tails);
 }
 
+void ShowCharacter()
+{
+    WindowRow(0,"Health","" + Chosen.Life + " / " + LifeOf(PlayerPid));
+    WindowRow(1,"Action points","" + Chosen.Ap / 100 + " / " + PointsOf(PlayerPid));
+    WindowRow(2,"Armor class","" + ArmourOf(PlayerPid));
+    WindowRow(3,"Gun skill","" + SkillOf(PlayerPid));
+}
+
+void ShowControls()
+{
+    WindowRow(0,"Move","Click");
+    WindowRow(1,"Run","R / Shift");
+    WindowRow(2,"Aim / Inspect","A / Right");
+    WindowRow(3,"Map / Inventory","M / I");
+    WindowRow(4,"Character / Home","C / Home");
+}
+
 void ShowWindow(ipos pt)
 {
     if (openWindow==0) return;
@@ -1209,9 +1229,11 @@ void ShowWindow(ipos pt)
     TextFormat text = TextFormat(FontType::Default, FontFlag::Bordered, 0);
     FillRect(ipos(at.x-2,at.y-2),isize(WindowSize.width+4,WindowSize.height+4),ucolor(112,103,77,255));
     FillRect(at,WindowSize,ucolor(16,20,12,240));
-    Game.DrawText(openWindow==InventoryButton ? "INVENTORY" : "",ipos(at.x+16,at.y+10),isize(200,20),ucolor(255,218,100,255),text);
+    Game.DrawText(openWindow==InventoryButton ? "INVENTORY" : openWindow==CharacterButton ? "CHARACTER" : openWindow==MenuButton ? "CONTROLS" : "",ipos(at.x+16,at.y+10),isize(200,20),ucolor(255,218,100,255),text);
     Game.DrawText("X",ipos(ClosePos().x+6,ClosePos().y+4),isize(14,16),Inside(pt,ClosePos(),isize(20,20)) ? ucolor(255,255,255,255) : ucolor(238,214,144,255),text);
     if (openWindow==InventoryButton) ShowInventory();
+    if (openWindow==CharacterButton) ShowCharacter();
+    if (openWindow==MenuButton) ShowControls();
 }
 
 [[Event]]
